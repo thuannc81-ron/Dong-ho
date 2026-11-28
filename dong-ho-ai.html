@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đồng hồ AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;padding:3vmin 3vmin 11vmin;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:2.6vmin;transition:transform 8s linear,opacity .6s}
+#clock{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+#clock svg{height:100%;width:100%}
+#tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:2.6vmin;min-height:0;min-width:0}
+.tile{background:#090d11;border:1px solid #1d252c;border-radius:16px;padding:1.8vmin 2.4vmin;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;overflow:hidden}
+.wide{grid-column:1/-1}
+#dw{font-size:3.6vmin;color:#c9d1d9}
+#dn{font-size:13vmin;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+#dm{font-size:3vmin;color:#8d98a3}
+.lb{font-size:3vmin;color:#8d98a3}
+#ln{font-size:10vmin;font-weight:200;line-height:1.05;color:#d6b26a}
+#ly{font-size:3.4vmin;color:#c9d1d9}
+#wrow{display:flex;align-items:center;gap:2vmin}
+#wic{font-size:7vmin}#wt{font-size:8vmin;font-weight:200}
+#wd{font-size:2.8vmin;color:#8d98a3;margin-top:.6vmin}
+#fc{justify-content:space-around}
+.fd{display:flex;justify-content:space-between;font-size:3vmin;color:#8d98a3}
+.fd b{color:#c9d1d9;font-weight:400}
+#reply{font-size:3.3vmin;color:#c9d1d9;line-height:1.3}
+#reply i{color:#6b7580;font-style:normal}
+#flip{font-size:16vw;font-weight:700;font-family:"Helvetica Neue",Arial,Roboto,sans-serif}
+#digs{display:flex;align-items:center;justify-content:center}
+.d{position:relative;display:inline-block;width:.6em;height:.8em;margin:0 .02em;perspective:.9em}
+.gp{display:inline-block;width:.22em}
+.h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#000}
+.u,.fu{top:0}.l,.fl{bottom:0}
+.g{display:block;height:.8em;line-height:.8em;text-align:center;color:#f2f2f4}
+.l .g,.fl .g{margin-top:-.4em}
+.fu,.fl{display:none;z-index:2}
+.fu{transform-origin:50% 100%}
+.fl{transform-origin:50% 0;transform:rotateX(90deg)}
+.go .fu{display:block;animation:fu .22s ease-in forwards}
+.go .fl{display:block;animation:fl .22s .22s ease-out forwards}
+@keyframes fu{to{transform:rotateX(-90deg)}}
+@keyframes fl{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.d:after{content:"";position:absolute;left:-3%;right:-3%;top:50%;height:.04em;margin-top:-.02em;background:#000;z-index:3}
+#sub{display:flex;justify-content:space-between;align-items:center;margin-top:.14em;padding:0 .04em;font-size:.28em}
+#wk{white-space:nowrap;color:#f2f2f4}
+#dpt{font-size:.6em;font-weight:600;color:#8d98a3;margin-left:.3em}
+#secs{display:flex}
+#secs .g{color:#aeb6bf}
+#clock{flex-direction:column;gap:2.6vmin}
+#flip{align-self:center}
+#mus{width:84%;align-self:center;flex:none;gap:.4vmin}
+#mt{text-align:center;font-size:3.3vmin;color:#c9d1d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mt.e{color:#6b7580}
+#pbw{display:flex;align-items:center;gap:1.8vmin;font-size:2.4vmin;color:#6b7580;font-variant-numeric:tabular-nums}
+#pb{flex:1;padding:1.8vmin 0}
+#pk{height:.9vmin;background:#1d252c;border-radius:1vmin;overflow:hidden}
+#pf{height:100%;width:0;background:#d6b26a;border-radius:1vmin}
+#mc{position:relative;display:flex;align-items:center;justify-content:center;gap:3.6vmin}
+.ib{width:9vmin;height:9vmin;padding:0;border-radius:50%;border:1px solid #2a343c;background:#0e1318;color:#e9edf1;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .1s}
+.ib svg{width:4.4vmin;height:4.4vmin;fill:currentColor;display:block}
+.ib:active{transform:scale(.9);background:#18202620}
+.ib.pp{width:11.5vmin;height:11.5vmin;background:#d6b26a;border-color:#d6b26a;color:#050709}
+.ib.pp svg{width:5.6vmin;height:5.6vmin}
+#ma{position:absolute;right:0;width:7vmin;height:7vmin}
+#ma svg{width:3.6vmin;height:3.6vmin}
+#rt{grid-column:1/-1;justify-self:center;width:84%;flex-direction:row;align-items:center;justify-content:flex-start;gap:2.6vmin}
+.tb{flex:none;width:12vmin;height:12vmin;padding:0;border-radius:50%;border:1px solid #2a343c;background:#0e1318;color:#e9edf1;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .2s}
+.tb svg{width:6vmin;height:6vmin;fill:currentColor;display:block}
+.tb:active{transform:scale(.92)}
+.tb.listen{background:#6fd0a0;border-color:#6fd0a0;color:#04120b;animation:pl 1.2s infinite}
+.tb.think{background:#d6b26a;border-color:#d6b26a;color:#050709}
+.tb.err{border-color:#e07a6e;color:#e07a6e}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(111,208,160,.55)}100%{box-shadow:0 0 0 1.4vmin rgba(111,208,160,0)}}
+#rt #reply{flex:1;min-width:0}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:3vw;padding:2.2vmin 5vmin;font-size:min(3.4vw,3vh);color:#5d6872;transition:opacity .6s}
+#st{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#st.listen{color:#6fd0a0}#st.think{color:#d6b26a}#st.err{color:#e07a6e}
+.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.5vmin;font-size:inherit;font-family:inherit}
+.btn:active{background:#141a1f}
+body.night #app,body.night #bar{opacity:0;pointer-events:none}
+@media (orientation:portrait){#flip{font-size:33vw}#app{grid-template-columns:1fr;grid-template-rows:minmax(0,44%) minmax(0,1fr)}}
+#set{position:fixed;inset:0;background:#05080a;display:none;overflow:auto;padding:5vmin;z-index:5}
+#set.on{display:block}
+#set h2{font-weight:300;font-size:5vmin;margin-bottom:3vmin}
+#set label{display:block;color:#8d98a3;font-size:3vmin;margin:2.4vmin 0 .8vmin}
+#set input{width:100%;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:2vmin;font-size:3.6vmin;font-family:inherit}
+#set .row{display:flex;gap:2vmin;margin-top:3.5vmin;flex-wrap:wrap}
+#set .btn{font-size:3.2vmin}
+#set p{color:#5d6872;font-size:2.7vmin;margin-top:2vmin;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="clock"><div id="flip">
+  <div id="digs"><span class="d" data-i="0"></span><span class="d" data-i="1"></span><span class="gp"></span><span class="d" data-i="2"></span><span class="d" data-i="3"></span></div>
+  <div id="sub"><div id="wk"><span id="wkd"></span><span id="dpt"></span></div><div id="secs"><span class="d" data-i="4"></span><span class="d" data-i="5"></span></div></div>
+ </div>
+ <div class="tile" id="mus"><div id="mt"></div><div id="pbw"><span id="t1">0:00</span><div id="pb"><div id="pk"><div id="pf"></div></div></div><span id="t2">0:00</span></div>
+  <div id="mc"><button class="ib" id="mv"><svg viewBox="0 0 24 24"><path d="M18 6l-8.5 6L18 18zM6 6h2v12H6z"/></svg></button><button class="ib pp" id="mp"></button><button class="ib" id="mn"><svg viewBox="0 0 24 24"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z"/></svg></button><button class="ib" id="ma"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button></div>
+  <input type="file" id="mf" accept="audio/*" multiple hidden><audio id="au" preload="auto"></audio></div></div>
+ <div id="tiles">
+  <div class="tile"><div id="dw"></div><div id="dn"></div><div id="dm"></div></div>
+  <div class="tile"><div class="lb">Âm lịch</div><div id="ln"></div><div id="ly"></div></div>
+  <div class="tile"><div id="wrow"><span id="wic">–</span><span id="wt">--°</span></div><div id="wd">Đang tải thời tiết…</div></div>
+  <div class="tile" id="fc"></div>
+  <div class="tile wide" id="rt"><button class="tb" id="talk" aria-label="Bấm để nói"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><div id="reply"><i>Bấm micro hoặc nói câu đánh thức để hỏi trợ lý.</i></div></div>
+ </div>
+</div>
+<div id="bar">
+ <button class="btn" id="mic">Mic</button>
+ <div id="st">Chạm nút Mic để bắt đầu</div>
+ <button class="btn" id="gear">Cài đặt</button>
+</div>
+
+<div id="set">
+ <h2>Cài đặt</h2>
+ <label>Khóa API Gemini (lấy ở aistudio.google.com)</label><input id="f_key" type="password" autocomplete="off">
+ <label>Mô hình Gemini</label><input id="f_model">
+ <label>Câu đánh thức (nhập nhiều câu, cách nhau dấu phẩy)</label><input id="f_wake">
+ <label>Vĩ độ</label><input id="f_lat" inputmode="decimal">
+ <label>Kinh độ</label><input id="f_lon" inputmode="decimal">
+ <div class="row">
+  <button class="btn" id="b_save">Lưu</button>
+  <button class="btn" id="b_loc">Lấy vị trí</button>
+  <button class="btn" id="b_say">Thử giọng đọc</button>
+  <button class="btn" id="b_mic">Kiểm tra micro</button>
+  <button class="btn" id="b_mclr">Xóa danh sách nhạc</button>
+  <button class="btn" id="b_close">Đóng</button>
+ </div>
+ <p id="diag"></p>
+ <p>Màn hình tự tắt (đen hoàn toàn) từ 0h đến 4h sáng. Chạm vào màn hình để xem lại 15 giây. Micro vẫn nghe trong lúc đó.</p>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var CFG={key:'',model:'gemini-2.5-flash',wake:'trợ lý ơi',lat:21.0285,lon:105.8542};
+try{var sv=JSON.parse(localStorage.getItem('dhai')||'{}');for(var k in sv)CFG[k]=sv[k]}catch(e){}
+function save(){try{localStorage.setItem('dhai',JSON.stringify(CFG))}catch(e){}}
+
+/* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
+function INT(d){return Math.floor(d)}
+function jdFromDate(dd,mm,yy){var a=INT((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;
+ var jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-INT(y/100)+INT(y/400)-32045;
+ if(jd<2299161)jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-32083;return jd}
+function NewMoon(k){var T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;
+ var Jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;
+ Jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+ var M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;
+ var Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;
+ var F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+ var C=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M);
+ C+=-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(dr*2*Mp)-0.0004*Math.sin(dr*3*Mp);
+ C+=0.0104*Math.sin(dr*2*F)-0.0051*Math.sin(dr*(M+Mp))-0.0074*Math.sin(dr*(M-Mp))+0.0004*Math.sin(dr*(2*F+M));
+ C+=-0.0004*Math.sin(dr*(2*F-M))-0.0006*Math.sin(dr*(2*F+Mp))+0.0010*Math.sin(dr*(2*F-Mp))+0.0005*Math.sin(dr*(2*Mp+M));
+ var dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;
+ return Jd1+C-dt}
+function SunLon(j){var T=(j-2451545.0)/36525,T2=T*T,dr=Math.PI/180;
+ var M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
+ var L0=280.46645+36000.76983*T+0.0003032*T2;
+ var DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M)+(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.000290*Math.sin(dr*3*M);
+ var L=(L0+DL)*dr;return L-Math.PI*2*INT(L/(Math.PI*2))}
+function sunL(d,tz){return INT(SunLon(d-0.5-tz/24)/Math.PI*6)}
+function nmDay(k,tz){return INT(NewMoon(k)+0.5+tz/24)}
+function m11(yy,tz){var off=jdFromDate(31,12,yy)-2415021,k=INT(off/29.530588853),nm=nmDay(k,tz);
+ if(sunL(nm,tz)>=9)nm=nmDay(k-1,tz);return nm}
+function leapOff(a11,tz){var k=INT((a11-2415021.076998695)/29.530588853+0.5),last=0,i=1,arc=sunL(nmDay(k+i,tz),tz);
+ do{last=arc;i++;arc=sunL(nmDay(k+i,tz),tz)}while(arc!=last&&i<14);return i-1}
+function solar2lunar(dd,mm,yy){var tz=7,dn=jdFromDate(dd,mm,yy),k=INT((dn-2415021.076998695)/29.530588853);
+ var ms=nmDay(k+1,tz);if(ms>dn)ms=nmDay(k,tz);
+ var a11=m11(yy,tz),b11=a11,ly;
+ if(a11>=ms){ly=yy;a11=m11(yy-1,tz)}else{ly=yy+1;b11=m11(yy+1,tz)}
+ var ld=dn-ms+1,diff=INT((ms-a11)/29),leap=0,lm=diff+11;
+ if(b11-a11>365){var lo=leapOff(a11,tz);if(diff>=lo){lm=diff+10;if(diff==lo)leap=1}}
+ if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return[ld,lm,ly,leap]}
+var CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+var CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+function lunarText(d){var L=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear());
+ return 'Âm lịch '+L[0]+'/'+L[1]+(L[3]?' nhuận':'')+', năm '+CAN[(L[2]+6)%10]+' '+CHI[(L[2]+8)%12]}
+
+/* ---------- Đồng hồ + ẩn màn hình 0–5h ---------- */
+var DOW=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+var lastDay='',peekUntil=0,lunarNow='';
+function p2(n){return n<10?'0'+n:''+n}
+var NIGHT_END=4,WEB=/^https?:$/.test(location.protocol);
+var DIG=[],VAL=['','','','','',''];
+(function(){var els=document.querySelectorAll('.d');for(var i=0;i<els.length;i++){var e=els[i],q='';
+ ['u','l','fu','fl'].forEach(function(c){q+='<span class="h '+c+'"><span class="g"></span></span>'});
+ e.innerHTML=q;DIG[+e.getAttribute('data-i')]=e}})();
+function gset(e,c,v){e.querySelector('.'+c+' .g').textContent=v}
+function setDig(i,v){var e=DIG[i],old=VAL[i];if(old===v)return;VAL[i]=v;
+ if(old===''){gset(e,'u',v);gset(e,'l',v);return}
+ gset(e,'u',v);gset(e,'fu',old);gset(e,'fl',v);e.classList.remove('go');void e.offsetWidth;e.classList.add('go');
+ setTimeout(function(){gset(e,'l',v);e.classList.remove('go')},460)}
+function tick(){var d=new Date(),h=d.getHours(),hs=p2(h),ms=p2(d.getMinutes()),ss=p2(d.getSeconds());
+ setDig(0,hs.charAt(0));setDig(1,hs.charAt(1));setDig(2,ms.charAt(0));setDig(3,ms.charAt(1));setDig(4,ss.charAt(0));setDig(5,ss.charAt(1));
+ $('wkd').textContent=DOW[d.getDay()];$('dpt').textContent=h<5?'đêm':h<11?'sáng':h<13?'trưa':h<18?'chiều':'tối';
+ var dk=d.getDate()+'/'+d.getMonth();
+ if(dk!==lastDay){lastDay=dk;lunarNow=lunarText(d);var L=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear());
+  $('dw').textContent=DOW[d.getDay()];$('dn').textContent=d.getDate();$('dm').textContent='Tháng '+(d.getMonth()+1)+', '+d.getFullYear();
+  $('ln').textContent=L[0]+'/'+L[1]+(L[3]?' nhuận':'');$('ly').textContent='Năm '+CAN[(L[2]+6)%10]+' '+CHI[(L[2]+8)%12]}
+ document.body.classList.toggle('night',h<NIGHT_END&&Date.now()>peekUntil);if(d.getSeconds()%30===0)lock()}
+function peek(ms){peekUntil=Math.max(peekUntil,Date.now()+ms);tick()}
+setInterval(tick,1000);tick();
+setInterval(function(){$('app').style.transform='translate('+(Math.random()*12-6)+'px,'+(Math.random()*12-6)+'px)'},60000);
+document.body.addEventListener('click',function(e){fs();lock();if(document.body.classList.contains('night')){peek(15000)}});
+
+/* ---------- Thời tiết (Open-Meteo) ---------- */
+function wc(c){if(c===0)return['☀️','Trời quang'];if(c<=2)return['⛅','Ít mây'];if(c===3)return['☁️','Nhiều mây'];
+ if(c<=48)return['🌫️','Sương mù'];if(c<=57)return['🌦️','Mưa phùn'];if(c<=65)return['🌧️','Mưa'];
+ if(c<=77)return['❄️','Tuyết'];if(c<=82)return['🌧️','Mưa rào'];return['⛈️','Dông']}
+var DS=['CN','T2','T3','T4','T5','T6','T7'],wtxt='';
+function weather(){
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+CFG.lat+'&longitude='+CFG.lon+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4')
+ .then(function(r){return r.json()}).then(function(j){
+  var c=j.current,w=wc(c.weather_code);
+  $('wic').textContent=w[0];$('wt').textContent=Math.round(c.temperature_2m)+'°C';
+  $('wd').textContent=w[1]+' · ẩm '+c.relative_humidity_2m+'% · gió '+Math.round(c.wind_speed_10m)+' km/h';
+  wtxt=Math.round(c.temperature_2m)+'°C, '+w[1];
+  var h='';for(var i=1;i<4;i++){var d=new Date(j.daily.time[i]+'T12:00:00');
+   h+='<div class="fd"><b>'+DS[d.getDay()]+' '+wc(j.daily.weather_code[i])[0]+'</b>'+Math.round(j.daily.temperature_2m_min[i])+'–'+Math.round(j.daily.temperature_2m_max[i])+'° 💧'+(j.daily.precipitation_probability_max[i]||0)+'%</div>'}
+  $('fc').innerHTML=h}).catch(function(){$('wd').textContent='Không tải được thời tiết (kiểm tra mạng)'})}
+weather();setInterval(weather,20*60000);
+
+/* ---------- Giọng nói + Gemini ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false,speaking=false,awaitUntil=0,busy=false,hist=[];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function status(t,c){var e=$('st');e.textContent=t;e.className=c||'';$('talk').className='tb'+(c?' '+c:'')}
+function idle(){unduck();if(!SR)return status('Trình duyệt không hỗ trợ nhận giọng nói','err');
+ status(want?'Đang chờ: “'+CFG.wake+'”':'Mic đang tắt');$('mic').textContent=want?'Tắt mic':'Bật mic'}
+function showReply(q,a){$('reply').innerHTML='<i>Bạn:</i> '+q+(a?'<br><i>Trợ lý:</i> '+a:'');peek(25000)}
+function voice(){var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++)if(/^vi/i.test(v[i].lang))return v[i];return null}
+function say(t,cb){speaking=true;try{if(rec)rec.stop()}catch(e){}
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';var v=voice();if(v)u.voice=v;
+ var done=function(){if(!speaking)return;speaking=false;if(cb)cb();startRec()};
+ u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+function startRec(){if(!SR||!want||speaking||running)return;
+ rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
+ rec.onstart=function(){running=true};
+ rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard(e.results[i][0].transcript)};
+ rec.onerror=function(e){var m={'not-allowed':'Micro bị chặn. Vào Cài đặt > Kiểm tra micro','service-not-allowed':'Nhận giọng nói bị chặn. Vào Cài đặt > Kiểm tra micro','audio-capture':'Không tìm thấy micro','network':'Nhận giọng nói cần kết nối Internet'};
+ if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){want=false;status(m[e.error],'err');$('mic').textContent='Bật mic'}else if(e.error==='network')status(m.network,'err')};
+ rec.onend=function(){running=false;if(want&&!speaking)setTimeout(startRec,400)};
+ try{rec.start()}catch(e){running=false}}
+function heard(t){t=t.trim();if(!t||busy)return;
+ if(Date.now()<awaitUntil){awaitUntil=0;ask(t);return}
+ var nt=norm(t),i=-1,w='',ws=CFG.wake.split(/[,;|]/);for(var k=0;k<ws.length;k++){var x=norm(ws[k].trim());if(x&&nt.indexOf(x)>=0){w=x;i=nt.indexOf(x);break}}
+ if(i<0)return;duck();
+ var rest=t.slice(i+w.length).replace(/^[\s,.!?]+/,'');
+ if(rest.length>2)ask(rest);
+ else{peek(25000);status('Đang nghe bạn nói…','listen');
+  say('Dạ?',function(){awaitUntil=Date.now()+8000;setTimeout(function(){if(Date.now()>=awaitUntil&&!busy)idle()},8200)})}}
+function ask(q){
+ if(musicCmd(q))return;
+ if(!CFG.key){showReply(q,'Chưa có khóa API. Mở Cài đặt để nhập.');return say('Bạn chưa nhập khóa API Gemini trong phần cài đặt.')}
+ busy=true;status('Đang suy nghĩ…','think');showReply(q,'…');
+ hist.push({role:'user',parts:[{text:q}]});while(hist.length>10)hist.splice(0,2);
+ var now=new Date();
+ var sys='Bạn là trợ lý giọng nói đặt trên bàn. Trả lời bằng tiếng Việt tự nhiên, ngắn gọn (tối đa 3 câu), không dùng markdown, ký hiệu hay emoji vì câu trả lời được đọc thành tiếng. Bây giờ là '+now.toLocaleString('vi-VN')+', '+lunarNow+'. Thời tiết hiện tại: '+(wtxt||'không rõ')+'.';
+ fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(CFG.model)+':generateContent?key='+encodeURIComponent(CFG.key),{
+  method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist,generationConfig:{maxOutputTokens:600,thinkingConfig:{thinkingBudget:0}}})})
+ .then(function(r){return r.json()}).then(function(j){
+  if(j.error)throw new Error(j.error.message);
+  var a=j.candidates[0].content.parts.map(function(p){return p.text||''}).join('').replace(/[*#_`]/g,'').trim();
+  hist.push({role:'model',parts:[{text:a}]});showReply(q,a);busy=false;status('Đang trả lời…','think');say(a,idle)})
+ .catch(function(e){hist.pop();busy=false;showReply(q,'Lỗi: '+e.message);status('Lỗi kết nối Gemini','err');say('Xin lỗi, tôi không kết nối được.',idle)})}
+
+/* ---------- Phát nhạc ---------- */
+var au=$('au'),TR=[],cur=-1,resumeMusic=false,mdb=null;
+var PL='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+function setPP(){$('mp').innerHTML=au.paused?PL:PA}
+function mTitle(){var e=$('mt');if(!TR.length){e.textContent='Chưa có nhạc. Bấm dấu + để thêm từ máy.';e.className='e'}
+ else if(cur<0){e.textContent=TR.length+' bài hát. Bấm phát.';e.className='e'}else{e.textContent='♪ '+TR[cur].name;e.className=''}}
+function load(i,play){if(!TR.length)return;cur=(i+TR.length)%TR.length;au.src=TR[cur].url;mTitle();if(play)au.play().catch(function(){})}
+function step(d){load((cur<0?0:cur)+d,true)}
+function toggle(){if(!TR.length){$('mf').click();return}if(cur<0)load(0,true);else if(au.paused)au.play().catch(function(){});else au.pause()}
+function duck(){if(!au.paused){au.pause();resumeMusic=true}}
+function unduck(){if(resumeMusic){resumeMusic=false;au.play().catch(function(){})}}
+au.onplay=setPP;au.onpause=setPP;au.onended=function(){step(1)};
+function fmt(x){if(!isFinite(x))return'0:00';var m=Math.floor(x/60),q=Math.floor(x%60);return m+':'+(q<10?'0':'')+q}
+au.ontimeupdate=function(){$('pf').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';$('t1').textContent=fmt(au.currentTime);$('t2').textContent=fmt(au.duration)};
+au.onloadedmetadata=au.ontimeupdate;
+$('pb').onclick=function(e){if(au.duration){var r=this.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-r.left)/r.width}};
+$('mp').onclick=toggle;$('mn').onclick=function(){step(1)};$('mv').onclick=function(){step(-1)};$('ma').onclick=function(){$('mf').click()};
+function pushT(id,nm,b){TR.push({id:id,name:nm,url:URL.createObjectURL(b)});mTitle()}
+function addTrack(f){var nm=f.name.replace(/\.[^.]+$/,'');
+ if(mdb){var r=mdb.transaction('t','readwrite').objectStore('t').add({name:nm,blob:f});r.onsuccess=function(){pushT(r.result,nm,f)};r.onerror=function(){pushT(0,nm,f)}}else pushT(0,nm,f)}
+$('mf').onchange=function(){for(var i=0;i<this.files.length;i++)addTrack(this.files[i]);this.value=''};
+$('b_mclr').onclick=function(){if(!confirm('Xóa toàn bộ danh sách nhạc?'))return;au.pause();au.removeAttribute('src');TR=[];cur=-1;
+ if(mdb)mdb.transaction('t','readwrite').objectStore('t').clear();mTitle();setPP();$('pf').style.width='0'};
+try{var rq=indexedDB.open('dhai-music',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('t',{keyPath:'id',autoIncrement:true})};
+ rq.onsuccess=function(){mdb=rq.result;var g=mdb.transaction('t').objectStore('t').getAll();
+  g.onsuccess=function(){g.result.forEach(function(o){TR.push({id:o.id,name:o.name,url:URL.createObjectURL(o.blob)})});mTitle()}}}catch(e){}
+function musicCmd(q){var n=norm(q),a=null;
+ if(/bai (tiep|ke|khac)|chuyen bai/.test(n))a='n';
+ else if(/bai truoc/.test(n))a='p';
+ else if(/tam dung|dung nhac|tat nhac|ngung nhac|dung lai/.test(n))a='s';
+ else if(/(phat|bat|mo) (nhac|bai)|tiep tuc phat|nghe nhac/.test(n))a='g';
+ if(!a)return false;
+ awaitUntil=0;resumeMusic=false;
+ if(!TR.length){showReply(q,'Chưa có bài hát nào. Bấm dấu + trên ô nhạc để thêm.');idle();return true}
+ if(a==='s')au.pause();else if(a==='g'){if(cur<0)load(0,true);else au.play().catch(function(){})}else step(a==='n'?1:-1);
+ showReply(q,a==='s'?'Đã tạm dừng nhạc.':'♪ '+(cur>=0?TR[cur].name:''));idle();return true}
+setPP();mTitle();
+
+/* ---------- Điều khiển ---------- */
+var wl=null;function lock(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.onrelease=function(){wl=null}}).catch(function(){})}catch(e){}}
+function fs(){try{var el=document.documentElement;if(!(document.fullscreenElement||document.webkitFullscreenElement)){var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)lock()});
+$('mic').onclick=function(){fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();
+ if(want){want=false;try{rec.stop()}catch(e){}idle();return}
+ want=true;startRec();idle()};
+$('b_mic').onclick=function(){var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file (content/file) nên Chrome chặn micro. Cần mở qua https:// hoặc http://localhost.')};
+ var pr=navigator.permissions?navigator.permissions.query({name:'microphone'}):Promise.reject();
+ pr.then(function(r){o.push('Quyền micro: '+r.state)}).catch(function(){o.push('Quyền micro: không rõ')}).then(function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){o.push('getUserMedia: không có');out();return}
+  return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});o.push('Thử micro: OK')}).catch(function(e){o.push('Thử micro: lỗi '+e.name)}).then(out)})};
+function talk(){fs();lock();
+ if(speaking){speechSynthesis.cancel();return}
+ duck();awaitUntil=Date.now()+10000;want=true;startRec();status('Đang nghe bạn nói…','listen');
+ setTimeout(function(){if(Date.now()>=awaitUntil&&!busy)idle()},10200)}
+$('talk').onclick=talk;
+$('gear').onclick=function(){$('f_key').value=CFG.key;$('f_model').value=CFG.model;$('f_wake').value=CFG.wake;$('f_lat').value=CFG.lat;$('f_lon').value=CFG.lon;$('set').className='on'};
+$('b_close').onclick=function(){$('set').className=''};
+$('b_save').onclick=function(){CFG.key=$('f_key').value.trim();CFG.model=$('f_model').value.trim()||'gemini-2.5-flash';CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
+ CFG.lat=parseFloat($('f_lat').value)||CFG.lat;CFG.lon=parseFloat($('f_lon').value)||CFG.lon;save();weather();idle();$('set').className=''};
+$('b_loc').onclick=function(){navigator.geolocation.getCurrentPosition(function(p){$('f_lat').value=p.coords.latitude.toFixed(4);$('f_lon').value=p.coords.longitude.toFixed(4)},function(){alert('Không lấy được vị trí')})};
+$('b_say').onclick=function(){say('Xin chào, tôi là trợ lý của bạn.')};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
+idle();
+if(SR){var hint=function(){if(WEB)status('Chạm nút Bật mic hoặc nút micro để bắt đầu');else status('Trang mở từ file nên micro bị chặn. Xem Cài đặt > Kiểm tra micro','err')};try{navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted'){want=true;startRec();idle()}else hint()}).catch(hint)}catch(e){hint()}}
+lock();
+</script>
+</body>
+</html>
