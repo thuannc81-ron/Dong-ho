@@ -699,7 +699,7 @@ var nextPlayTime=0,activeSources=[],outAnalyser=null,vizRAF=null;
 var transcriptUser='',transcriptAI='',manualClose=false;
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
-function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 
 function setOrbState(state,text){
  var tb=$('talk'),st=$('st'),rt=$('rt'),mod=$('orb-modal'),cap=$('orb-cap'),badge=$('rt-badge');
@@ -951,8 +951,7 @@ function setupMicAudioPipeline(ctx,stream){
     ' }',
     '}',
     'registerProcessor("pcm-capture-processor",PcmCaptureProcessor);'
-   ].join('
-');
+   ].join('\n');
    workletBlobUrl=URL.createObjectURL(new Blob([workletCode],{type:'application/javascript'}));
   }
   ctx.audioWorklet.addModule(workletBlobUrl).then(function(){
