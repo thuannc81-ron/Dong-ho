@@ -2,10 +2,12 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Đồng hồ AI — Live Voice, Motion Wake & OLED Protect</title>
+<title>Đồng hồ AI — Live Voice & OLED Protect</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
@@ -104,13 +106,12 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #typ{position:fixed;left:0;right:0;top:0;display:none;gap:2vmin;padding:2.5vmin 4vmin;background:#05080a;border-bottom:1px solid #1d252c;z-index:6}
 #typ.on{display:flex}
 #typ input{flex:1;min-width:0;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:1.6vmin 2vmin;font-size:4vmin;font-family:inherit}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2vw;padding:2.2vmin 4vmin;font-size:min(3.1vw,2.9vh);color:#5d6872;transition:opacity 1.2s ease}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2.5vw;padding:2.2vmin 4.5vmin;font-size:min(3.3vw,3vh);color:#5d6872;transition:opacity 1.2s ease}
 #st{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #st.listen{color:#38bdf8}#st.speak{color:#34d399}#st.think{color:#d6b26a}#st.err{color:#e07a6e}
-.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 2.8vmin;font-size:inherit;font-family:inherit;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.2vmin;font-size:inherit;font-family:inherit;transition:background .15s,border-color .15s,color .15s}
 .btn:active{background:#141a1f}
 .btn.on{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.12)}
-.btn.cam-on{border-color:#34d399;color:#34d399;background:rgba(52,211,153,.12)}
 
 /* ---------- 3 Giai đoạn bảo vệ OLED & hạ nhiệt ---------- */
 body.dim #app{filter:brightness(.24)}
@@ -118,8 +119,6 @@ body.dim .tile{background:transparent;border-color:transparent}
 body.dim .g{color:#a8894c}
 body.dim #mus,body.dim #tiles{opacity:.35}
 body.dim #bar{opacity:.18}
-
-/* Giai đoạn 3 (night / sleep): Tắt đen hoàn toàn 100% điểm ảnh OLED */
 body.night #app,body.night #bar{opacity:0;pointer-events:none}
 
 @media (orientation:portrait){#flip{font-size:26vw}#app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#clock{padding-top:1vmin}}
@@ -162,7 +161,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
      <span id="rt-badge">Gemini Live Voice</span>
      <button class="btn" id="expand_orb" style="padding:.4vmin 1.8vmin;font-size:2.3vmin">Phóng to</button>
     </div>
-    <div id="reply"><i>Chạm vào <b>quả cầu xanh</b> để hội thoại giọng nói trực tiếp. Camera trước tự bật sáng 5 phút khi phát hiện chuyển động hoặc ánh sáng.</i></div>
+    <div id="reply"><i>Chạm vào <b>quả cầu xanh</b> để hội thoại giọng nói thật trực tiếp. Màn hình tự làm mờ & tắt đen khi yên tĩnh để chống nóng.</i></div>
    </div>
   </div>
  </div>
@@ -182,15 +181,14 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
  </div>
 </div>
 
-<div id="typ"><input id="ti" type="text" placeholder="Gửi tin nhắn vào phiên hội thoại Live…" autocomplete="off"><button class="btn" id="ts">Gửi</button><button class="btn" id="tx">Đóng</button></div>
-
 <div id="bar">
  <button class="btn" id="mic">Bật mic</button>
- <button class="btn" id="cam">Bật cam</button>
- <div id="st">Chạm quả cầu thoại để nói chuyện hoặc Bật mic / Bật cam</div>
+ <div id="st">Chạm quả cầu thoại để nói chuyện hoặc Bật mic để rảnh tay</div>
  <button class="btn" id="kb">Gõ</button>
  <button class="btn" id="gear">Cài đặt</button>
 </div>
+
+<div id="typ"><input id="ti" type="text" placeholder="Gửi tin nhắn vào phiên hội thoại Live…" autocomplete="off"><button class="btn" id="ts">Gửi</button><button class="btn" id="tx">Đóng</button></div>
 
 <div id="set">
  <h2>Cài đặt Đồng hồ AI</h2>
@@ -218,7 +216,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
  <label>Câu đánh thức rảnh tay (cách nhau dấu phẩy)</label>
  <input id="f_wake">
 
- <h3>2. Bảo vệ màn hình OLED & Cảm biến Camera trước</h3>
+ <h3>2. Bảo vệ màn hình OLED & Cảm biến âm thanh</h3>
  <div class="grid2">
   <div>
    <label>Tự giảm sáng sau (giây yên tĩnh)</label>
@@ -229,17 +227,9 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
    <input id="f_sleep" type="number" min="0" max="7200" placeholder="180">
   </div>
  </div>
- <label class="chk"><input type="checkbox" id="f_cwake"> Tự bật sáng màn hình khi có chuyển động / ánh sáng (Camera trước)</label>
- <div class="grid2">
-  <div>
-   <label>Giữ sáng mỗi lần phát hiện (phút)</label>
-   <input id="f_cwake_min" type="number" min="1" max="60" placeholder="5">
-  </div>
-  <div>
-   <label>Độ nhạy cảm biến camera: <b id="sens_val" style="color:#38bdf8">5</b>/10</label>
-   <input id="f_sens" type="range" min="1" max="10" step="1">
-  </div>
- </div>
+ <label class="chk"><input type="checkbox" id="f_swake"> Tự bật sáng màn hình khi có tiếng động / giọng nói</label>
+ <label>Độ nhạy cảm biến âm thanh (dự phòng khi không dùng nhận diện giọng): <b id="sens_val" style="color:#38bdf8">5</b>/10</label>
+ <input id="f_sens" type="range" min="1" max="10" step="1">
  <div class="grid2">
   <div>
    <label>Giờ bắt đầu ngủ đêm (tắt màn hình)</label>
@@ -277,12 +267,11 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
   <button class="btn" id="b_save" style="border-color:#10a37f;color:#34d399">Lưu cài đặt</button>
   <button class="btn" id="b_loc">Lấy vị trí</button>
   <button class="btn" id="b_mic">Kiểm tra micro</button>
-  <button class="btn" id="b_cam">Kiểm tra camera</button>
   <button class="btn" id="b_mclr">Xóa danh sách nhạc</button>
   <button class="btn" id="b_close">Đóng</button>
  </div>
  <p id="diag"></p>
- <p>• <b>Cảm biến Camera trước:</b> Quét khung hình siêu nhỏ (32×24 px) mỗi 0,45 giây để nhận diện chuyển động hoặc thay đổi ánh sáng phòng mà không xung đột với micro. Khi phát hiện, màn hình tự động bật sáng trong 5 phút rồi mới chuyển sang chế độ mờ/tắt bảo vệ OLED.<br>• <b>Chuông báo giờ chẵn:</b> Tự động ngân tiếng chuông thanh thoát vào đúng phút 00 từ 6h sáng đến 9h tối (21h).</p>
+ <p>• <b>Cơ chế chống nóng 3 giai đoạn:</b> Khi yên tĩnh, màn hình giảm độ sáng sau 45 giây và tắt đen 100% điểm ảnh OLED sau 3 phút. Khi bạn chạm tay hoặc lên tiếng, màn hình lập tức sáng rõ trở lại.<br>• <b>Chuông báo giờ chẵn:</b> Tự động ngân tiếng chuông thanh thoát vào đúng phút 00 từ 6h sáng đến 9h tối (21h), tự tắt vào ban đêm để không làm phiền giấc ngủ.</p>
 </div>
 
 <script>
@@ -302,9 +291,8 @@ var CFG={
  lon:105.8542,
  dimSec:45,
  sleepSec:180,
- camWake:true,
- camWakeMin:5,
- camSens:5,
+ soundWake:true,
+ soundSens:5,
  nightStart:0,
  nightEnd:5,
  chimeOn:true,
@@ -318,9 +306,8 @@ if(!CFG.model||/^(gpt-|gemini-2\.5-flash$|gemini-3)/.test(CFG.model)){
 if(!CFG.voice)CFG.voice='Aoede';
 if(typeof CFG.dimSec!=='number')CFG.dimSec=45;
 if(typeof CFG.sleepSec!=='number')CFG.sleepSec=180;
-if(typeof CFG.camWake!=='boolean')CFG.camWake=true;
-if(typeof CFG.camWakeMin!=='number'||CFG.camWakeMin<1)CFG.camWakeMin=5;
-if(typeof CFG.camSens!=='number')CFG.camSens=5;
+if(typeof CFG.soundWake!=='boolean')CFG.soundWake=true;
+if(typeof CFG.soundSens!=='number')CFG.soundSens=5;
 if(typeof CFG.nightStart!=='number')CFG.nightStart=0;
 if(typeof CFG.nightEnd!=='number')CFG.nightEnd=5;
 if(typeof CFG.chimeOn!=='boolean')CFG.chimeOn=true;
@@ -369,7 +356,7 @@ function lunarText(d){var L=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear
  return 'Âm lịch '+L[0]+'/'+L[1]+(L[3]?' nhuận':'')+', năm '+CAN[(L[2]+6)%10]+' '+CHI[(L[2]+8)%12]}
 
 /* ---------- Nhạc chuông báo giờ chẵn (Web Audio API) ---------- */
-var audioCtx=null,lastChimeKey='';
+var audioCtx=null,lastChimeKey='',ignoreSoundUntil=0;
 function ensureAudioCtx(){
  var AC=window.AudioContext||window.webkitAudioContext;
  if(!AC)return null;
@@ -380,6 +367,7 @@ function ensureAudioCtx(){
 function playHourlyChime(){
  var ctx=ensureAudioCtx();
  if(!ctx)return;
+ ignoreSoundUntil=Date.now()+4500;
  var now=ctx.currentTime;
  var notes=[
   {f:659.25,t:0.00,d:1.3,v:0.20},
@@ -425,7 +413,6 @@ function checkHourlyChime(d){
 /* ---------- Đồng hồ + Quản lý 3 giai đoạn sáng/mờ/tắt & Pixel Shift ---------- */
 var DOW=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
 var lastDay='',lastActivity=Date.now(),peekUntil=0,lunarNow='',screenStage='bright';
-var ignoreCamUntil=0;
 function p2(n){return n<10?'0'+n:''+n}
 var WEB=/^https?:$/.test(location.protocol);
 var DIG=[],VAL=['','','','','',''];
@@ -455,10 +442,9 @@ function applyScreenStage(h){
  var activeBusy=(typeof liveActive!=='undefined'&&liveActive)||$('set').classList.contains('on')||$('typ').classList.contains('on');
  var nextStage='bright';
 
- // Nếu đang trong khoảng thời gian giữ sáng (ví dụ 5 phút từ camera) thì khóa sáng hoàn toàn
- if(!activeBusy && now>=peekUntil){
+ if(!activeBusy){
   var idleSec=(now-lastActivity)/1000;
-  var nightSleep=isNightHour(h);
+  var nightSleep=isNightHour(h)&&now>peekUntil;
   if(nightSleep||(CFG.sleepSec>0&&idleSec>=CFG.sleepSec)){
    nextStage='sleep';
   }else if(CFG.dimSec>0&&idleSec>=CFG.dimSec){
@@ -467,8 +453,6 @@ function applyScreenStage(h){
  }
 
  if(nextStage!==screenStage){
-  // Khóa cảm biến camera 1.8 giây khi độ sáng màn hình vừa thay đổi để tránh ánh sáng màn hình tự kích hoạt lại chính nó
-  ignoreCamUntil=now+1800;
   screenStage=nextStage;
   document.body.classList.toggle('dim',nextStage==='dim');
   document.body.classList.toggle('night',nextStage==='sleep');
@@ -528,107 +512,49 @@ function weather(){
   $('fc').innerHTML=h}).catch(function(){$('wd').textContent='Không tải được thời tiết (kiểm tra mạng)'})}
 weather();setInterval(weather,20*60000);
 
-/* ---------- Cảm biến chuyển động & ánh sáng bằng Camera trước ---------- */
-var camWant=false,camStream=null,camTimer=null,camVideo=null,camCanvas=null,camCtx=null,prevLuma=null;
-var CAM_W=32,CAM_H=24;
-
-function updateCamBtn(){
- var b=$('cam');
- b.textContent=camWant?'Tắt cam':'Bật cam';
- b.classList.toggle('cam-on',camWant);
+/* ---------- Cảm biến âm thanh đơn luồng (Tránh xung đột chiếm dụng Micro kép) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var meterStream=null,meterTimer=null,meterAnalyser=null,meterSource=null;
+function stopSoundMeter(){
+ if(meterTimer){clearInterval(meterTimer);meterTimer=null}
+ if(meterSource){try{meterSource.disconnect()}catch(e){}meterSource=null}
+ meterAnalyser=null;
+ if(meterStream){meterStream.getTracks().forEach(function(t){t.stop()});meterStream=null}
+}
+function triggerSoundWake(){
+ if(!CFG.soundWake||!au.paused||Date.now()<ignoreSoundUntil)return;
+ if(isNightHour(new Date().getHours())&&Date.now()>peekUntil)return;
+ wakeScreen(0);
+}
+// Chỉ dùng getUserMedia đo mức RMS khi trình duyệt KHÔNG hỗ trợ SpeechRecognition (tránh mở 2 luồng mic cùng lúc trên Android)
+function startSoundMeter(){
+ if(SR||!CFG.soundWake||!want||liveActive||meterTimer)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+ var ctx=ensureAudioCtx();
+ if(!ctx)return;
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}}).then(function(st){
+  if(SR||!CFG.soundWake||!want||liveActive){st.getTracks().forEach(function(t){t.stop()});return}
+  meterStream=st;
+  meterSource=ctx.createMediaStreamSource(st);
+  meterAnalyser=ctx.createAnalyser();
+  meterAnalyser.fftSize=256;
+  meterSource.connect(meterAnalyser);
+  var buf=new Uint8Array(meterAnalyser.fftSize);
+  meterTimer=setInterval(function(){
+   if(!meterAnalyser||liveActive)return;
+   meterAnalyser.getByteTimeDomainData(buf);
+   var sum=0;
+   for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;sum+=v*v}
+   var rms=Math.sqrt(sum/buf.length);
+   var thresh=0.18-(CFG.soundSens*0.016);
+   if(rms>thresh)triggerSoundWake();
+  },250);
+ }).catch(function(){});
 }
 
-function stopCamSensor(){
- if(camTimer){clearInterval(camTimer);camTimer=null}
- if(camVideo){try{camVideo.pause();camVideo.srcObject=null}catch(e){}camVideo=null}
- if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
- prevLuma=null;
-}
-
-function startCamSensor(){
- if(!CFG.camWake||!camWant||camTimer)return;
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  camWant=false;updateCamBtn();
-  setOrbState('err','Trình duyệt không hỗ trợ Camera');
-  return;
- }
- navigator.mediaDevices.getUserMedia({
-  video:{facingMode:'user',width:{ideal:64},height:{ideal:48},frameRate:{ideal:5,max:10}},
-  audio:false
- }).then(function(st){
-  if(!CFG.camWake||!camWant){st.getTracks().forEach(function(t){t.stop()});return}
-  camStream=st;
-  camVideo=document.createElement('video');
-  camVideo.setAttribute('playsinline','');
-  camVideo.muted=true;
-  camVideo.srcObject=st;
-  camVideo.play().catch(function(){});
-
-  if(!camCanvas){
-   camCanvas=document.createElement('canvas');
-   camCanvas.width=CAM_W;
-   camCanvas.height=CAM_H;
-   camCtx=camCanvas.getContext('2d',{willReadFrequently:true});
-  }
-  prevLuma=null;
-  ignoreCamUntil=Date.now()+1500;
-  if(!liveActive)setOrbState('',buildIdleStatus());
-
-  camTimer=setInterval(function(){
-   if(!camVideo||camVideo.readyState<2)return;
-   var now=Date.now();
-   camCtx.drawImage(camVideo,0,0,CAM_W,CAM_H);
-   var data=camCtx.getImageData(0,0,CAM_W,CAM_H).data;
-   var totalPixels=CAM_W*CAM_H;
-   var currLuma=new Float32Array(totalPixels);
-   var sumLuma=0,prevSumLuma=0;
-
-   for(var i=0,p=0;p<totalPixels;i+=4,p++){
-    // Tính độ chói (Luminance) của từng điểm ảnh
-    var y=0.299*data[i]+0.587*data[i+1]+0.114*data[i+2];
-    currLuma[p]=y;
-    sumLuma+=y;
-    if(prevLuma)prevSumLuma+=prevLuma[p];
-   }
-
-   if(!prevLuma){prevLuma=currLuma;return}
-   if(now<ignoreCamUntil){prevLuma=currLuma;return}
-
-   // Độ nhạy 1..10 -> ngưỡng sai khác điểm ảnh (từ 42 xuống 15) và tỷ lệ vùng chuyển động (từ 18% xuống 5%)
-   var pixelThresh=46-(CFG.camSens*3.1);
-   var areaRatioThresh=0.20-(CFG.camSens*0.015);
-   var lightDeltaThresh=28-(CFG.camSens*1.8);
-
-   var changedPixels=0;
-   for(var k=0;k<totalPixels;k++){
-    if(Math.abs(currLuma[k]-prevLuma[k])>pixelThresh)changedPixels++;
-   }
-   prevLuma=currLuma;
-
-   var motionRatio=changedPixels/totalPixels;
-   var avgLightDelta=Math.abs((sumLuma-prevSumLuma)/totalPixels);
-
-   if(motionRatio>=areaRatioThresh || avgLightDelta>=lightDeltaThresh){
-    var wakeMs=(CFG.camWakeMin||5)*60000;
-    wakeScreen(wakeMs);
-   }
-  },450);
- }).catch(function(err){
-  camWant=false;updateCamBtn();
-  setOrbState('err','Camera bị chặn ('+(err.name||'Lỗi')+'). Vào Cài đặt > Kiểm tra camera');
- });
-}
-
-function buildIdleStatus(){
- var parts=[];
- if(want)parts.push('Mic chờ: “'+CFG.wake+'”');
- if(camWant)parts.push('Cam sáng '+(CFG.camWakeMin||5)+'p');
- return parts.length?parts.join(' · '):'Chạm quả cầu thoại để nói chuyện hoặc Bật mic / Bật cam';
-}
-
-/* ---------- GEMINI LIVE API (Hội thoại âm thanh thời gian thực) ---------- */
+/* ---------- GEMINI LIVE API (AudioWorklet thời gian thực + Fallback) ---------- */
 var liveWS=null,liveActive=false,liveReady=false,aiSpeaking=false;
-var micStream=null,micProcessor=null,micSource=null;
+var micStream=null,micWorklet=null,micProcessor=null,micSource=null,micMuteGain=null,workletURL=null;
 var nextPlayTime=0,activeSources=[],outAnalyser=null,vizRAF=null;
 var transcriptUser='',transcriptAI='',manualClose=false;
 
@@ -663,12 +589,20 @@ function renderTranscript(){
  wakeScreen(30000);
 }
 
+function pcm16BufferToBase64(int16Arr){
+ var bytes=new Uint8Array(int16Arr.buffer,int16Arr.byteOffset,int16Arr.byteLength);
+ var bin='';
+ for(var j=0;j<bytes.byteLength;j+=8192){
+  bin+=String.fromCharCode.apply(null,bytes.subarray(j,j+8192));
+ }
+ return btoa(bin);
+}
+
 function floatTo16BitBase64(float32Arr,inRate){
  var outRate=16000;
  var ratio=inRate/outRate;
  var newLen=Math.floor(float32Arr.length/ratio);
- var buf=new ArrayBuffer(newLen*2);
- var view=new DataView(buf);
+ var out=new Int16Array(newLen);
  for(var i=0;i<newLen;i++){
   var pos=i*ratio;
   var idx=Math.floor(pos);
@@ -677,14 +611,111 @@ function floatTo16BitBase64(float32Arr,inRate){
   var s1=float32Arr[idx+1]||s0;
   var sample=s0+(s1-s0)*frac;
   sample=Math.max(-1,Math.min(1,sample));
-  view.setInt16(i*2,sample<0?sample*0x8000:sample*0x7FFF,true);
+  out[i]=sample<0?sample*0x8000:sample*0x7FFF;
  }
- var bytes=new Uint8Array(buf);
- var bin='';
- for(var j=0;j<bytes.byteLength;j+=8192){
-  bin+=String.fromCharCode.apply(null,bytes.subarray(j,j+8192));
+ return pcm16BufferToBase64(out);
+}
+
+function getWorkletBlobURL(){
+ if(workletURL)return workletURL;
+ var code=[
+  'class Pcm16Downsampler extends AudioWorkletProcessor {',
+  '  constructor(){',
+  '    super();',
+  '    this.ratio = sampleRate / 16000;',
+  '    this.pos = 0;',
+  '    this.buf = new Int16Array(2048);',
+  '    this.idx = 0;',
+  '    this.sumSq = 0;',
+  '    this.count = 0;',
+  '  }',
+  '  process(inputs){',
+  '    const input = inputs[0];',
+  '    if(!input || !input[0]) return true;',
+  '    const ch = input[0];',
+  '    for(let i = 0; i < ch.length; i++){',
+  '      const v = ch[i];',
+  '      this.sumSq += v * v;',
+  '      this.count++;',
+  '    }',
+  '    while(this.pos < ch.length){',
+  '      const i0 = Math.floor(this.pos);',
+  '      const frac = this.pos - i0;',
+  '      const s0 = ch[i0] || 0;',
+  '      const s1 = (i0 + 1 < ch.length) ? ch[i0 + 1] : s0;',
+  '      let s = s0 + (s1 - s0) * frac;',
+  '      if(s > 1) s = 1; else if(s < -1) s = -1;',
+  '      this.buf[this.idx++] = s < 0 ? s * 0x8000 : s * 0x7FFF;',
+  '      if(this.idx >= this.buf.length){',
+  '        const out = this.buf.slice(0);',
+  '        const rms = Math.sqrt(this.sumSq / Math.max(1, this.count));',
+  '        this.port.postMessage({pcm: out.buffer, rms: rms}, [out.buffer]);',
+  '        this.idx = 0;',
+  '        this.sumSq = 0;',
+  '        this.count = 0;',
+  '      }',
+  '      this.pos += this.ratio;',
+  '    }',
+  '    this.pos -= ch.length;',
+  '    return true;',
+  '  }',
+  '}',
+  'registerProcessor("pcm16-downsampler", Pcm16Downsampler);'
+ ].join('\n');
+ workletURL=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
+ return workletURL;
+}
+
+function sendAudioChunkB64(b64,rms){
+ if(!liveActive||!liveReady||!liveWS||liveWS.readyState!==1)return;
+ if(!aiSpeaking)setOrbLevel(1+Math.min(0.65,rms*4.5));
+ liveWS.send(JSON.stringify({
+  realtimeInput:{
+   mediaChunks:[{mimeType:'audio/pcm;rate=16000',data:b64}]
+  }
+ }));
+}
+
+function attachLegacyScriptProcessor(ctx){
+ micProcessor=ctx.createScriptProcessor(4096,1,1);
+ micMuteGain=ctx.createGain();
+ micMuteGain.gain.value=0;
+ micProcessor.onaudioprocess=function(e){
+  if(!liveActive||!liveReady)return;
+  var input=e.inputBuffer.getChannelData(0);
+  var sum=0;
+  for(var i=0;i<input.length;i+=4)sum+=input[i]*input[i];
+  var rms=Math.sqrt(sum/(input.length/4));
+  var b64=floatTo16BitBase64(input,ctx.sampleRate);
+  sendAudioChunkB64(b64,rms);
+ };
+ micSource.connect(micProcessor);
+ micProcessor.connect(micMuteGain);
+ micMuteGain.connect(ctx.destination);
+}
+
+function setupMicPipeline(ctx){
+ micSource=ctx.createMediaStreamSource(micStream);
+ if(ctx.audioWorklet&&window.AudioWorkletNode){
+  ctx.audioWorklet.addModule(getWorkletBlobURL()).then(function(){
+   if(!liveActive||!micSource)return;
+   micWorklet=new AudioWorkletNode(ctx,'pcm16-downsampler');
+   micMuteGain=ctx.createGain();
+   micMuteGain.gain.value=0;
+   micWorklet.port.onmessage=function(ev){
+    if(!liveActive||!liveReady||!ev.data||!ev.data.pcm)return;
+    var int16=new Int16Array(ev.data.pcm);
+    sendAudioChunkB64(pcm16BufferToBase64(int16),ev.data.rms||0);
+   };
+   micSource.connect(micWorklet);
+   micWorklet.connect(micMuteGain);
+   micMuteGain.connect(ctx.destination);
+  }).catch(function(){
+   if(liveActive&&micSource)attachLegacyScriptProcessor(ctx);
+  });
+ }else{
+  attachLegacyScriptProcessor(ctx);
  }
- return btoa(bin);
 }
 
 function playPCMBase64(b64,sampleRate){
@@ -755,17 +786,18 @@ function stopLiveSession(msg,isErr){
  stopAudioPlayback();
  if(vizRAF){cancelAnimationFrame(vizRAF);vizRAF=null}
  setOrbLevel(1);
- if(micProcessor){try{micProcessor.disconnect()}catch(e){}micProcessor=null}
+ if(micWorklet){try{micWorklet.port.onmessage=null;micWorklet.disconnect()}catch(e){}micWorklet=null}
+ if(micProcessor){try{micProcessor.onaudioprocess=null;micProcessor.disconnect()}catch(e){}micProcessor=null}
+ if(micMuteGain){try{micMuteGain.disconnect()}catch(e){}micMuteGain=null}
  if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
  if(micStream){micStream.getTracks().forEach(function(t){t.stop()});micStream=null}
  if(liveWS){try{liveWS.close()}catch(e){}liveWS=null}
  $('orb-modal').classList.remove('on');
  unduck();
- wakeScreen(15000);
- setOrbState(isErr?'err':'',msg||buildIdleStatus());
- // Chờ phần cứng micro giải phóng hoàn toàn rồi mới bật lại SpeechRecognition
+ wakeScreen(10000);
+ setOrbState(isErr?'err':'',msg||(want?'Rảnh tay đang bật · Chờ: “'+CFG.wake+'”':'Chạm quả cầu thoại để nói chuyện trực tiếp'));
  if(want){
-  setTimeout(startWakeRec,500);
+  setTimeout(function(){startWakeRec();startSoundMeter()},450);
  }
 }
 
@@ -841,8 +873,8 @@ function startLiveSession(initialText){
   setOrbState('err','Chưa nhập khóa API Gemini trong Cài đặt');
   return;
  }
- // Dừng SpeechRecognition trước để nhường quyền micro độc quyền cho getUserMedia
  stopWakeRec();
+ stopSoundMeter();
  duck();
  manualClose=false;
  liveActive=true;
@@ -860,112 +892,89 @@ function startLiveSession(initialText){
   outAnalyser.connect(ctx.destination);
  }
 
- // Đợi 150ms cho SpeechRecognition nhả micro trên Android/Chrome
- setTimeout(function(){
-  if(!liveActive)return;
-  navigator.mediaDevices.getUserMedia({
-   audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}
-  }).then(function(stream){
-   if(!liveActive){stream.getTracks().forEach(function(t){t.stop()});return}
-   micStream=stream;
-   var wsUrl='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key);
-   liveWS=new WebSocket(wsUrl);
+ navigator.mediaDevices.getUserMedia({
+  audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}
+ }).then(function(stream){
+  if(!liveActive){stream.getTracks().forEach(function(t){t.stop()});return}
+  micStream=stream;
+  var wsUrl='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key);
+  liveWS=new WebSocket(wsUrl);
 
-   liveWS.onopen=function(){
-    var now=new Date();
-    var modelPath=CFG.model.indexOf('models/')===0?CFG.model:('models/'+CFG.model);
-    var sys='Bạn là trợ lý giọng nói thông minh đặt trên bàn. Hãy trò chuyện bằng tiếng Việt tự nhiên, gần gũi, ngắn gọn và súc tích như đang đàm thoại trực tiếp. Thời gian hiện tại là '+now.toLocaleString('vi-VN')+', '+lunarNow+'. Thời tiết hiện tại: '+(wtxt||'không rõ')+'.';
-    liveWS.send(JSON.stringify({
-     setup:{
-      model:modelPath,
-      generationConfig:{
-       responseModalities:['AUDIO'],
-       speechConfig:{
-        voiceConfig:{
-         prebuiltVoiceConfig:{voiceName:CFG.voice||'Aoede'}
-        }
+  liveWS.onopen=function(){
+   var now=new Date();
+   var modelPath=CFG.model.indexOf('models/')===0?CFG.model:('models/'+CFG.model);
+   var sys='Bạn là trợ lý giọng nói thông minh đặt trên bàn. Hãy trò chuyện bằng tiếng Việt tự nhiên, gần gũi, ngắn gọn và súc tích như đang đàm thoại trực tiếp. Thời gian hiện tại là '+now.toLocaleString('vi-VN')+', '+lunarNow+'. Thời tiết hiện tại: '+(wtxt||'không rõ')+'.';
+   liveWS.send(JSON.stringify({
+    setup:{
+     model:modelPath,
+     generationConfig:{
+      responseModalities:['AUDIO'],
+      speechConfig:{
+       voiceConfig:{
+        prebuiltVoiceConfig:{voiceName:CFG.voice||'Aoede'}
        }
-      },
-      systemInstruction:{parts:[{text:sys}]},
-      inputAudioTranscription:{},
-      outputAudioTranscription:{}
-     }
-    }));
-
-    micSource=ctx.createMediaStreamSource(micStream);
-    micProcessor=ctx.createScriptProcessor(4096,1,1);
-    var muteGain=ctx.createGain();
-    muteGain.gain.value=0;
-    micProcessor.onaudioprocess=function(e){
-     if(!liveActive||!liveReady||!liveWS||liveWS.readyState!==1)return;
-     var input=e.inputBuffer.getChannelData(0);
-     var sum=0;
-     for(var i=0;i<input.length;i+=4)sum+=input[i]*input[i];
-     var rms=Math.sqrt(sum/(input.length/4));
-     if(!aiSpeaking)setOrbLevel(1+Math.min(0.65,rms*4.5));
-
-     var b64=floatTo16BitBase64(input,ctx.sampleRate);
-     liveWS.send(JSON.stringify({
-      realtimeInput:{
-       mediaChunks:[{mimeType:'audio/pcm;rate=16000',data:b64}]
       }
-     }));
-    };
-    micSource.connect(micProcessor);
-    micProcessor.connect(muteGain);
-    muteGain.connect(ctx.destination);
-    startVisualizer();
-   };
-
-   liveWS.onmessage=function(ev){
-    if(ev.data instanceof Blob){
-     ev.data.text().then(handleLiveMessage);
-    }else{
-     handleLiveMessage(ev.data);
+     },
+     systemInstruction:{parts:[{text:sys}]},
+     inputAudioTranscription:{},
+     outputAudioTranscription:{}
     }
-   };
+   }));
 
-   liveWS.onerror=function(){
-    if(!manualClose)stopLiveSession('Lỗi kết nối WebSocket Gemini Live',true);
-   };
+   setupMicPipeline(ctx);
+   startVisualizer();
+  };
 
-   liveWS.onclose=function(ev){
-    if(manualClose)return;
-    var reason=ev.reason?(' ('+ev.reason+')'):'';
-    if(ev.code===1008||ev.code===1007){
-     $('reply').innerHTML='<i>Không kết nối được:</i> Kiểm tra lại Khóa API hoặc chọn mô hình khác trong <b>Cài đặt</b>'+esc(reason);
-     stopLiveSession('Lỗi xác thực hoặc tên mô hình Live',true);
-    }else{
-     stopLiveSession('Đã kết thúc phiên hội thoại'+reason,false);
-    }
-   };
-  }).catch(function(err){
-   $('reply').innerHTML='<i>Không mở được micro:</i> '+esc(err.message||err.name)+'. Hãy cấp quyền micro hoặc dùng Cài đặt > Kiểm tra micro.';
-   stopLiveSession('Micro bị chặn hoặc không khả dụng',true);
-  });
- },150);
+  liveWS.onmessage=function(ev){
+   if(ev.data instanceof Blob){
+    ev.data.text().then(handleLiveMessage);
+   }else{
+    handleLiveMessage(ev.data);
+   }
+  };
+
+  liveWS.onerror=function(){
+   if(!manualClose)stopLiveSession('Lỗi kết nối WebSocket Gemini Live',true);
+  };
+
+  liveWS.onclose=function(ev){
+   if(manualClose)return;
+   var reason=ev.reason?(' ('+ev.reason+')'):'';
+   if(ev.code===1008||ev.code===1007){
+    $('reply').innerHTML='<i>Không kết nối được:</i> Kiểm tra lại Khóa API hoặc chọn mô hình khác trong <b>Cài đặt</b>'+esc(reason);
+    stopLiveSession('Lỗi xác thực hoặc tên mô hình Live',true);
+   }else{
+    stopLiveSession('Đã kết thúc phiên hội thoại'+reason,false);
+   }
+  };
+ }).catch(function(err){
+  $('reply').innerHTML='<i>Không mở được micro:</i> '+esc(err.message||err.name)+'. Hãy cấp quyền micro hoặc dùng Cài đặt > Kiểm tra micro.';
+  stopLiveSession('Micro bị chặn hoặc không khả dụng',true);
+ });
 }
 
-/* ---------- Rảnh tay (Chỉ dùng SpeechRecognition, không tranh chấp micro) ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false;
+/* ---------- Rảnh tay (Wake Word + Sound Wake đơn luồng) ---------- */
+var rec=null,want=false,running=false;
 function updateMicBtn(){var b=$('mic');b.textContent=want?'Tắt mic':'Bật mic';b.classList.toggle('on',want)}
-function stopWakeRec(){running=false;if(rec){try{rec.onend=null;rec.abort()}catch(e){}rec=null}}
+function stopWakeRec(){running=false;if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}}
 function startWakeRec(){
  if(!SR||!want||liveActive||running)return;
  rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
- rec.onstart=function(){running=true;if(!liveActive)setOrbState('',buildIdleStatus())};
+ rec.onstart=function(){running=true;if(!liveActive)setOrbState('','Rảnh tay đang bật · Chờ: “'+CFG.wake+'”')};
+ // Dùng trực tiếp sự kiện âm thanh/giọng nói của SpeechRecognition để đánh thức màn hình mà không mở thêm luồng getUserMedia thứ 2
+ rec.onsoundstart=triggerSoundWake;
+ rec.onspeechstart=triggerSoundWake;
  rec.onresult=function(e){
   for(var i=e.resultIndex;i<e.results.length;i++){
    if(e.results[i].isFinal)heardWake(e.results[i][0].transcript);
   }
  };
  rec.onerror=function(e){
-  running=false;
   if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){
-   want=false;updateMicBtn();setOrbState('err','Micro bị chặn. Vào Cài đặt > Kiểm tra micro');
+   want=false;stopSoundMeter();updateMicBtn();setOrbState('err','Micro bị chặn. Vào Cài đặt > Kiểm tra micro');
   }
  };
- rec.onend=function(){running=false;if(want&&!liveActive)setTimeout(startWakeRec,450)};
+ rec.onend=function(){running=false;if(want&&!liveActive)setTimeout(startWakeRec,400)};
  try{rec.start()}catch(e){running=false}
 }
 
@@ -974,7 +983,7 @@ function heardWake(t){
  var nt=norm(t),idx=-1,w='',ws=CFG.wake.split(/[,;|]/);
  for(var k=0;k<ws.length;k++){var x=norm(ws[k].trim());if(x&&nt.indexOf(x)>=0){w=x;idx=nt.indexOf(x);break}}
  if(idx<0)return;
- wakeScreen(30000);
+ wakeScreen(20000);
  var rest=t.slice(idx+w.length).replace(/^[\s,.!?]+/,'').trim();
  if(rest&&musicCmd(rest))return;
  startLiveSession(rest);
@@ -1021,7 +1030,7 @@ setPP();mTitle();
 /* ---------- Điều khiển & Sự kiện ---------- */
 var wl=null;function lock(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.onrelease=function(){wl=null}}).catch(function(){})}catch(e){}}
 function fs(){try{var el=document.documentElement;if(!(document.fullscreenElement||document.webkitFullscreenElement)){var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(e){}}
-document.addEventListener('visibilitychange',function(){if(!document.hidden){lock();wakeScreen(15000)}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){lock();wakeScreen(10000)}});
 
 $('talk').onclick=function(){
  fs();lock();ensureAudioCtx();
@@ -1046,35 +1055,21 @@ $('orb-big-wrap').onclick=function(){
 
 $('mic').onclick=function(){
  fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();ensureAudioCtx();
- if(!SR){setOrbState('err','Trình duyệt không hỗ trợ nhận diện từ khóa rảnh tay');return}
  if(want){
   want=false;
   stopWakeRec();
+  stopSoundMeter();
   updateMicBtn();
-  if(!liveActive)setOrbState('',buildIdleStatus());
+  if(!liveActive)setOrbState('','Mic rảnh tay & cảm biến âm thanh đã tắt');
   return;
  }
  want=true;
  updateMicBtn();
- if(!liveActive)startWakeRec();
-};
-
-$('cam').onclick=function(){
- fs();lock();
- if(camWant){
-  camWant=false;
-  stopCamSensor();
-  updateCamBtn();
-  if(!liveActive)setOrbState('',buildIdleStatus());
-  return;
+ if(!liveActive){
+  startWakeRec();
+  startSoundMeter();
+  if(!SR)setOrbState('','Đã bật cảm biến âm thanh bật màn hình');
  }
- if(!CFG.camWake){
-  CFG.camWake=true;
-  save();
- }
- camWant=true;
- updateCamBtn();
- startCamSensor();
 };
 
 function openTyp(){$('typ').className='on';$('ti').focus();wakeScreen(30000)}
@@ -1093,20 +1088,11 @@ $('kb').onclick=openTyp;$('tx').onclick=closeTyp;$('ts').onclick=sendTyp;
 $('ti').onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)sendTyp()};
 
 $('b_mic').onclick=function(){
- var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file nên Chrome có thể chặn quyền. Nên mở qua https:// hoặc http://localhost.')};
+ var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không'),'AudioWorklet: '+(window.AudioWorkletNode?'có':'dự phòng')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file (content/file) nên Chrome có thể chặn micro. Nên mở qua https:// hoặc http://localhost.')};
  var pr=navigator.permissions?navigator.permissions.query({name:'microphone'}):Promise.reject();
  pr.then(function(r){o.push('Quyền micro: '+r.state)}).catch(function(){o.push('Quyền micro: không rõ')}).then(function(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){o.push('getUserMedia: không có');out();return}
   return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});o.push('Thử micro: OK')}).catch(function(e){o.push('Thử micro: lỗi '+e.name)}).then(out)
- })
-};
-
-$('b_cam').onclick=function(){
- var o=['Bảo mật: '+(window.isSecureContext?'có':'không')],out=function(){$('diag').textContent=o.join(' · ')};
- var pr=navigator.permissions?navigator.permissions.query({name:'camera'}):Promise.reject();
- pr.then(function(r){o.push('Quyền camera: '+r.state)}).catch(function(){o.push('Quyền camera: không rõ')}).then(function(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){o.push('getUserMedia: không có');out();return}
-  return navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}}).then(function(st){st.getTracks().forEach(function(t){t.stop()});o.push('Thử camera trước: OK')}).catch(function(e){o.push('Thử camera: lỗi '+e.name)}).then(out)
  })
 };
 
@@ -1132,10 +1118,9 @@ $('gear').onclick=function(){
  $('f_wake').value=CFG.wake;
  $('f_dim').value=CFG.dimSec;
  $('f_sleep').value=CFG.sleepSec;
- $('f_cwake').checked=!!CFG.camWake;
- $('f_cwake_min').value=CFG.camWakeMin||5;
- $('f_sens').value=CFG.camSens;
- $('sens_val').textContent=CFG.camSens;
+ $('f_swake').checked=!!CFG.soundWake;
+ $('f_sens').value=CFG.soundSens;
+ $('sens_val').textContent=CFG.soundSens;
  $('f_nstart').value=CFG.nightStart;
  $('f_nend').value=CFG.nightEnd;
  $('f_chime').checked=!!CFG.chimeOn;
@@ -1155,7 +1140,7 @@ $('f_model_sel').onchange=function(){
   $('f_model').value=this.value;
  }
 };
-$('b_close').onclick=function(){$('set').className='';wakeScreen(15000)};
+$('b_close').onclick=function(){$('set').className='';wakeScreen(10000)};
 $('b_save').onclick=function(){
  CFG.key=$('f_key').value.trim();
  var selVal=$('f_model_sel').value;
@@ -1165,9 +1150,8 @@ $('b_save').onclick=function(){
 
  var dSec=parseInt($('f_dim').value,10);if(!isNaN(dSec)&&dSec>=0)CFG.dimSec=dSec;
  var sSec=parseInt($('f_sleep').value,10);if(!isNaN(sSec)&&sSec>=0)CFG.sleepSec=sSec;
- CFG.camWake=$('f_cwake').checked;
- var cMin=parseInt($('f_cwake_min').value,10);if(!isNaN(cMin)&&cMin>=1)CFG.camWakeMin=cMin;
- var sens=parseInt($('f_sens').value,10);if(!isNaN(sens))CFG.camSens=sens;
+ CFG.soundWake=$('f_swake').checked;
+ var sens=parseInt($('f_sens').value,10);if(!isNaN(sens))CFG.soundSens=sens;
  var ns=parseInt($('f_nstart').value,10);if(!isNaN(ns)&&ns>=0&&ns<=23)CFG.nightStart=ns;
  var ne=parseInt($('f_nend').value,10);if(!isNaN(ne)&&ne>=0&&ne<=23)CFG.nightEnd=ne;
 
@@ -1178,13 +1162,11 @@ $('b_save').onclick=function(){
  var lat=parseFloat($('f_lat').value),lon=parseFloat($('f_lon').value);
  if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;
 
- save();weather();$('set').className='';wakeScreen(15000);
- if(!CFG.camWake&&camWant){
-  camWant=false;stopCamSensor();updateCamBtn();
- }else if(CFG.camWake&&camWant&&!camTimer){
-  startCamSensor();
+ save();weather();$('set').className='';wakeScreen(10000);
+ if(want&&!liveActive){
+  stopSoundMeter();
+  if(CFG.soundWake)startSoundMeter();
  }
- if(!liveActive)setOrbState('',buildIdleStatus());
  if(liveActive){
   stopLiveSession('Đang khởi động lại với cấu hình mới…',false);
   setTimeout(function(){startLiveSession('')},300);
@@ -1193,21 +1175,13 @@ $('b_save').onclick=function(){
 $('b_loc').onclick=function(){navigator.geolocation.getCurrentPosition(function(p){$('f_lat').value=p.coords.latitude.toFixed(4);$('f_lon').value=p.coords.longitude.toFixed(4)},function(){alert('Không lấy được vị trí')})};
 
 updateMicBtn();
-updateCamBtn();
-try{
- if(navigator.permissions){
-  if(SR){
-   navigator.permissions.query({name:'microphone'}).then(function(r){
-    if(r.state==='granted'){want=true;updateMicBtn();startWakeRec()}
-   }).catch(function(){});
-  }
-  if(CFG.camWake){
-   navigator.permissions.query({name:'camera'}).then(function(r){
-    if(r.state==='granted'){camWant=true;updateCamBtn();startCamSensor()}
-   }).catch(function(){});
-  }
- }
-}catch(e){}
+if(SR){
+ try{
+  navigator.permissions.query({name:'microphone'}).then(function(r){
+   if(r.state==='granted'){want=true;updateMicBtn();startWakeRec();startSoundMeter()}
+  }).catch(function(){});
+ }catch(e){}
+}
 lock();
 </script>
 </body>
