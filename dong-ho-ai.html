@@ -108,7 +108,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
   <div class="tile"><div class="lb">Âm lịch</div><div id="ln"></div><div id="ly"></div></div>
   <div class="tile"><div id="wrow"><span id="wic">–</span><span id="wt">--°</span></div><div id="wd">Đang tải thời tiết…</div></div>
   <div class="tile" id="fc"></div>
-  <div class="tile wide" id="rt"><button class="tb" id="talk" aria-label="Bấm để nói"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><div id="reply"><i>Bấm micro hoặc nói câu đánh thức để hỏi trợ lý.</i></div></div>
+  <div class="tile wide" id="rt"><button class="tb" id="talk" aria-label="Bấm để nói"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><div id="reply"><i>Bấm micro hoặc nói câu đánh thức để mở ChatGPT trò chuyện.</i></div></div>
  </div>
 </div>
 <div id="bar">
@@ -122,28 +122,25 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 
 <div id="set">
  <h2>Cài đặt</h2>
- <label>Khóa API Gemini (lấy ở aistudio.google.com)</label><input id="f_key" type="password" autocomplete="off">
- <label>Mô hình Gemini</label><input id="f_model">
- <label>Câu đánh thức (nhập nhiều câu, cách nhau dấu phẩy)</label><input id="f_wake">
+ <label>Câu đánh thức mở ChatGPT (nhập nhiều câu, cách nhau dấu phẩy)</label><input id="f_wake">
  <label>Vĩ độ</label><input id="f_lat" inputmode="decimal">
  <label>Kinh độ</label><input id="f_lon" inputmode="decimal">
  <div class="row">
   <button class="btn" id="b_save">Lưu</button>
   <button class="btn" id="b_loc">Lấy vị trí</button>
-  <button class="btn" id="b_say">Thử giọng đọc</button>
   <button class="btn" id="b_mic">Kiểm tra micro</button>
   <button class="btn" id="b_mclr">Xóa danh sách nhạc</button>
   <button class="btn" id="b_close">Đóng</button>
  </div>
  <p id="diag"></p>
- <p>Màn hình tự tắt (đen hoàn toàn) từ 0h đến 4h sáng. Chạm vào màn hình để xem lại 15 giây. Micro vẫn nghe trong lúc đó.</p>
+ <p>Chế độ ChatGPT: Chạm nút micro hoặc gọi từ đánh thức sẽ nhường micro và mở thẳng ứng dụng ChatGPT trên điện thoại (các lệnh nhạc như “chuyển bài”, “tạm dừng nhạc” vẫn xử lý trực tiếp tại đồng hồ).</p>
+ <p>Màn hình tự tắt (đen hoàn toàn) từ 0h đến 4h sáng. Chạm vào màn hình để xem lại 15 giây.</p>
 </div>
 
 <script>
 var $=function(i){return document.getElementById(i)};
-var CFG={key:'',model:'gemini-2.5-flash',wake:'dậy đi, trợ lý ơi',lat:21.0285,lon:105.8542};
+var CFG={wake:'dậy đi, trợ lý ơi',lat:21.0285,lon:105.8542};
 try{var sv=JSON.parse(localStorage.getItem('dhai')||'{}');for(var k in sv)CFG[k]=sv[k]}catch(e){}
-if(CFG.model==='gemini-3.8-flash')CFG.model='gemini-2.5-flash';
 function save(){try{localStorage.setItem('dhai',JSON.stringify(CFG))}catch(e){}}
 
 /* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
@@ -230,10 +227,11 @@ function weather(){
   $('fc').innerHTML=h}).catch(function(){$('wd').textContent='Không tải được thời tiết (kiểm tra mạng)'})}
 weather();setInterval(weather,20*60000);
 
-/* ---------- Giọng nói + Gemini ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false,speaking=false,awaitUntil=0,busy=false,hist=[],idleTimer=null,wakeLockTs=0,waitRecReady=false;
+/* ---------- Giọng nói + Mở ChatGPT ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false,awaitUntil=0,idleTimer=null,wakeLockTs=0,waitRecReady=false,pausedForApp=false;
+var IS_ANDROID=/Android/i.test(navigator.userAgent);
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
-function resetIdleAfter(ms){clearTimeout(idleTimer);idleTimer=setTimeout(function(){if(Date.now()>=awaitUntil&&!busy&&!speaking)idle()},ms)}
+function resetIdleAfter(ms){clearTimeout(idleTimer);idleTimer=setTimeout(function(){if(Date.now()>=awaitUntil)idle()},ms)}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
 function fuzzyVn(s){return norm(s).replace(/\b(gi|v|r)/g,'d').replace(/\bch/g,'tr')}
 function matchWake(raw){
@@ -247,22 +245,38 @@ function matchWake(raw){
  return null;
 }
 function status(t,c){var e=$('st');e.textContent=t;e.className=c||'';$('talk').className='tb'+(c?' '+c:'')}
-function idle(){waitRecReady=false;unduck();if(!SR)return status('Trình duyệt không hỗ trợ nhận giọng nói','err');
+function idle(){waitRecReady=false;unduck();if(!SR)return status('Chạm micro để mở ChatGPT');
  status(want?'Đang chờ: “'+CFG.wake+'”':'Mic đang tắt');$('mic').textContent=want?'Tắt mic':'Bật mic'}
-function showReply(q,a){$('reply').innerHTML='<i>Bạn:</i> '+esc(q)+(a?'<br><i>Trợ lý:</i> '+esc(a):'');peek(25000)}
-function voice(){var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++)if(/^vi/i.test(v[i].lang))return v[i];return null}
-function say(t,cb){try{if(rec)rec.stop()}catch(e){}
- speechSynthesis.cancel();speaking=true;var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';var v=voice();if(v)u.voice=v;
- var done=function(){if(!speaking)return;speaking=false;if(cb)cb();else startRec()};
- u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+function showReply(q,a){$('reply').innerHTML='<i>Bạn:</i> '+esc(q)+(a?'<br><i>ChatGPT:</i> '+esc(a):'');peek(25000)}
+
+function openChatGPT(q){
+ awaitUntil=0;clearTimeout(idleTimer);
+ // Nhả micro trình duyệt để ứng dụng ChatGPT chiếm quyền thu âm ngay lập tức
+ if(running&&rec){pausedForApp=true;try{rec.stop()}catch(e){}}
+ status('Đang mở ChatGPT…','think');
+ showReply(q||'Mở chế độ trò chuyện giọng nói','Đang chuyển sang ứng dụng ChatGPT…');
+ var url;
+ if(q){
+  url='https://chatgpt.com/?q='+encodeURIComponent(q);
+ }else if(IS_ANDROID){
+  url='intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end';
+ }else{
+  url='https://chatgpt.com/';
+ }
+ setTimeout(function(){
+  location.href=url;
+  setTimeout(function(){if(!document.hidden){pausedForApp=false;idle();startRec()}},2500);
+ },120);
+}
+
 function armListeningWindow(){
  waitRecReady=false;
- awaitUntil=Date.now()+10000;
+ awaitUntil=Date.now()+8000;
  peek(25000);
- status('Mic đã mở, mời bạn nói…','listen');
- resetIdleAfter(10200);
+ status('Nói câu hỏi hoặc “mở ChatGPT”…','listen');
+ resetIdleAfter(8200);
 }
-function startRec(){if(!SR||!want||speaking||running)return;
+function startRec(){if(!SR||!want||running||pausedForApp)return;
  rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=true;
  rec.onstart=function(){running=true;if(waitRecReady)armListeningWindow()};
  rec.onresult=function(e){
@@ -274,12 +288,12 @@ function startRec(){if(!SR||!want||speaking||running)return;
  };
  rec.onerror=function(e){var m={'not-allowed':'Micro bị chặn. Vào Cài đặt > Kiểm tra micro','service-not-allowed':'Nhận giọng nói bị chặn. Vào Cài đặt > Kiểm tra micro','audio-capture':'Không tìm thấy micro','network':'Nhận giọng nói cần kết nối Internet'};
  if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){want=false;waitRecReady=false;status(m[e.error],'err');$('mic').textContent='Bật mic'}else if(e.error==='network')status(m.network,'err')};
- rec.onend=function(){running=false;if(want&&!speaking)setTimeout(startRec,600)};
+ rec.onend=function(){running=false;if(want&&!pausedForApp)setTimeout(startRec,600)};
  try{rec.start()}catch(e){running=false}}
-setInterval(function(){if(want&&!speaking&&!busy&&!running)startRec()},3000);
+setInterval(function(){if(want&&!running&&!pausedForApp)startRec()},3000);
 
 function heard(t,isFinal){
- t=t.trim();if(!t||busy||speaking)return;
+ t=t.trim();if(!t||pausedForApp)return;
  if(Date.now()<awaitUntil){
   if(!isFinal){status('Đang nghe: '+t,'listen');return}
   awaitUntil=0;clearTimeout(idleTimer);ask(t);return;
@@ -303,62 +317,13 @@ function heard(t,isFinal){
   var qRest=rawWords.length>wakeWords?rawWords.slice(wakeWords).join(' '):t;
   ask(qRest);
  }else{
-  peek(25000);
-  status('Đang mở micro sau tiếng Dạ…','think');
-  say('Dạ?',function(){
-   waitRecReady=true;
-   startRec();
-   setTimeout(function(){if(waitRecReady)armListeningWindow()},2200);
-  });
+  openChatGPT('');
  }
-}
-
-function callGemini(q,modelName,attempt,triedFallback){
- fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(modelName)+':generateContent?key='+encodeURIComponent(CFG.key),{
-  method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({systemInstruction:{parts:[{text:callGemini.sys}]},contents:hist,generationConfig:{maxOutputTokens:2000}})
- })
- .then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,data:j}})})
- .then(function(res){
-  var j=res.data;
-  if(!res.ok||j.error){
-   var msg=(j.error&&j.error.message)||('HTTP '+res.status);
-   var err=new Error(msg);err.status=res.status;throw err;
-  }
-  var a=j.candidates[0].content.parts.map(function(p){return p.text||''}).join('').replace(/[*#_`]/g,'').trim();
-  hist.push({role:'model',parts:[{text:a}]});
-  showReply(q,a);busy=false;status('Đang trả lời…','think');say(a,idle);
- })
- .catch(function(e){
-  var msg=e.message||'';
-  var mm=/models\/([\w.\-]+) for the latest/.exec(msg);
-  if(mm&&mm[1]!==modelName&&attempt===0){
-   CFG.model=mm[1];save();callGemini(q,mm[1],1,triedFallback);return;
-  }
-  var isOverload=e.status===503||e.status===429||/high demand|overloaded|unavailable|quota|rate|try again/i.test(msg);
-  if(isOverload&&attempt<1){
-   status('Gemini đang bận, thử lại sau 1 giây…','think');
-   setTimeout(function(){callGemini(q,modelName,attempt+1,triedFallback)},1200);
-   return;
-  }
-  if(isOverload&&!triedFallback&&modelName!=='gemini-2.5-flash-lite'){
-   status('Chuyển sang mô hình dự phòng…','think');
-   callGemini(q,'gemini-2.5-flash-lite',0,true);
-   return;
-  }
-  hist.pop();busy=false;
-  showReply(q,'Lỗi: '+msg);status('Lỗi kết nối Gemini','err');say('Xin lỗi, máy chủ đang bận, bạn thử lại sau nhé.',idle);
- });
 }
 
 function ask(q){
  if(musicCmd(q))return;
- if(!CFG.key){showReply(q,'Chưa có khóa API. Mở Cài đặt để nhập.');return say('Bạn chưa nhập khóa API Gemini trong phần cài đặt.')}
- busy=true;status('Đang suy nghĩ…','think');showReply(q,'…');
- hist.push({role:'user',parts:[{text:q}]});while(hist.length>10)hist.splice(0,2);
- var now=new Date();
- callGemini.sys='Bạn là trợ lý giọng nói đặt trên bàn. Trả lời bằng tiếng Việt tự nhiên, ngắn gọn (tối đa 3 câu), không dùng markdown, ký hiệu hay emoji vì câu trả lời được đọc thành tiếng. Bây giờ là '+now.toLocaleString('vi-VN')+', '+lunarNow+'. Thời tiết hiện tại: '+(wtxt||'không rõ')+'.';
- callGemini(q,CFG.model,0,false);
+ openChatGPT(q);
 }
 
 /* ---------- Phát nhạc ---------- */
@@ -402,7 +367,7 @@ setPP();mTitle();
 /* ---------- Điều khiển ---------- */
 var wl=null;function lock(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.onrelease=function(){wl=null}}).catch(function(){})}catch(e){}}
 function fs(){try{var el=document.documentElement;if(!(document.fullscreenElement||document.webkitFullscreenElement)){var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(e){}}
-document.addEventListener('visibilitychange',function(){if(!document.hidden)lock()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){lock();if(pausedForApp){pausedForApp=false;idle();startRec()}}});
 $('mic').onclick=function(){fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();
  if(want){want=false;try{rec.stop()}catch(e){}idle();return}
  want=true;startRec();idle()};
@@ -416,20 +381,13 @@ function closeTyp(){$('typ').className='';$('ti').blur()}
 function sendTyp(){var v=$('ti').value.trim();if(!v)return;$('ti').value='';closeTyp();peek(25000);ask(v)}
 $('kb').onclick=openTyp;$('tx').onclick=closeTyp;$('ts').onclick=sendTyp;
 $('ti').onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)sendTyp()};
-function talk(){fs();lock();
- if(speaking){speaking=false;speechSynthesis.cancel();idle();startRec();return}
- duck();want=true;
- if(running){armListeningWindow()}
- else{waitRecReady=true;status('Đang mở micro…','think');startRec();setTimeout(function(){if(waitRecReady)armListeningWindow()},2200)}
-}
+function talk(){fs();lock();duck();openChatGPT('')}
 $('talk').onclick=talk;
-$('gear').onclick=function(){$('f_key').value=CFG.key;$('f_model').value=CFG.model;$('f_wake').value=CFG.wake;$('f_lat').value=CFG.lat;$('f_lon').value=CFG.lon;$('set').className='on'};
+$('gear').onclick=function(){$('f_wake').value=CFG.wake;$('f_lat').value=CFG.lat;$('f_lon').value=CFG.lon;$('set').className='on'};
 $('b_close').onclick=function(){$('set').className=''};
-$('b_save').onclick=function(){CFG.key=$('f_key').value.trim();CFG.model=$('f_model').value.trim()||'gemini-2.5-flash';CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
+$('b_save').onclick=function(){CFG.wake=$('f_wake').value.trim()||'dậy đi, trợ lý ơi';
  var lat=parseFloat($('f_lat').value),lon=parseFloat($('f_lon').value);if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;save();weather();idle();$('set').className=''};
 $('b_loc').onclick=function(){navigator.geolocation.getCurrentPosition(function(p){$('f_lat').value=p.coords.latitude.toFixed(4);$('f_lon').value=p.coords.longitude.toFixed(4)},function(){alert('Không lấy được vị trí')})};
-$('b_say').onclick=function(){say('Xin chào, tôi là trợ lý của bạn.')};
-if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
 idle();
 if(SR){var hint=function(){if(WEB)status('Chạm nút Bật mic hoặc nút micro để bắt đầu');else status('Trang mở từ file nên micro bị chặn. Xem Cài đặt > Kiểm tra micro','err')};try{navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted'){want=true;startRec();idle()}else hint()}).catch(hint)}catch(e){hint()}}
 lock();
