@@ -2,38 +2,44 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Đồng hồ AI — Live Voice & OLED Protect</title>
+<title>Đồng hồ AI — Live Voice, Seiko Chimes & OLED Protect</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
-#app{position:fixed;inset:0;padding:3vmin 3vmin 11vmin;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:2.6vmin;transition:transform 4s ease-in-out,opacity 1.2s ease,filter 1.2s ease}
-#clock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6vmin;min-height:0;min-width:0}
-#tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:2.6vmin;min-height:0;min-width:0;transition:opacity 1s ease}
-.tile{background:#090d11;border:1px solid #1d252c;border-radius:16px;padding:1.8vmin 2.4vmin;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;overflow:hidden;transition:background 1s ease,border-color 1s ease}
+#app{position:fixed;inset:0;padding:2.2vmin 2.6vmin 9.5vmin;display:grid;grid-template-columns:1.34fr 0.66fr;grid-template-rows:minmax(0,1fr);gap:2.2vmin;transition:transform 4s ease-in-out,opacity 1.2s ease,filter 1.2s ease}
+#clock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;min-height:0;min-width:0}
+#tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:2vmin;min-height:0;min-width:0;transition:opacity 1s ease}
+.tile{background:#090d11;border:1px solid #1d252c;border-radius:16px;padding:1.5vmin 2vmin;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;overflow:hidden;transition:background 1s ease,border-color 1s ease}
 .wide{grid-column:1/-1}
-#dw{font-size:3.6vmin;color:#c9d1d9}
-#dn{font-size:13vmin;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
-#dm{font-size:3vmin;color:#8d98a3}
-.lb{font-size:3vmin;color:#8d98a3}
-#ln{font-size:10vmin;font-weight:200;line-height:1.05;color:#d6b26a}
-#ly{font-size:3.4vmin;color:#c9d1d9}
-#wrow{display:flex;align-items:center;gap:2vmin}
-#wic{font-size:7vmin}#wt{font-size:8vmin;font-weight:200}
-#wd{font-size:2.8vmin;color:#8d98a3;margin-top:.6vmin}
+#dw{font-size:3.1vmin;color:#c9d1d9}
+#dn{font-size:11vmin;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+#dm{font-size:2.6vmin;color:#8d98a3}
+.lb{font-size:2.6vmin;color:#8d98a3}
+#ln{font-size:8.6vmin;font-weight:200;line-height:1.05;color:#d6b26a}
+#ly{font-size:2.9vmin;color:#c9d1d9}
+#wrow{display:flex;align-items:center;gap:1.6vmin}
+#wic{font-size:6vmin}#wt{font-size:6.8vmin;font-weight:200}
+#wd{font-size:2.4vmin;color:#8d98a3;margin-top:.5vmin}
 #fc{justify-content:space-around}
-.fd{display:flex;justify-content:space-between;font-size:3vmin;color:#8d98a3}
+.fd{display:flex;justify-content:space-between;font-size:2.6vmin;color:#8d98a3}
 .fd b{color:#c9d1d9;font-weight:400}
-#flip{font-size:16vw;font-weight:700;font-family:"Helvetica Neue",Arial,Roboto,sans-serif;align-self:center}
+
+/* ---------- Đồng hồ lật cỡ lớn nhìn xa ---------- */
+#flip{font-size:21.5vw;font-weight:700;font-family:"Helvetica Neue",Arial,Roboto,sans-serif;align-self:center;line-height:1}
 #digs{display:flex;align-items:center;justify-content:center}
-.d{position:relative;display:inline-block;width:.6em;height:.8em;margin:0 .02em;perspective:.9em}
-.gp{display:inline-block;width:.22em}
-.h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#000}
-.u,.fu{top:0}.l,.fl{bottom:0}
-.g{display:block;height:.8em;line-height:.8em;text-align:center;color:#f2f2f4;transition:color 1.2s ease}
-.l .g,.fl .g{margin-top:-.4em}
+.d{position:relative;display:inline-block;width:.62em;height:.88em;margin:0 .024em;perspective:1.1em;border-radius:.06em;box-shadow:0 0 0 1px #161d24}
+.gp{display:inline-block;width:.22em;position:relative}
+.gp::before,.gp::after{content:"";position:absolute;left:50%;width:.08em;height:.08em;margin-left:-.04em;border-radius:50%;background:#3b4652}
+.gp::before{top:-.18em}
+.gp::after{top:.1em}
+.h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#070a0d}
+.u,.fu{top:0;border-top-left-radius:.06em;border-top-right-radius:.06em}
+.l,.fl{bottom:0;border-bottom-left-radius:.06em;border-bottom-right-radius:.06em}
+.g{display:block;height:.88em;line-height:.88em;text-align:center;color:#f8fafc;transition:color 1.2s ease;letter-spacing:-.02em}
+.l .g,.fl .g{margin-top:-.44em}
 .fu,.fl{display:none;z-index:2}
 .fu{transform-origin:50% 100%}
 .fl{transform-origin:50% 0;transform:rotateX(90deg)}
@@ -41,50 +47,53 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 .go .fl{display:block;animation:fl .22s .22s ease-out forwards}
 @keyframes fu{to{transform:rotateX(-90deg)}}
 @keyframes fl{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
-.d:after{content:"";position:absolute;left:-3%;right:-3%;top:50%;height:.04em;margin-top:-.02em;background:#000;z-index:3}
-#sub{display:flex;justify-content:space-between;align-items:center;margin-top:.14em;padding:0 .04em;font-size:.28em}
-#wk{white-space:nowrap;color:#f2f2f4}
-#dpt{font-size:.6em;font-weight:600;color:#8d98a3;margin-left:.3em}
+.d:after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:.035em;margin-top:-.0175em;background:#000;z-index:3}
+#sub{display:flex;justify-content:space-between;align-items:center;margin-top:.12em;padding:0 .03em;font-size:.25em}
+#wk{white-space:nowrap;color:#f2f2f4;font-weight:500}
+#dpt{font-size:.62em;font-weight:600;color:#9aa5b1;margin-left:.3em}
 #secs{display:flex}
-#secs .g{color:#aeb6bf}
-#mus{width:84%;align-self:center;flex:none;gap:.4vmin;transition:opacity 1s ease}
-#mt{text-align:center;font-size:3.3vmin;color:#c9d1d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#secs .d{box-shadow:0 0 0 1px #12181f}
+#secs .g{color:#cbd5e1}
+
+/* ---------- Trình phát nhạc gọn dưới đồng hồ ---------- */
+#mus{width:92%;align-self:center;flex:none;gap:.35vmin;padding:1.2vmin 2vmin;transition:opacity 1s ease}
+#mt{text-align:center;font-size:2.9vmin;color:#c9d1d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mt.e{color:#6b7580}
-#pbw{display:flex;align-items:center;gap:1.8vmin;font-size:2.4vmin;color:#6b7580;font-variant-numeric:tabular-nums}
-#pb{flex:1;padding:1.8vmin 0}
-#pk{height:.9vmin;background:#1d252c;border-radius:1vmin;overflow:hidden}
+#pbw{display:flex;align-items:center;gap:1.6vmin;font-size:2.2vmin;color:#6b7580;font-variant-numeric:tabular-nums}
+#pb{flex:1;padding:1.2vmin 0;cursor:pointer}
+#pk{height:.8vmin;background:#1d252c;border-radius:1vmin;overflow:hidden}
 #pf{height:100%;width:0;background:#d6b26a;border-radius:1vmin}
-#mc{position:relative;display:flex;align-items:center;justify-content:center;gap:3.6vmin}
-.ib{width:9vmin;height:9vmin;padding:0;border-radius:50%;border:1px solid #2a343c;background:#0e1318;color:#e9edf1;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .1s}
-.ib svg{width:4.4vmin;height:4.4vmin;fill:currentColor;display:block}
+#mc{position:relative;display:flex;align-items:center;justify-content:center;gap:3vmin}
+.ib{width:7.4vmin;height:7.4vmin;padding:0;border-radius:50%;border:1px solid #2a343c;background:#0e1318;color:#e9edf1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .1s}
+.ib svg{width:3.8vmin;height:3.8vmin;fill:currentColor;display:block}
 .ib:active{transform:scale(.9);background:#1c262e}
-.ib.pp{width:11.5vmin;height:11.5vmin;background:#d6b26a;border-color:#d6b26a;color:#050709}
-.ib.pp svg{width:5.6vmin;height:5.6vmin}
-#ma{position:absolute;right:0;width:7vmin;height:7vmin}
-#ma svg{width:3.6vmin;height:3.6vmin}
+.ib.pp{width:9.4vmin;height:9.4vmin;background:#d6b26a;border-color:#d6b26a;color:#050709}
+.ib.pp svg{width:4.6vmin;height:4.6vmin}
+#ma{position:absolute;right:0;width:6.2vmin;height:6.2vmin}
+#ma svg{width:3.2vmin;height:3.2vmin}
 
 /* ---------- Quả cầu thoại (Voice Orb) ---------- */
-#rt{grid-column:1/-1;justify-self:center;width:88%;flex-direction:row;align-items:center;justify-content:flex-start;gap:2.6vmin;position:relative;border-color:#1f2c38}
+#rt{grid-column:1/-1;justify-self:center;width:94%;flex-direction:row;align-items:center;justify-content:flex-start;gap:2.2vmin;position:relative;border-color:#1f2c38}
 #rt.active{border-color:#265b8a;background:radial-gradient(circle at 14% 50%,rgba(45,140,255,.14),#090d11 65%)}
-.orb-btn{position:relative;flex:none;width:13.5vmin;height:13.5vmin;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;outline:none}
+.orb-btn{position:relative;flex:none;width:11.5vmin;height:11.5vmin;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;outline:none}
 .orb-btn:active{transform:scale(.93)}
-.orb-halo{position:absolute;inset:-1.2vmin;border-radius:50%;background:radial-gradient(circle,rgba(56,163,255,.35) 0%,rgba(16,185,129,.12) 55%,transparent 72%);opacity:.45;transform:scale(var(--lvl,1));transition:transform .08s linear,opacity .3s;pointer-events:none}
-.orb-core{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 2.4vmin rgba(59,130,246,.45),inset 0 0 1.8vmin rgba(255,255,255,.55);background:radial-gradient(circle at 32% 28%,#e0f2fe 0%,#60a5fa 32%,#2563eb 68%,#0f172a 100%);transform:scale(calc(0.94 + (var(--lvl,1) - 1)*0.32));transition:transform .08s linear,filter .3s}
+.orb-halo{position:absolute;inset:-1.1vmin;border-radius:50%;background:radial-gradient(circle,rgba(56,163,255,.35) 0%,rgba(16,185,129,.12) 55%,transparent 72%);opacity:.45;transform:scale(var(--lvl,1));transition:transform .08s linear,opacity .3s;pointer-events:none}
+.orb-core{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 2.2vmin rgba(59,130,246,.45),inset 0 0 1.6vmin rgba(255,255,255,.55);background:radial-gradient(circle at 32% 28%,#e0f2fe 0%,#60a5fa 32%,#2563eb 68%,#0f172a 100%);transform:scale(calc(0.94 + (var(--lvl,1) - 1)*0.32));transition:transform .08s linear,filter .3s}
 .orb-core::before{content:"";position:absolute;inset:-25%;background:conic-gradient(from 0deg,rgba(255,255,255,.55),rgba(56,189,248,.1),rgba(16,185,129,.45),rgba(147,197,253,.2),rgba(255,255,255,.55));animation:orbSpin 7s linear infinite;mix-blend-mode:overlay}
 .orb-core::after{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.15) 38%,transparent 65%);pointer-events:none}
 .orb-btn.connecting .orb-core{filter:hue-rotate(35deg) brightness(1.05);animation:orbPulse 1.1s ease-in-out infinite}
 .orb-btn.listen .orb-halo{opacity:.9;background:radial-gradient(circle,rgba(56,189,248,.55) 0%,rgba(52,211,153,.22) 58%,transparent 75%)}
-.orb-btn.listen .orb-core{box-shadow:0 0 3.2vmin rgba(56,189,248,.75),inset 0 0 2vmin rgba(255,255,255,.7)}
-.orb-btn.speak .orb-core{background:radial-gradient(circle at 35% 30%,#ecfdf5 0%,#34d399 30%,#0284c7 70%,#082f49 100%);box-shadow:0 0 3.6vmin rgba(52,211,153,.8),inset 0 0 2.2vmin rgba(255,255,255,.75)}
+.orb-btn.listen .orb-core{box-shadow:0 0 3vmin rgba(56,189,248,.75),inset 0 0 1.8vmin rgba(255,255,255,.7)}
+.orb-btn.speak .orb-core{background:radial-gradient(circle at 35% 30%,#ecfdf5 0%,#34d399 30%,#0284c7 70%,#082f49 100%);box-shadow:0 0 3.4vmin rgba(52,211,153,.8),inset 0 0 2vmin rgba(255,255,255,.75)}
 .orb-btn.err .orb-core{background:radial-gradient(circle at 35% 30%,#fee2e2 0%,#f87171 40%,#991b1b 85%);box-shadow:0 0 2vmin rgba(248,113,113,.5)}
 @keyframes orbSpin{to{transform:rotate(360deg)}}
 @keyframes orbPulse{0%,100%{transform:scale(.95)}50%{transform:scale(1.06)}}
 
-#rt-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5vmin}
+#rt-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.4vmin}
 #rt-head{display:flex;align-items:center;justify-content:space-between;gap:1vmin}
-#rt-badge{font-size:2.3vmin;letter-spacing:.03em;color:#60a5fa;font-weight:600;text-transform:uppercase}
+#rt-badge{font-size:2.1vmin;letter-spacing:.03em;color:#60a5fa;font-weight:600;text-transform:uppercase}
 #rt.active #rt-badge{color:#34d399}
-#reply{font-size:3.1vmin;color:#c9d1d9;line-height:1.32;max-height:12vmin;overflow-y:auto}
+#reply{font-size:2.7vmin;color:#c9d1d9;line-height:1.3;max-height:11vmin;overflow-y:auto}
 #reply i{color:#6b7580;font-style:normal}
 
 /* Chế độ phóng to quả cầu thoại */
@@ -98,31 +107,35 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #orb-modal.speak #orb-big{background:radial-gradient(circle at 34% 28%,#ecfdf5 0%,#6ee7b7 30%,#0284c7 68%,#082f49 100%);box-shadow:0 0 8vmin rgba(52,211,153,.7),inset 0 0 4.5vmin rgba(255,255,255,.75)}
 #orb-cap{max-width:82vw;text-align:center;font-size:3.6vmin;color:#cbd5e1;line-height:1.4;min-height:5vmin}
 #orb-ctrls{display:flex;gap:3vmin}
-.obtn{padding:1.6vmin 4.4vmin;border-radius:50px;border:1px solid #2a394a;background:#0c131d;color:#e2e8f0;font-size:3.2vmin;font-family:inherit}
+.obtn{padding:1.6vmin 4.4vmin;border-radius:50px;border:1px solid #2a394a;background:#0c131d;color:#e2e8f0;font-size:3.2vmin;font-family:inherit;cursor:pointer}
 .obtn.end{border-color:#7f1d1d;background:#2a0e12;color:#fca5a5}
 
 #typ{position:fixed;left:0;right:0;top:0;display:none;gap:2vmin;padding:2.5vmin 4vmin;background:#05080a;border-bottom:1px solid #1d252c;z-index:6}
 #typ.on{display:flex}
 #typ input{flex:1;min-width:0;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:1.6vmin 2vmin;font-size:4vmin;font-family:inherit}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2.5vw;padding:2.2vmin 4.5vmin;font-size:min(3.3vw,3vh);color:#5d6872;transition:opacity 1.2s ease}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2.2vw;padding:1.8vmin 4vmin;font-size:min(3.1vw,2.8vh);color:#5d6872;transition:opacity 1.2s ease}
 #st{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #st.listen{color:#38bdf8}#st.speak{color:#34d399}#st.think{color:#d6b26a}#st.err{color:#e07a6e}
-.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.2vmin;font-size:inherit;font-family:inherit;transition:background .15s,border-color .15s,color .15s}
+.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:.9vmin 3vmin;font-size:inherit;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .btn:active{background:#141a1f}
 .btn.on{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.12)}
 
 /* ---------- 3 Giai đoạn bảo vệ OLED & hạ nhiệt ---------- */
-/* Giai đoạn 2 (dim): Giảm sáng 22%, ẩn khung viền tĩnh, chuyển số sang hổ phách trầm */
 body.dim #app{filter:brightness(.24)}
 body.dim .tile{background:transparent;border-color:transparent}
+body.dim .d,body.dim #secs .d{box-shadow:none}
 body.dim .g{color:#a8894c}
-body.dim #mus,body.dim #tiles{opacity:.35}
+body.dim .gp::before,body.dim .gp::after{background:#6b562e}
+body.dim #mus,body.dim #tiles{opacity:.32}
 body.dim #bar{opacity:.18}
-
-/* Giai đoạn 3 (night / sleep): Tắt đen hoàn toàn 100% điểm ảnh OLED */
 body.night #app,body.night #bar{opacity:0;pointer-events:none}
 
-@media (orientation:portrait){#flip{font-size:26vw}#app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#clock{padding-top:1vmin}}
+@media (orientation:portrait){
+ #flip{font-size:31vw}
+ #app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ #clock{padding-top:1vmin}
+}
+
 #set{position:fixed;inset:0;background:#05080a;display:none;overflow:auto;padding:5vmin;z-index:5}
 #set.on{display:block}
 #set h2{font-weight:300;font-size:5vmin;margin-bottom:3vmin}
@@ -160,9 +173,9 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
    <div id="rt-body">
     <div id="rt-head">
      <span id="rt-badge">Gemini Live Voice</span>
-     <button class="btn" id="expand_orb" style="padding:.4vmin 1.8vmin;font-size:2.3vmin">Phóng to</button>
+     <button class="btn" id="expand_orb" style="padding:.4vmin 1.8vmin;font-size:2.1vmin">Phóng to</button>
     </div>
-    <div id="reply"><i>Chạm vào <b>quả cầu xanh</b> để hội thoại giọng nói thật trực tiếp. Màn hình tự làm mờ & tắt đen khi yên tĩnh để chống nóng.</i></div>
+    <div id="reply"><i>Chạm <b>quả cầu xanh</b> để nói chuyện trực tiếp. Màn hình tự làm mờ & tắt đen khi yên tĩnh để chống nóng.</i></div>
    </div>
   </div>
  </div>
@@ -194,7 +207,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 <div id="set">
  <h2>Cài đặt Đồng hồ AI</h2>
 
- <h3>1. Trợ lý giọng nói Gemini Live</h3>
+ <h3>1. Trợ lý giọng nói Gemini Live (AudioWorklet)</h3>
  <label>Khóa API Gemini (lấy miễn phí tại aistudio.google.com)</label>
  <input id="f_key" type="password" autocomplete="off" placeholder="AIza...">
  <label>Mô hình Gemini Live (âm thanh thời gian thực)</label>
@@ -217,33 +230,18 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
  <label>Câu đánh thức rảnh tay (cách nhau dấu phẩy)</label>
  <input id="f_wake">
 
- <h3>2. Bảo vệ màn hình OLED & Cảm biến âm thanh</h3>
- <div class="grid2">
-  <div>
-   <label>Tự giảm sáng sau (giây yên tĩnh)</label>
-   <input id="f_dim" type="number" min="10" max="3600" placeholder="45">
-  </div>
-  <div>
-   <label>Tắt đen hoàn toàn sau (giây yên tĩnh, 0 = không tắt)</label>
-   <input id="f_sleep" type="number" min="0" max="7200" placeholder="180">
-  </div>
- </div>
- <label class="chk"><input type="checkbox" id="f_swake"> Tự bật sáng màn hình khi có tiếng động / giọng nói</label>
- <label>Độ nhạy cảm biến âm thanh bật màn hình: <b id="sens_val" style="color:#38bdf8">5</b>/10 <span style="color:#5d6872">(cao = dễ sáng khi có tiếng nhỏ)</span></label>
- <input id="f_sens" type="range" min="1" max="10" step="1">
- <div class="grid2">
-  <div>
-   <label>Giờ bắt đầu ngủ đêm (tắt màn hình)</label>
-   <input id="f_nstart" type="number" min="0" max="23" placeholder="0">
-  </div>
-  <div>
-   <label>Giờ kết thúc ngủ đêm (sáng)</label>
-   <input id="f_nend" type="number" min="0" max="23" placeholder="5">
-  </div>
- </div>
-
- <h3>3. Nhạc chuông báo giờ chẵn</h3>
- <label class="chk"><input type="checkbox" id="f_chime"> Bật nhạc chuông báo giờ chẵn (tiếng chuông đồng hồ)</label>
+ <h3>2. Nhạc chuông đồng hồ cổ điển Seiko</h3>
+ <label class="chk"><input type="checkbox" id="f_chime"> Bật nhạc chuông báo giờ chẵn</label>
+ <label>Kiểu giai điệu chuông Seiko theo khung giờ</label>
+ <select id="f_chime_style">
+  <option value="auto">Tự động theo khung giờ (Sáng: Westminster · Trưa/Chiều: Whittington · Tối: St. Michael)</option>
+  <option value="westminster">Seiko Westminster Quarters (Chuông nhà thờ cổ điển 4 khuông)</option>
+  <option value="whittington">Seiko Whittington Chime (Chuông chùy thang âm du dương)</option>
+  <option value="stmichael">Seiko St. Michael Chime (Giai điệu trầm ấm, trang nhã)</option>
+  <option value="melody">Seiko Melodies in Motion (Hộp nhạc pha lê cổ điển)</option>
+  <option value="westminster_short">Westminster rút gọn (4 nốt thanh thoát)</option>
+ </select>
+ <label class="chk"><input type="checkbox" id="f_chime_strike"> Điểm chuông đồng đếm đúng số giờ (1–12 tiếng sau nhạc dạo)</label>
  <div class="grid2">
   <div>
    <label>Từ giờ (sáng)</label>
@@ -255,7 +253,33 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
   </div>
  </div>
  <div class="row" style="margin-top:2vmin">
-  <button class="btn" id="b_chime_test">Nghe thử chuông báo giờ</button>
+  <button class="btn" id="b_chime_test" style="border-color:#d6b26a;color:#d6b26a">Nghe thử chuông Seiko đang chọn</button>
+  <button class="btn" id="b_chime_stop">Dừng chuông</button>
+ </div>
+
+ <h3>3. Bảo vệ màn hình OLED & Cảm biến âm thanh</h3>
+ <div class="grid2">
+  <div>
+   <label>Tự giảm sáng sau (giây yên tĩnh)</label>
+   <input id="f_dim" type="number" min="10" max="3600" placeholder="45">
+  </div>
+  <div>
+   <label>Tắt đen hoàn toàn sau (giây yên tĩnh, 0 = không tắt)</label>
+   <input id="f_sleep" type="number" min="0" max="7200" placeholder="180">
+  </div>
+ </div>
+ <label class="chk"><input type="checkbox" id="f_swake"> Tự bật sáng màn hình khi có tiếng động / giọng nói</label>
+ <label>Độ nhạy cảm biến dự phòng (khi trình duyệt không có nhận diện giọng nói): <b id="sens_val" style="color:#38bdf8">5</b>/10</label>
+ <input id="f_sens" type="range" min="1" max="10" step="1">
+ <div class="grid2">
+  <div>
+   <label>Giờ bắt đầu ngủ đêm (tắt màn hình)</label>
+   <input id="f_nstart" type="number" min="0" max="23" placeholder="0">
+  </div>
+  <div>
+   <label>Giờ kết thúc ngủ đêm (sáng)</label>
+   <input id="f_nend" type="number" min="0" max="23" placeholder="5">
+  </div>
  </div>
 
  <h3>4. Vị trí thời tiết</h3>
@@ -272,7 +296,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
   <button class="btn" id="b_close">Đóng</button>
  </div>
  <p id="diag"></p>
- <p>• <b>Cơ chế chống nóng 3 giai đoạn:</b> Khi yên tĩnh, màn hình giảm độ sáng sau 45 giây và tắt đen 100% điểm ảnh OLED sau 3 phút. Khi bạn chạm tay, vỗ tay hoặc lên tiếng, màn hình lập tức sáng rõ trở lại.<br>• <b>Chuông báo giờ chẵn:</b> Tự động ngân tiếng chuông thanh thoát vào đúng phút 00 từ 6h sáng đến 9h tối (21h), tự tắt vào ban đêm để không làm phiền giấc ngủ.</p>
+ <p>• <b>Khắc phục xung đột micro & AudioWorklet:</b> Ở chế độ chờ rảnh tay, ứng dụng chỉ dùng một luồng nhận diện giọng nói duy nhất (không mở song song hai luồng micro gây lỗi trên Android/Chrome). Khi đàm thoại Gemini Live, âm thanh được xử lý qua luồng <code>AudioWorklet</code> độc lập.<br>• <b>Chuông Seiko cổ điển:</b> Tự động đổi giai điệu theo khung giờ (Sáng Westminster thanh thoát, Trưa/Chiều Whittington du dương, Tối St. Michael trầm ấm) và điểm đúng số tiếng chuông giờ (1–12 tiếng).</p>
 </div>
 
 <script>
@@ -297,6 +321,8 @@ var CFG={
  nightStart:0,
  nightEnd:5,
  chimeOn:true,
+ chimeStyle:'auto',
+ chimeStrike:true,
  chimeStart:6,
  chimeEnd:21
 };
@@ -312,6 +338,8 @@ if(typeof CFG.soundSens!=='number')CFG.soundSens=5;
 if(typeof CFG.nightStart!=='number')CFG.nightStart=0;
 if(typeof CFG.nightEnd!=='number')CFG.nightEnd=5;
 if(typeof CFG.chimeOn!=='boolean')CFG.chimeOn=true;
+if(!CFG.chimeStyle)CFG.chimeStyle='auto';
+if(typeof CFG.chimeStrike!=='boolean')CFG.chimeStrike=true;
 if(typeof CFG.chimeStart!=='number')CFG.chimeStart=6;
 if(typeof CFG.chimeEnd!=='number')CFG.chimeEnd=21;
 function save(){try{localStorage.setItem('dhai',JSON.stringify(CFG))}catch(e){}}
@@ -356,8 +384,8 @@ var CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','D�
 function lunarText(d){var L=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear());
  return 'Âm lịch '+L[0]+'/'+L[1]+(L[3]?' nhuận':'')+', năm '+CAN[(L[2]+6)%10]+' '+CHI[(L[2]+8)%12]}
 
-/* ---------- Nhạc chuông báo giờ chẵn (Web Audio API) ---------- */
-var audioCtx=null,lastChimeKey='',ignoreSoundUntil=0;
+/* ---------- Hệ thống Nhạc chuông cổ điển Seiko (Web Audio API) ---------- */
+var audioCtx=null,lastChimeKey='',ignoreSoundUntil=0,chimeNodes=[];
 function ensureAudioCtx(){
  var AC=window.AudioContext||window.webkitAudioContext;
  if(!AC)return null;
@@ -365,43 +393,151 @@ function ensureAudioCtx(){
  if(audioCtx.state==='suspended')audioCtx.resume().catch(function(){});
  return audioCtx;
 }
-function playHourlyChime(){
+
+function stopChime(){
+ for(var i=0;i<chimeNodes.length;i++){
+  try{chimeNodes[i].stop()}catch(e){}
+ }
+ chimeNodes=[];
+}
+
+// Mô phỏng thanh đồng / chuông chùy đồng hồ Seiko cổ điển (Bell Chime Rod)
+function triggerSeikoRod(ctx,freq,startTime,dur,vol,isBigGong){
+ // 1. Âm cơ bản (Fundamental)
+ var o1=ctx.createOscillator();
+ var g1=ctx.createGain();
+ o1.type='sine';
+ o1.frequency.setValueAtTime(freq,startTime);
+ g1.gain.setValueAtTime(0.0001,startTime);
+ g1.gain.exponentialRampToValueAtTime(vol,startTime+0.014);
+ g1.gain.exponentialRampToValueAtTime(0.0001,startTime+dur);
+ o1.connect(g1);g1.connect(ctx.destination);
+ o1.start(startTime);o1.stop(startTime+dur+0.05);
+ chimeNodes.push(o1);
+
+ // 2. Họa âm bậc 2 (2x - độ ngân vang kim loại đồng)
+ var o2=ctx.createOscillator();
+ var g2=ctx.createGain();
+ o2.type='triangle';
+ o2.frequency.setValueAtTime(freq*2,startTime);
+ g2.gain.setValueAtTime(0.0001,startTime);
+ g2.gain.exponentialRampToValueAtTime(vol*(isBigGong?0.36:0.24),startTime+0.01);
+ g2.gain.exponentialRampToValueAtTime(0.0001,startTime+dur*0.62);
+ o2.connect(g2);g2.connect(ctx.destination);
+ o2.start(startTime);o2.stop(startTime+dur*0.65);
+ chimeNodes.push(o2);
+
+ // 3. Tiếng búa gõ (Hammer strike transient - đặc trưng Seiko mantel/wall clock)
+ var o3=ctx.createOscillator();
+ var g3=ctx.createGain();
+ o3.type='sine';
+ o3.frequency.setValueAtTime(freq*(isBigGong?3.0:4.0),startTime);
+ g3.gain.setValueAtTime(0.0001,startTime);
+ g3.gain.exponentialRampToValueAtTime(vol*(isBigGong?0.22:0.13),startTime+0.005);
+ g3.gain.exponentialRampToValueAtTime(0.0001,startTime+0.16);
+ o3.connect(g3);g3.connect(ctx.destination);
+ o3.start(startTime);o3.stop(startTime+0.18);
+ chimeNodes.push(o3);
+
+ // 4. Cộng hưởng trầm (Sub-octave warmth cho tiếng chuông điểm giờ)
+ if(isBigGong){
+  var o4=ctx.createOscillator();
+  var g4=ctx.createGain();
+  o4.type='sine';
+  o4.frequency.setValueAtTime(freq*0.5,startTime);
+  g4.gain.setValueAtTime(0.0001,startTime);
+  g4.gain.exponentialRampToValueAtTime(vol*0.42,startTime+0.025);
+  g4.gain.exponentialRampToValueAtTime(0.0001,startTime+dur*1.15);
+  o4.connect(g4);g4.connect(ctx.destination);
+  o4.start(startTime);o4.stop(startTime+dur*1.2);
+  chimeNodes.push(o4);
+ }
+}
+
+// Bảng cao độ nốt nhạc (Hz)
+var N={
+ C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.00,A4:440.00,B4:493.88,
+ C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880.00,B5:987.77,C6:1046.50
+};
+
+// Các bộ giai điệu Seiko cổ điển
+var SEIKO_MELODIES={
+ // 1. Seiko Westminster Quarters (16 nốt đầy đủ 4 khuông nhạc)
+ westminster:[
+  {f:N.E5,d:0.44},{f:N.C5,d:0.44},{f:N.D5,d:0.44},{f:N.G4,d:0.88},
+  {f:N.G4,d:0.44},{f:N.D5,d:0.44},{f:N.E5,d:0.44},{f:N.C5,d:0.88},
+  {f:N.E5,d:0.44},{f:N.D5,d:0.44},{f:N.C5,d:0.44},{f:N.G4,d:0.88},
+  {f:N.G4,d:0.44},{f:N.C5,d:0.44},{f:N.E5,d:0.44},{f:N.D5,d:1.05}
+ ],
+ // 2. Seiko Whittington Chime (Chuông chùy cổ điển thang âm du dương)
+ whittington:[
+  {f:N.C6,d:0.36},{f:N.B5,d:0.36},{f:N.A5,d:0.36},{f:N.G5,d:0.36},
+  {f:N.F5,d:0.36},{f:N.E5,d:0.36},{f:N.D5,d:0.36},{f:N.C5,d:0.75},
+  {f:N.C5,d:0.36},{f:N.E5,d:0.36},{f:N.G5,d:0.36},{f:N.C6,d:0.36},
+  {f:N.B5,d:0.36},{f:N.G5,d:0.36},{f:N.E5,d:0.36},{f:N.C5,d:0.95}
+ ],
+ // 3. Seiko St. Michael Chime (Giai điệu trầm ấm, trang nhã buổi tối)
+ stmichael:[
+  {f:N.G4,d:0.48},{f:N.C5,d:0.48},{f:N.E5,d:0.48},{f:N.D5,d:0.48},{f:N.C5,d:0.92},
+  {f:N.E5,d:0.48},{f:N.G5,d:0.48},{f:N.F5,d:0.48},{f:N.E5,d:0.48},{f:N.D5,d:0.92},
+  {f:N.G5,d:0.48},{f:N.E5,d:0.48},{f:N.C5,d:0.48},{f:N.D5,d:0.48},{f:N.C5,d:1.05}
+ ],
+ // 4. Seiko Melodies in Motion (Hộp nhạc pha lê cổ điển)
+ melody:[
+  {f:N.E5,d:0.42},{f:N.D5,d:0.42},{f:N.C5,d:0.42},{f:N.B4,d:0.42},
+  {f:N.A4,d:0.42},{f:N.G4,d:0.42},{f:N.A4,d:0.42},{f:N.B4,d:0.78},
+  {f:N.C5,d:0.42},{f:N.E5,d:0.42},{f:N.G5,d:0.42},{f:N.F5,d:0.42},
+  {f:N.E5,d:0.42},{f:N.D5,d:0.42},{f:N.C5,d:1.05}
+ ],
+ // 5. Westminster rút gọn (4 nốt thanh thoát)
+ westminster_short:[
+  {f:N.E5,d:0.45},{f:N.C5,d:0.45},{f:N.D5,d:0.45},{f:N.G4,d:1.1}
+ ]
+};
+
+function resolveSeikoStyle(hour){
+ var st=CFG.chimeStyle||'auto';
+ if(st!=='auto')return st;
+ // Tự động chọn giai điệu Seiko phù hợp từng khung giờ trong ngày
+ if(hour>=5&&hour<=11)return 'westminster';     // Buổi sáng: Westminster cổ điển thanh thoát
+ if(hour>=12&&hour<=17)return 'whittington';    // Trưa & Chiều: Whittington du dương
+ return 'stmichael';                            // Buổi tối: St. Michael trầm ấm
+}
+
+function playSeikoChime(hourOverride,isTest){
  var ctx=ensureAudioCtx();
  if(!ctx)return;
- // Chặn cảm biến âm thanh tự bật màn hình trong 4.5s khi chuông đang ngân
- ignoreSoundUntil=Date.now()+4500;
- var now=ctx.currentTime;
- // Giai điệu chuông Westminster 4 nốt thanh thoát (E4 - C4 - D4 - G3) + tiếng ngân đồng hồ
- var notes=[
-  {f:659.25,t:0.00,d:1.3,v:0.20},
-  {f:523.25,t:0.42,d:1.3,v:0.20},
-  {f:587.33,t:0.84,d:1.3,v:0.20},
-  {f:392.00,t:1.26,d:2.2,v:0.26}
- ];
- notes.forEach(function(n){
-  // Âm cơ bản
-  var osc1=ctx.createOscillator();
-  var g1=ctx.createGain();
-  osc1.type='sine';
-  osc1.frequency.setValueAtTime(n.f,now+n.t);
-  g1.gain.setValueAtTime(0.0001,now+n.t);
-  g1.gain.exponentialRampToValueAtTime(n.v,now+n.t+0.025);
-  g1.gain.exponentialRampToValueAtTime(0.0001,now+n.t+n.d);
-  osc1.connect(g1);g1.connect(ctx.destination);
-  osc1.start(now+n.t);osc1.stop(now+n.t+n.d+0.05);
+ stopChime();
+ var nowDate=new Date();
+ var h=typeof hourOverride==='number'?hourOverride:nowDate.getHours();
+ var styleKey=resolveSeikoStyle(h);
+ var seq=SEIKO_MELODIES[styleKey]||SEIKO_MELODIES.westminster;
 
-  // Họa âm chuông đồng (bội tần 2x tạo độ ngân vang tự nhiên)
-  var osc2=ctx.createOscillator();
-  var g2=ctx.createGain();
-  osc2.type='triangle';
-  osc2.frequency.setValueAtTime(n.f*2,now+n.t);
-  g2.gain.setValueAtTime(0.0001,now+n.t);
-  g2.gain.exponentialRampToValueAtTime(n.v*0.28,now+n.t+0.015);
-  g2.gain.exponentialRampToValueAtTime(0.0001,now+n.t+n.d*0.65);
-  osc2.connect(g2);g2.connect(ctx.destination);
-  osc2.start(now+n.t);osc2.stop(now+n.t+n.d*0.7);
- });
+ var t=ctx.currentTime+0.04;
+ for(var i=0;i<seq.length;i++){
+  var note=seq[i];
+  var sustain=Math.max(1.3,note.d*2.4);
+  triggerSeikoRod(ctx,note.f,t,sustain,0.19,false);
+  t+=note.d;
+ }
+
+ // Điểm chuông đồng đếm đúng số giờ (1..12 tiếng)
+ var totalDur=t-ctx.currentTime;
+ if(CFG.chimeStrike){
+  var strikes=isTest?2:((h%12)||12);
+  t+=0.45; // Khoảng lặng tự nhiên giữa nhạc dạo và tiếng chuông điểm giờ
+  for(var s=0;s<strikes;s++){
+   triggerSeikoRod(ctx,N.C4,t,2.5,0.28,true);
+   t+=1.15;
+  }
+  totalDur=t-ctx.currentTime+1.2;
+ }else{
+  totalDur+=1.0;
+ }
+ // Khóa cảm biến bật màn hình trong suốt thời gian chuông ngân
+ ignoreSoundUntil=Date.now()+Math.ceil(totalDur*1000);
 }
+
 function checkHourlyChime(d){
  if(!CFG.chimeOn)return;
  var h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
@@ -411,9 +547,8 @@ function checkHourlyChime(d){
  var key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()+'-'+h;
  if(key===lastChimeKey)return;
  lastChimeKey=key;
- // Không phát chuông đè khi đang trò chuyện giọng nói trực tiếp
  if(typeof liveActive!=='undefined'&&liveActive)return;
- playHourlyChime();
+ playSeikoChime(h,false);
 }
 
 /* ---------- Đồng hồ + Quản lý 3 giai đoạn sáng/mờ/tắt & Pixel Shift ---------- */
@@ -462,7 +597,6 @@ function applyScreenStage(h){
   screenStage=nextStage;
   document.body.classList.toggle('dim',nextStage==='dim');
   document.body.classList.toggle('night',nextStage==='sleep');
-  // Dịch chuyển vị trí mạnh hơn khi chuyển sang mờ/tắt để chống lưu ảnh OLED
   if(nextStage!=='bright'){
    $('app').style.transform='translate('+(Math.random()*28-14).toFixed(1)+'px,'+(Math.random()*24-12).toFixed(1)+'px)';
   }else{
@@ -473,7 +607,6 @@ function applyScreenStage(h){
 
 function tick(){
  var d=new Date(),h=d.getHours(),hs=p2(h),ms=p2(d.getMinutes()),ss=p2(d.getSeconds());
- // Chỉ cập nhật số khi màn hình không tắt đen hoàn toàn (tiết kiệm CPU/pin)
  if(screenStage!=='sleep'){
   setDig(0,hs.charAt(0));setDig(1,hs.charAt(1));setDig(2,ms.charAt(0));setDig(3,ms.charAt(1));setDig(4,ss.charAt(0));setDig(5,ss.charAt(1));
   $('wkd').textContent=DOW[d.getDay()];$('dpt').textContent=h<5?'đêm':h<11?'sáng':h<13?'trưa':h<18?'chiều':'tối';
@@ -488,13 +621,11 @@ function tick(){
 }
 setInterval(tick,1000);tick();
 
-// Dịch chuyển nhẹ chống lưu ảnh mỗi phút khi đang sáng hoặc mờ
 setInterval(function(){
  if(screenStage==='bright')$('app').style.transform='translate('+(Math.random()*12-6).toFixed(1)+'px,'+(Math.random()*12-6).toFixed(1)+'px)';
  else if(screenStage==='dim')$('app').style.transform='translate('+(Math.random()*28-14).toFixed(1)+'px,'+(Math.random()*24-12).toFixed(1)+'px)';
 },60000);
 
-// Chạm vào bất kỳ đâu trên màn hình -> bật sáng lại ngay
 document.body.addEventListener('pointerdown',function(e){
  ensureAudioCtx();
  var wasDark=(screenStage!=='bright');
@@ -522,7 +653,8 @@ function weather(){
   $('fc').innerHTML=h}).catch(function(){$('wd').textContent='Không tải được thời tiết (kiểm tra mạng)'})}
 weather();setInterval(weather,20*60000);
 
-/* ---------- Cảm biến âm thanh bật sáng màn hình (Sound Wake) ---------- */
+/* ---------- Cảm biến âm thanh dự phòng (Chỉ bật khi trình duyệt KHÔNG có SpeechRecognition) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var meterStream=null,meterTimer=null,meterAnalyser=null,meterSource=null;
 function stopSoundMeter(){
  if(meterTimer){clearInterval(meterTimer);meterTimer=null}
@@ -531,12 +663,13 @@ function stopSoundMeter(){
  if(meterStream){meterStream.getTracks().forEach(function(t){t.stop()});meterStream=null}
 }
 function startSoundMeter(){
- if(!CFG.soundWake||!want||liveActive||meterTimer)return;
+ // Tránh xung đột micro kép: nếu đã có SpeechRecognition thì dùng sự kiện onsoundstart/onspeechstart của SR
+ if(SR||!CFG.soundWake||!want||liveActive||meterTimer)return;
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
  var ctx=ensureAudioCtx();
  if(!ctx)return;
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}}).then(function(st){
-  if(!CFG.soundWake||!want||liveActive){st.getTracks().forEach(function(t){t.stop()});return}
+  if(SR||!CFG.soundWake||!want||liveActive){st.getTracks().forEach(function(t){t.stop()});return}
   meterStream=st;
   meterSource=ctx.createMediaStreamSource(st);
   meterAnalyser=ctx.createAnalyser();
@@ -545,15 +678,12 @@ function startSoundMeter(){
   var buf=new Uint8Array(meterAnalyser.fftSize);
   meterTimer=setInterval(function(){
    if(!meterAnalyser||liveActive)return;
-   // Bỏ qua nếu nhạc đang phát hoặc chuông báo giờ vừa ngân
    if(!au.paused||Date.now()<ignoreSoundUntil)return;
-   // Không bật màn hình do tiếng động nhỏ trong giờ ngủ đêm
    if(isNightHour(new Date().getHours())&&Date.now()>peekUntil)return;
    meterAnalyser.getByteTimeDomainData(buf);
    var sum=0;
    for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;sum+=v*v}
    var rms=Math.sqrt(sum/buf.length);
-   // Quy đổi độ nhạy 1..10 sang ngưỡng RMS (10 = rất nhạy 0.015, 1 = chỉ tiếng lớn/vỗ tay 0.16)
    var thresh=0.18-(CFG.soundSens*0.016);
    if(rms>thresh){
     wakeScreen(0);
@@ -562,14 +692,14 @@ function startSoundMeter(){
  }).catch(function(){});
 }
 
-/* ---------- GEMINI LIVE API (Hội thoại âm thanh thời gian thực) ---------- */
+/* ---------- GEMINI LIVE API (AudioWorklet thời gian thực) ---------- */
 var liveWS=null,liveActive=false,liveReady=false,aiSpeaking=false;
-var micStream=null,micProcessor=null,micSource=null;
+var micStream=null,micWorklet=null,micProcessor=null,micSource=null,workletBlobUrl=null;
 var nextPlayTime=0,activeSources=[],outAnalyser=null,vizRAF=null;
 var transcriptUser='',transcriptAI='',manualClose=false;
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
-function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')}
 
 function setOrbState(state,text){
  var tb=$('talk'),st=$('st'),rt=$('rt'),mod=$('orb-modal'),cap=$('orb-cap'),badge=$('rt-badge');
@@ -684,6 +814,13 @@ function startVisualizer(){
  loop();
 }
 
+function cleanupMicPipeline(){
+ if(micWorklet){try{micWorklet.port.onmessage=null;micWorklet.disconnect()}catch(e){}micWorklet=null}
+ if(micProcessor){try{micProcessor.onaudioprocess=null;micProcessor.disconnect()}catch(e){}micProcessor=null}
+ if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
+ if(micStream){micStream.getTracks().forEach(function(t){t.stop()});micStream=null}
+}
+
 function stopLiveSession(msg,isErr){
  manualClose=true;
  liveActive=false;
@@ -691,9 +828,7 @@ function stopLiveSession(msg,isErr){
  stopAudioPlayback();
  if(vizRAF){cancelAnimationFrame(vizRAF);vizRAF=null}
  setOrbLevel(1);
- if(micProcessor){try{micProcessor.disconnect()}catch(e){}micProcessor=null}
- if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
- if(micStream){micStream.getTracks().forEach(function(t){t.stop()});micStream=null}
+ cleanupMicPipeline();
  if(liveWS){try{liveWS.close()}catch(e){}liveWS=null}
  $('orb-modal').classList.remove('on');
  unduck();
@@ -766,6 +901,77 @@ function sendLiveText(text){
  }));
 }
 
+function sendAudioFrame(floatArr,sampleRate){
+ if(!liveActive||!liveReady||!liveWS||liveWS.readyState!==1)return;
+ var sum=0;
+ for(var i=0;i<floatArr.length;i+=4)sum+=floatArr[i]*floatArr[i];
+ var rms=Math.sqrt(sum/(floatArr.length/4));
+ if(!aiSpeaking)setOrbLevel(1+Math.min(0.65,rms*4.5));
+ var b64=floatTo16BitBase64(floatArr,sampleRate);
+ liveWS.send(JSON.stringify({
+  realtimeInput:{
+   mediaChunks:[{mimeType:'audio/pcm;rate=16000',data:b64}]
+  }
+ }));
+}
+
+// Thiết lập AudioWorklet chạy trên luồng âm thanh riêng (có fallback ScriptProcessorNode)
+function setupMicAudioPipeline(ctx,stream){
+ micSource=ctx.createMediaStreamSource(stream);
+ var muteGain=ctx.createGain();
+ muteGain.gain.value=0;
+
+ function attachFallback(){
+  micProcessor=ctx.createScriptProcessor(4096,1,1);
+  micProcessor.onaudioprocess=function(e){
+   sendAudioFrame(e.inputBuffer.getChannelData(0),ctx.sampleRate);
+  };
+  micSource.connect(micProcessor);
+  micProcessor.connect(muteGain);
+  muteGain.connect(ctx.destination);
+ }
+
+ if(ctx.audioWorklet&&typeof AudioWorkletNode!=='undefined'){
+  if(!workletBlobUrl){
+   var workletCode=[
+    'class PcmCaptureProcessor extends AudioWorkletProcessor{',
+    ' constructor(){super();this._buf=new Float32Array(4096);this._idx=0;}',
+    ' process(inputs){',
+    '  const inp=inputs[0]&&inputs[0][0];',
+    '  if(!inp)return true;',
+    '  for(let i=0;i<inp.length;i++){',
+    '   this._buf[this._idx++]=inp[i];',
+    '   if(this._idx>=this._buf.length){',
+    '    const copy=this._buf.slice(0);',
+    '    this.port.postMessage(copy,[copy.buffer]);',
+    '    this._idx=0;',
+    '   }',
+    '  }',
+    '  return true;',
+    ' }',
+    '}',
+    'registerProcessor("pcm-capture-processor",PcmCaptureProcessor);'
+   ].join('
+');
+   workletBlobUrl=URL.createObjectURL(new Blob([workletCode],{type:'application/javascript'}));
+  }
+  ctx.audioWorklet.addModule(workletBlobUrl).then(function(){
+   if(!liveActive||!micSource)return;
+   micWorklet=new AudioWorkletNode(ctx,'pcm-capture-processor');
+   micWorklet.port.onmessage=function(ev){
+    sendAudioFrame(ev.data,ctx.sampleRate);
+   };
+   micSource.connect(micWorklet);
+   micWorklet.connect(muteGain);
+   muteGain.connect(ctx.destination);
+  }).catch(function(){
+   if(liveActive&&micSource)attachFallback();
+  });
+ }else{
+  attachFallback();
+ }
+}
+
 var pendingInitialText='';
 function startLiveSession(initialText){
  if(liveActive)return;
@@ -776,6 +982,7 @@ function startLiveSession(initialText){
   setOrbState('err','Chưa nhập khóa API Gemini trong Cài đặt');
   return;
  }
+ stopChime();
  stopWakeRec();
  stopSoundMeter();
  duck();
@@ -824,28 +1031,7 @@ function startLiveSession(initialText){
     }
    }));
 
-   micSource=ctx.createMediaStreamSource(micStream);
-   micProcessor=ctx.createScriptProcessor(4096,1,1);
-   var muteGain=ctx.createGain();
-   muteGain.gain.value=0;
-   micProcessor.onaudioprocess=function(e){
-    if(!liveActive||!liveReady||!liveWS||liveWS.readyState!==1)return;
-    var input=e.inputBuffer.getChannelData(0);
-    var sum=0;
-    for(var i=0;i<input.length;i+=4)sum+=input[i]*input[i];
-    var rms=Math.sqrt(sum/(input.length/4));
-    if(!aiSpeaking)setOrbLevel(1+Math.min(0.65,rms*4.5));
-
-    var b64=floatTo16BitBase64(input,ctx.sampleRate);
-    liveWS.send(JSON.stringify({
-     realtimeInput:{
-      mediaChunks:[{mimeType:'audio/pcm;rate=16000',data:b64}]
-     }
-    }));
-   };
-   micSource.connect(micProcessor);
-   micProcessor.connect(muteGain);
-   muteGain.connect(ctx.destination);
+   setupMicAudioPipeline(ctx,micStream);
    startVisualizer();
   };
 
@@ -877,20 +1063,21 @@ function startLiveSession(initialText){
  });
 }
 
-/* ---------- Rảnh tay (Wake Word + Sound Wake) ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false;
+/* ---------- Rảnh tay (1 luồng Micro duy nhất tránh xung đột) ---------- */
+var rec=null,want=false,running=false;
 function updateMicBtn(){var b=$('mic');b.textContent=want?'Tắt mic':'Bật mic';b.classList.toggle('on',want)}
 function stopWakeRec(){running=false;if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}}
+function triggerSoundWakeFromSR(){
+ if(CFG.soundWake&&au.paused&&Date.now()>=ignoreSoundUntil){
+  if(!(isNightHour(new Date().getHours())&&Date.now()>peekUntil))wakeScreen(0);
+ }
+}
 function startWakeRec(){
  if(!SR||!want||liveActive||running)return;
  rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
  rec.onstart=function(){running=true;if(!liveActive)setOrbState('','Rảnh tay đang bật · Chờ: “'+CFG.wake+'”')};
- // Dự phòng đánh thức màn hình khi trình duyệt phát hiện giọng nói
- rec.onspeechstart=function(){
-  if(CFG.soundWake&&au.paused&&Date.now()>=ignoreSoundUntil){
-   if(!(isNightHour(new Date().getHours())&&Date.now()>peekUntil))wakeScreen(0);
-  }
- };
+ rec.onsoundstart=triggerSoundWakeFromSR;
+ rec.onspeechstart=triggerSoundWakeFromSR;
  rec.onresult=function(e){
   for(var i=e.resultIndex;i<e.results.length;i++){
    if(e.results[i].isFinal)heardWake(e.results[i][0].transcript);
@@ -987,7 +1174,7 @@ $('mic').onclick=function(){
   stopWakeRec();
   stopSoundMeter();
   updateMicBtn();
-  if(!liveActive)setOrbState('','Mic rảnh tay & cảm biến âm thanh đã tắt');
+  if(!liveActive)setOrbState('','Mic rảnh tay đã tắt');
   return;
  }
  want=true;
@@ -1015,7 +1202,7 @@ $('kb').onclick=openTyp;$('tx').onclick=closeTyp;$('ts').onclick=sendTyp;
 $('ti').onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)sendTyp()};
 
 $('b_mic').onclick=function(){
- var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file (content/file) nên Chrome có thể chặn micro. Nên mở qua https:// hoặc http://localhost.')};
+ var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không'),'AudioWorklet: '+(window.AudioWorkletNode?'có':'fallback')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file (content/file) nên Chrome có thể chặn micro. Nên mở qua https:// hoặc http://localhost.')};
  var pr=navigator.permissions?navigator.permissions.query({name:'microphone'}):Promise.reject();
  pr.then(function(r){o.push('Quyền micro: '+r.state)}).catch(function(){o.push('Quyền micro: không rõ')}).then(function(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){o.push('getUserMedia: không có');out();return}
@@ -1025,8 +1212,15 @@ $('b_mic').onclick=function(){
 
 $('b_chime_test').onclick=function(){
  ensureAudioCtx();
- playHourlyChime();
+ // Tạm áp dụng lựa chọn đang chọn trong dropdown để nghe thử ngay
+ var prevStyle=CFG.chimeStyle,prevStrike=CFG.chimeStrike;
+ CFG.chimeStyle=$('f_chime_style').value;
+ CFG.chimeStrike=$('f_chime_strike').checked;
+ playSeikoChime(new Date().getHours(),true);
+ CFG.chimeStyle=prevStyle;
+ CFG.chimeStrike=prevStrike;
 };
+$('b_chime_stop').onclick=stopChime;
 
 $('f_sens').oninput=function(){$('sens_val').textContent=this.value};
 
@@ -1043,6 +1237,13 @@ $('gear').onclick=function(){
  $('f_model').value=CFG.model;
  $('f_voice').value=CFG.voice||'Aoede';
  $('f_wake').value=CFG.wake;
+
+ $('f_chime').checked=!!CFG.chimeOn;
+ $('f_chime_style').value=CFG.chimeStyle||'auto';
+ $('f_chime_strike').checked=!!CFG.chimeStrike;
+ $('f_cstart').value=CFG.chimeStart;
+ $('f_cend').value=CFG.chimeEnd;
+
  $('f_dim').value=CFG.dimSec;
  $('f_sleep').value=CFG.sleepSec;
  $('f_swake').checked=!!CFG.soundWake;
@@ -1050,9 +1251,7 @@ $('gear').onclick=function(){
  $('sens_val').textContent=CFG.soundSens;
  $('f_nstart').value=CFG.nightStart;
  $('f_nend').value=CFG.nightEnd;
- $('f_chime').checked=!!CFG.chimeOn;
- $('f_cstart').value=CFG.chimeStart;
- $('f_cend').value=CFG.chimeEnd;
+
  $('f_lat').value=CFG.lat;
  $('f_lon').value=CFG.lon;
  $('set').className='on';
@@ -1067,13 +1266,20 @@ $('f_model_sel').onchange=function(){
   $('f_model').value=this.value;
  }
 };
-$('b_close').onclick=function(){$('set').className='';wakeScreen(10000)};
+$('b_close').onclick=function(){stopChime();$('set').className='';wakeScreen(10000)};
 $('b_save').onclick=function(){
+ stopChime();
  CFG.key=$('f_key').value.trim();
  var selVal=$('f_model_sel').value;
  CFG.model=selVal==='custom'?($('f_model').value.trim()||'gemini-2.5-flash-native-audio-preview-09-2025'):selVal;
  CFG.voice=$('f_voice').value||'Aoede';
  CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
+
+ CFG.chimeOn=$('f_chime').checked;
+ CFG.chimeStyle=$('f_chime_style').value||'auto';
+ CFG.chimeStrike=$('f_chime_strike').checked;
+ var cs=parseInt($('f_cstart').value,10);if(!isNaN(cs)&&cs>=0&&cs<=23)CFG.chimeStart=cs;
+ var ce=parseInt($('f_cend').value,10);if(!isNaN(ce)&&ce>=0&&ce<=23)CFG.chimeEnd=ce;
 
  var dSec=parseInt($('f_dim').value,10);if(!isNaN(dSec)&&dSec>=0)CFG.dimSec=dSec;
  var sSec=parseInt($('f_sleep').value,10);if(!isNaN(sSec)&&sSec>=0)CFG.sleepSec=sSec;
@@ -1081,10 +1287,6 @@ $('b_save').onclick=function(){
  var sens=parseInt($('f_sens').value,10);if(!isNaN(sens))CFG.soundSens=sens;
  var ns=parseInt($('f_nstart').value,10);if(!isNaN(ns)&&ns>=0&&ns<=23)CFG.nightStart=ns;
  var ne=parseInt($('f_nend').value,10);if(!isNaN(ne)&&ne>=0&&ne<=23)CFG.nightEnd=ne;
-
- CFG.chimeOn=$('f_chime').checked;
- var cs=parseInt($('f_cstart').value,10);if(!isNaN(cs)&&cs>=0&&cs<=23)CFG.chimeStart=cs;
- var ce=parseInt($('f_cend').value,10);if(!isNaN(ce)&&ce>=0&&ce<=23)CFG.chimeEnd=ce;
 
  var lat=parseFloat($('f_lat').value),lon=parseFloat($('f_lon').value);
  if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;
