@@ -137,9 +137,9 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 #set p{color:#5d6872;font-size:2.7vmin;margin-top:2vmin;line-height:1.45}
 
 /* Thanh đo mức âm thanh trực tiếp trong Cài đặt */
-#vu-wrap{position:relative;height:1.4vmin;background:#0c1115;border:1px solid #232b33;border-radius:1vmin;overflow:hidden;margin-top:.8vmin}
-#vu-fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .06s linear}
-#vu-mark{position:absolute;top:0;bottom:0;width:2px;background:#f59e0b;box-shadow:0 0 6px #f59e0b}
+#vu-wrap{position:relative;height:1.6vmin;background:#0c1115;border:1px solid #232b33;border-radius:1vmin;overflow:hidden;margin-top:.8vmin}
+#vu-fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .05s linear}
+#vu-mark{position:absolute;top:0;bottom:0;width:3px;background:#f59e0b;box-shadow:0 0 6px #f59e0b}
 </style>
 </head>
 <body>
@@ -166,7 +166,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
      <span id="rt-badge">Gemini Live Voice</span>
      <button class="btn" id="expand_orb" style="padding:.4vmin 1.8vmin;font-size:2.3vmin">Phóng to</button>
     </div>
-    <div id="reply"><i>Chạm vào <b>quả cầu xanh</b> để hội thoại giọng nói thật trực tiếp. Màn hình tự làm mờ & tắt đen khi yên tĩnh để chống nóng.</i></div>
+    <div id="reply"><i>Chạm vào <b>quả cầu xanh</b> để hội thoại trực tiếp với Gemini. Màn hình tự làm mờ & tắt đen khi yên tĩnh.</i></div>
    </div>
   </div>
  </div>
@@ -187,8 +187,8 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 </div>
 
 <div id="bar">
- <button class="btn" id="mic">Bật mic</button>
- <div id="st">Chạm quả cầu thoại để nói chuyện hoặc Bật mic để rảnh tay</div>
+ <button class="btn" id="mic">Cảm biến âm</button>
+ <div id="st">Chạm quả cầu thoại để nói với Gemini · Im lặng hoàn toàn</div>
  <button class="btn" id="kb">Gõ</button>
  <button class="btn" id="gear">Cài đặt</button>
 </div>
@@ -198,7 +198,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 <div id="set">
  <h2>Cài đặt Đồng hồ AI</h2>
 
- <h3>1. Trợ lý giọng nói Gemini Live</h3>
+ <h3>1. Trợ lý giọng nói Gemini Live (Chạm để tương tác)</h3>
  <label>Khóa API Gemini (lấy miễn phí tại aistudio.google.com)</label>
  <input id="f_key" type="password" autocomplete="off" placeholder="AIza...">
  <label>Mô hình Gemini Live (âm thanh thời gian thực)</label>
@@ -218,11 +218,8 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
   <option value="Charon">Charon (Nam — trầm ấm, điềm đạm)</option>
   <option value="Fenrir">Fenrir (Nam — mạnh mẽ, dứt khoát)</option>
  </select>
- <label class="chk"><input type="checkbox" id="f_wake_on"> Nghe câu đánh thức khi màn hình đang sáng (tự tắt tiếng bíp lúc hạ sáng)</label>
- <label>Câu đánh thức rảnh tay (cách nhau dấu phẩy)</label>
- <input id="f_wake">
 
- <h3>2. Bảo vệ màn hình OLED & Cảm biến âm thanh</h3>
+ <h3>2. Bảo vệ màn hình OLED & Cảm biến âm thanh im lặng</h3>
  <div class="grid2">
   <div>
    <label>Tự giảm sáng sau (giây yên tĩnh)</label>
@@ -233,10 +230,10 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
    <input id="f_sleep" type="number" min="0" max="7200" placeholder="180">
   </div>
  </div>
- <label class="chk"><input type="checkbox" id="f_swake"> Tự bật sáng màn hình khi có tiếng động / giọng nói (không phát tiếng bíp)</label>
- <label>Độ nhạy cảm biến âm thanh đánh thức: <b id="sens_val" style="color:#38bdf8">7</b>/10 <span style="color:#5d6872">(vạch cam = ngưỡng sáng màn)</span></label>
+ <label class="chk"><input type="checkbox" id="f_swake"> Tự bật sáng màn hình khi có tiếng động / giọng nói (im lặng 100%, không tiếng bíp)</label>
+ <label>Độ nhạy cảm biến âm thanh bật màn hình: <b id="sens_val" style="color:#38bdf8">8</b>/10 <span style="color:#5d6872">(vạch cam = ngưỡng sáng màn)</span></label>
  <input id="f_sens" type="range" min="1" max="10" step="1">
- <div id="vu-wrap"><div id="vu-fill"></div><div id="vu-mark" style="left:30%"></div></div>
+ <div id="vu-wrap"><div id="vu-fill"></div><div id="vu-mark" style="left:15%"></div></div>
  <div class="grid2">
   <div>
    <label>Giờ bắt đầu ngủ đêm (tắt màn hình)</label>
@@ -278,7 +275,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
   <button class="btn" id="b_close">Đóng</button>
  </div>
  <p id="diag"></p>
- <p>• <b>Chống tiếng bíp khi hạ sáng:</b> Khi màn hình chuyển sang chế độ làm mờ hoặc tắt đen, hệ thống tự động ngắt bộ nhận diện giọng nói của Android (vốn phát tiếng bíp mỗi lần khởi động lại) và chuyển sang cảm biến âm lượng Web Audio im lặng hoàn toàn.<br>• <b>Đánh thức siêu nhạy:</b> Đo đồng thời đỉnh xung (vỗ tay, gõ bàn) và âm lượng trung bình mỗi 60ms để bật sáng màn hình tức thì.</p>
+ <p>• <b>Im lặng tuyệt đối:</b> Đã loại bỏ hoàn toàn trình nhận diện giọng nói nền của hệ điều hành (nguyên nhân gây tiếng bíp trên điện thoại). Cảm biến âm thanh chỉ đo biên độ sóng âm im lặng để đánh thức màn hình.<br>• <b>Chỉ phát âm thanh khi bạn chủ động:</b> Chỉ có tiếng nói của Gemini khi bạn chạm vào quả cầu thoại (hoặc gõ tin nhắn) và tiếng chuông báo giờ chẵn.</p>
 </div>
 
 <script>
@@ -293,14 +290,12 @@ var CFG={
  key:'',
  model:'gemini-2.5-flash-native-audio-preview-09-2025',
  voice:'Aoede',
- wakeOn:true,
- wake:'trợ lý ơi',
  lat:21.0285,
  lon:105.8542,
  dimSec:45,
  sleepSec:180,
  soundWake:true,
- soundSens:7,
+ soundSens:8,
  nightStart:0,
  nightEnd:5,
  chimeOn:true,
@@ -312,11 +307,10 @@ if(!CFG.model||/^(gpt-|gemini-2\.5-flash$|gemini-3)/.test(CFG.model)){
  CFG.model='gemini-2.5-flash-native-audio-preview-09-2025';
 }
 if(!CFG.voice)CFG.voice='Aoede';
-if(typeof CFG.wakeOn!=='boolean')CFG.wakeOn=true;
 if(typeof CFG.dimSec!=='number')CFG.dimSec=45;
 if(typeof CFG.sleepSec!=='number')CFG.sleepSec=180;
 if(typeof CFG.soundWake!=='boolean')CFG.soundWake=true;
-if(typeof CFG.soundSens!=='number')CFG.soundSens=7;
+if(typeof CFG.soundSens!=='number')CFG.soundSens=8;
 if(typeof CFG.nightStart!=='number')CFG.nightStart=0;
 if(typeof CFG.nightEnd!=='number')CFG.nightEnd=5;
 if(typeof CFG.chimeOn!=='boolean')CFG.chimeOn=true;
@@ -470,8 +464,6 @@ function applyScreenStage(h){
   }else{
    $('app').style.transform='translate(0px,0px)';
   }
-  // Điều phối luồng mic theo trạng thái màn hình để KHÔNG BAO GIỜ phát tiếng bíp khi hạ sáng
-  syncIdleMicMode();
  }
 }
 
@@ -523,14 +515,19 @@ function weather(){
   $('fc').innerHTML=h}).catch(function(){$('wd').textContent='Không tải được thời tiết (kiểm tra mạng)'})}
 weather();setInterval(weather,20*60000);
 
-/* ---------- Cảm biến âm thanh im lặng siêu nhạy (Web Audio API - Không tiếng bíp) ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-var meterStream=null,meterTimer=null,meterAnalyser=null,meterSource=null,meterBusy=false;
+/* ---------- Cảm biến âm thanh im lặng 100% (Web Audio API thuần túy - Không tiếng bíp) ---------- */
+var want=false,meterStream=null,meterTimer=null,meterAnalyser=null,meterSource=null,meterBusy=false;
 
-// Quy đổi độ nhạy 1..10 theo thang logarit (10 = rất nhạy 0.008, 7 = 0.022, 1 = 0.16)
+function updateMicBtn(){
+ var b=$('mic');
+ b.textContent=want?'Tắt cảm biến âm':'Cảm biến âm';
+ b.classList.toggle('on',want);
+}
+
+// Thang logarit siêu nhạy: mức 10 = 0.005, mức 8 = 0.011, mức 5 = 0.036, mức 1 = 0.16
 function getSoundThreshold(){
- var s=Math.max(1,Math.min(10,CFG.soundSens||7));
- return 0.19*Math.pow(0.70,s-1);
+ var s=Math.max(1,Math.min(10,CFG.soundSens||8));
+ return 0.16*Math.pow(0.68,s-1);
 }
 
 function stopSoundMeter(){
@@ -546,20 +543,27 @@ function startSoundMeter(){
  if(!want||liveActive||meterTimer||meterBusy)return;
  var inSet=$('set').classList.contains('on');
  if(!CFG.soundWake&&!inSet)return;
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  setOrbState('err','Trình duyệt không hỗ trợ micro');
+  return;
+ }
  var ctx=ensureAudioCtx();
  if(!ctx)return;
  meterBusy=true;
- navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true}}).then(function(st){
+ // Không kết nối meterSource ra destination -> im lặng tuyệt đối 100%, không bao giờ phát tiếng bíp
+ navigator.mediaDevices.getUserMedia({
+  audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}
+ }).then(function(st){
   meterBusy=false;
-  if(!want||liveActive||running){st.getTracks().forEach(function(t){t.stop()});return}
+  if(!want||liveActive){st.getTracks().forEach(function(t){t.stop()});return}
   meterStream=st;
   meterSource=ctx.createMediaStreamSource(st);
   meterAnalyser=ctx.createAnalyser();
   meterAnalyser.fftSize=512;
   meterSource.connect(meterAnalyser);
   var buf=new Uint8Array(meterAnalyser.fftSize);
-  // Quét nhanh mỗi 60ms để bắt cả tiếng vỗ tay ngắn, tiếng gõ nhẹ lẫn giọng nói
+  if(!liveActive)setOrbState('','Cảm biến âm thanh im lặng đang bật · Không tiếng bíp');
+
   meterTimer=setInterval(function(){
    if(!meterAnalyser||liveActive)return;
    if(ctx.state==='suspended')ctx.resume().catch(function(){});
@@ -571,12 +575,11 @@ function startSoundMeter(){
     sum+=v*v;
    }
    var rms=Math.sqrt(sum/buf.length);
-   var level=Math.max(rms*2.4,peak*0.85);
+   var level=Math.max(rms*2.8,peak*0.95);
    var thresh=getSoundThreshold();
 
-   // Cập nhật thanh đo trực tiếp nếu đang mở Cài đặt
    if($('set').classList.contains('on')){
-    var pct=Math.min(100,(level/0.22)*100);
+    var pct=Math.min(100,(level/0.18)*100);
     var vf=$('vu-fill');if(vf)vf.style.width=pct.toFixed(1)+'%';
    }
 
@@ -587,11 +590,16 @@ function startSoundMeter(){
    if(level>thresh){
     wakeScreen(15000);
    }
-  },60);
- }).catch(function(){meterBusy=false});
+  },50);
+ }).catch(function(err){
+  meterBusy=false;
+  want=false;
+  updateMicBtn();
+  setOrbState('err','Không mở được micro ('+(err.name||'lỗi')+')');
+ });
 }
 
-/* ---------- GEMINI LIVE API (AudioWorklet thời gian thực + Fallback) ---------- */
+/* ---------- GEMINI LIVE API (Chỉ hoạt động khi chạm/tương tác trên màn hình) ---------- */
 var liveWS=null,liveActive=false,liveReady=false,aiSpeaking=false;
 var micStream=null,micWorklet=null,micProcessor=null,micSource=null,micMuteGain=null,workletURL=null;
 var nextPlayTime=0,activeSources=[],outAnalyser=null,vizRAF=null;
@@ -834,9 +842,9 @@ function stopLiveSession(msg,isErr){
  $('orb-modal').classList.remove('on');
  unduck();
  wakeScreen(10000);
- setOrbState(isErr?'err':'',msg||(want?'Rảnh tay đang bật · Chờ: “'+CFG.wake+'”':'Chạm quả cầu thoại để nói chuyện trực tiếp'));
+ setOrbState(isErr?'err':'',msg||(want?'Cảm biến âm thanh im lặng đang bật · Không tiếng bíp':'Chạm quả cầu thoại để nói với Gemini · Im lặng hoàn toàn'));
  if(want){
-  setTimeout(syncIdleMicMode,350);
+  setTimeout(startSoundMeter,300);
  }
 }
 
@@ -912,7 +920,6 @@ function startLiveSession(initialText){
   setOrbState('err','Chưa nhập khóa API Gemini trong Cài đặt');
   return;
  }
- stopWakeRec();
  stopSoundMeter();
  duck();
  manualClose=false;
@@ -992,73 +999,6 @@ function startLiveSession(initialText){
  });
 }
 
-/* ---------- Điều phối Rảnh tay thông minh (Chống tiếng bíp khi hạ sáng + Cảm biến im lặng) ---------- */
-var rec=null,want=false,running=false,wakeRestartTimer=null;
-function updateMicBtn(){var b=$('mic');b.textContent=want?'Tắt mic':'Bật mic';b.classList.toggle('on',want)}
-function stopWakeRec(){
- if(wakeRestartTimer){clearTimeout(wakeRestartTimer);wakeRestartTimer=null}
- running=false;
- if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}
-}
-
-// Quyết định dùng SpeechRecognition (khi màn hình sáng) hay Web Audio im lặng (khi màn hình hạ sáng/mở Cài đặt)
-function syncIdleMicMode(){
- if(!want||liveActive){
-  stopWakeRec();
-  stopSoundMeter();
-  return;
- }
- var inSet=$('set').classList.contains('on');
- var useSpeechRec=(SR && CFG.wakeOn && screenStage==='bright' && !inSet);
- if(useSpeechRec){
-  stopSoundMeter();
-  startWakeRec();
- }else{
-  stopWakeRec();
-  startSoundMeter();
-  if(!liveActive){
-   setOrbState('',CFG.soundWake?'Cảm biến âm thanh im lặng đang bật (không tiếng bíp)':'Mic rảnh tay đang tạm nghỉ lúc hạ sáng');
-  }
- }
-}
-
-function startWakeRec(){
- if(!SR||!want||liveActive||running)return;
- if(screenStage!=='bright'||!CFG.wakeOn||$('set').classList.contains('on'))return;
- rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
- rec.onstart=function(){running=true;if(!liveActive)setOrbState('','Rảnh tay đang bật · Chờ: “'+CFG.wake+'”')};
- rec.onsoundstart=function(){if(CFG.soundWake&&au.paused&&Date.now()>=ignoreSoundUntil)wakeScreen(15000)};
- rec.onspeechstart=function(){if(CFG.soundWake&&au.paused&&Date.now()>=ignoreSoundUntil)wakeScreen(15000)};
- rec.onresult=function(e){
-  for(var i=e.resultIndex;i<e.results.length;i++){
-   if(e.results[i].isFinal)heardWake(e.results[i][0].transcript);
-  }
- };
- rec.onerror=function(e){
-  if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){
-   want=false;stopSoundMeter();updateMicBtn();setOrbState('err','Micro bị chặn. Vào Cài đặt > Kiểm tra micro');
-  }
- };
- rec.onend=function(){
-  running=false;
-  if(want&&!liveActive&&screenStage==='bright'&&CFG.wakeOn&&!$('set').classList.contains('on')){
-   wakeRestartTimer=setTimeout(startWakeRec,450);
-  }
- };
- try{rec.start()}catch(e){running=false}
-}
-
-function heardWake(t){
- t=t.trim();if(!t||liveActive)return;
- var nt=norm(t),idx=-1,w='',ws=CFG.wake.split(/[,;|]/);
- for(var k=0;k<ws.length;k++){var x=norm(ws[k].trim());if(x&&nt.indexOf(x)>=0){w=x;idx=nt.indexOf(x);break}}
- if(idx<0)return;
- wakeScreen(20000);
- var rest=t.slice(idx+w.length).replace(/^[\s,.!?]+/,'').trim();
- if(rest&&musicCmd(rest))return;
- startLiveSession(rest);
-}
-
 /* ---------- Phát nhạc ---------- */
 var au=$('au'),TR=[],cur=-1,resumeMusic=false,mdb=null;
 var PL='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
@@ -1127,15 +1067,14 @@ $('mic').onclick=function(){
  fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();ensureAudioCtx();
  if(want){
   want=false;
-  stopWakeRec();
   stopSoundMeter();
   updateMicBtn();
-  if(!liveActive)setOrbState('','Mic rảnh tay & cảm biến âm thanh đã tắt');
+  if(!liveActive)setOrbState('','Đã tắt cảm biến âm thanh · Chạm quả cầu để nói');
   return;
  }
  want=true;
  updateMicBtn();
- syncIdleMicMode();
+ if(!liveActive)startSoundMeter();
 };
 
 function openTyp(){$('typ').className='on';$('ti').focus();wakeScreen(30000)}
@@ -1168,13 +1107,13 @@ $('b_chime_test').onclick=function(){
 };
 
 function updateVuMarker(){
- var pct=Math.min(98,(getSoundThreshold()/0.22)*100);
+ var pct=Math.min(98,(getSoundThreshold()/0.18)*100);
  $('vu-mark').style.left=pct.toFixed(1)+'%';
 }
 
 $('f_sens').oninput=function(){
  $('sens_val').textContent=this.value;
- CFG.soundSens=parseInt(this.value,10)||7;
+ CFG.soundSens=parseInt(this.value,10)||8;
  updateVuMarker();
 };
 
@@ -1190,8 +1129,6 @@ $('gear').onclick=function(){
  }
  $('f_model').value=CFG.model;
  $('f_voice').value=CFG.voice||'Aoede';
- $('f_wake_on').checked=!!CFG.wakeOn;
- $('f_wake').value=CFG.wake;
  $('f_dim').value=CFG.dimSec;
  $('f_sleep').value=CFG.sleepSec;
  $('f_swake').checked=!!CFG.soundWake;
@@ -1207,7 +1144,7 @@ $('gear').onclick=function(){
  $('f_lon').value=CFG.lon;
  $('set').className='on';
  applyScreenStage(new Date().getHours());
- syncIdleMicMode();
+ if(want&&!liveActive)startSoundMeter();
 };
 $('f_model_sel').onchange=function(){
  if(this.value==='custom'){
@@ -1218,14 +1155,12 @@ $('f_model_sel').onchange=function(){
   $('f_model').value=this.value;
  }
 };
-$('b_close').onclick=function(){$('set').className='';wakeScreen(10000);syncIdleMicMode()};
+$('b_close').onclick=function(){$('set').className='';wakeScreen(10000);if(want&&!CFG.soundWake)stopSoundMeter()};
 $('b_save').onclick=function(){
  CFG.key=$('f_key').value.trim();
  var selVal=$('f_model_sel').value;
  CFG.model=selVal==='custom'?($('f_model').value.trim()||'gemini-2.5-flash-native-audio-preview-09-2025'):selVal;
  CFG.voice=$('f_voice').value||'Aoede';
- CFG.wakeOn=$('f_wake_on').checked;
- CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
 
  var dSec=parseInt($('f_dim').value,10);if(!isNaN(dSec)&&dSec>=0)CFG.dimSec=dSec;
  var sSec=parseInt($('f_sleep').value,10);if(!isNaN(sSec)&&sSec>=0)CFG.sleepSec=sSec;
@@ -1242,7 +1177,10 @@ $('b_save').onclick=function(){
  if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;
 
  save();weather();$('set').className='';wakeScreen(10000);
- syncIdleMicMode();
+ if(want&&!liveActive){
+  stopSoundMeter();
+  if(CFG.soundWake)startSoundMeter();
+ }
  if(liveActive){
   stopLiveSession('Đang khởi động lại với cấu hình mới…',false);
   setTimeout(function(){startLiveSession('')},300);
@@ -1253,7 +1191,7 @@ $('b_loc').onclick=function(){navigator.geolocation.getCurrentPosition(function(
 updateMicBtn();
 try{
  navigator.permissions.query({name:'microphone'}).then(function(r){
-  if(r.state==='granted'){want=true;updateMicBtn();syncIdleMicMode()}
+  if(r.state==='granted'&&CFG.soundWake){want=true;updateMicBtn();startSoundMeter()}
  }).catch(function(){});
 }catch(e){}
 lock();
