@@ -10,8 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
 #app{position:fixed;inset:0;padding:3vmin 3vmin 11vmin;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:2.6vmin;transition:transform 8s linear,opacity .6s}
-#clock{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
-#clock svg{height:100%;width:100%}
+#clock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6vmin;min-height:0;min-width:0}
 #tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:2.6vmin;min-height:0;min-width:0}
 .tile{background:#090d11;border:1px solid #1d252c;border-radius:16px;padding:1.8vmin 2.4vmin;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;overflow:hidden}
 .wide{grid-column:1/-1}
@@ -50,7 +49,6 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #dpt{font-size:.6em;font-weight:600;color:#8d98a3;margin-left:.3em}
 #secs{display:flex}
 #secs .g{color:#aeb6bf}
-#clock{flex-direction:column;gap:2.6vmin}
 #flip{align-self:center}
 #mus{width:84%;align-self:center;flex:none;gap:.4vmin}
 #mt{text-align:center;font-size:3.3vmin;color:#c9d1d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -62,7 +60,7 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #mc{position:relative;display:flex;align-items:center;justify-content:center;gap:3.6vmin}
 .ib{width:9vmin;height:9vmin;padding:0;border-radius:50%;border:1px solid #2a343c;background:#0e1318;color:#e9edf1;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .1s}
 .ib svg{width:4.4vmin;height:4.4vmin;fill:currentColor;display:block}
-.ib:active{transform:scale(.9);background:#18202620}
+.ib:active{transform:scale(.9);background:#1c262e}
 .ib.pp{width:11.5vmin;height:11.5vmin;background:#d6b26a;border-color:#d6b26a;color:#050709}
 .ib.pp svg{width:5.6vmin;height:5.6vmin}
 #ma{position:absolute;right:0;width:7vmin;height:7vmin}
@@ -85,7 +83,7 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 .btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.5vmin;font-size:inherit;font-family:inherit}
 .btn:active{background:#141a1f}
 body.night #app,body.night #bar{opacity:0;pointer-events:none}
-@media (orientation:portrait){#flip{font-size:33vw}#app{grid-template-columns:1fr;grid-template-rows:minmax(0,44%) minmax(0,1fr)}}
+@media (orientation:portrait){#flip{font-size:26vw}#app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#clock{padding-top:1vmin}}
 #set{position:fixed;inset:0;background:#05080a;display:none;overflow:auto;padding:5vmin;z-index:5}
 #set.on{display:block}
 #set h2{font-weight:300;font-size:5vmin;margin-bottom:3vmin}
@@ -143,9 +141,9 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 
 <script>
 var $=function(i){return document.getElementById(i)};
-var CFG={key:'',model:'gemini-3.8-flash',wake:'trợ lý ơi',lat:21.0285,lon:105.8542};
+var CFG={key:'',model:'gemini-2.5-flash',wake:'trợ lý ơi',lat:21.0285,lon:105.8542};
 try{var sv=JSON.parse(localStorage.getItem('dhai')||'{}');for(var k in sv)CFG[k]=sv[k]}catch(e){}
-if(/^gemini-2/.test(CFG.model))CFG.model='gemini-3.8-flash';
+if(CFG.model==='gemini-3.8-flash')CFG.model='gemini-2.5-flash';
 function save(){try{localStorage.setItem('dhai',JSON.stringify(CFG))}catch(e){}}
 
 /* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
@@ -233,15 +231,17 @@ function weather(){
 weather();setInterval(weather,20*60000);
 
 /* ---------- Giọng nói + Gemini ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false,speaking=false,awaitUntil=0,busy=false,hist=[];
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false,speaking=false,awaitUntil=0,busy=false,hist=[],idleTimer=null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function resetIdleAfter(ms){clearTimeout(idleTimer);idleTimer=setTimeout(function(){if(Date.now()>=awaitUntil&&!busy&&!speaking)idle()},ms)}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 function status(t,c){var e=$('st');e.textContent=t;e.className=c||'';$('talk').className='tb'+(c?' '+c:'')}
 function idle(){unduck();if(!SR)return status('Trình duyệt không hỗ trợ nhận giọng nói','err');
  status(want?'Đang chờ: “'+CFG.wake+'”':'Mic đang tắt');$('mic').textContent=want?'Tắt mic':'Bật mic'}
-function showReply(q,a){$('reply').innerHTML='<i>Bạn:</i> '+q+(a?'<br><i>Trợ lý:</i> '+a:'');peek(25000)}
+function showReply(q,a){$('reply').innerHTML='<i>Bạn:</i> '+esc(q)+(a?'<br><i>Trợ lý:</i> '+esc(a):'');peek(25000)}
 function voice(){var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++)if(/^vi/i.test(v[i].lang))return v[i];return null}
-function say(t,cb){speaking=true;try{if(rec)rec.stop()}catch(e){}
- speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';var v=voice();if(v)u.voice=v;
+function say(t,cb){try{if(rec)rec.stop()}catch(e){}
+ speechSynthesis.cancel();speaking=true;var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';var v=voice();if(v)u.voice=v;
  var done=function(){if(!speaking)return;speaking=false;if(cb)cb();startRec()};
  u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
 function startRec(){if(!SR||!want||speaking||running)return;
@@ -253,13 +253,13 @@ function startRec(){if(!SR||!want||speaking||running)return;
  rec.onend=function(){running=false;if(want&&!speaking)setTimeout(startRec,400)};
  try{rec.start()}catch(e){running=false}}
 function heard(t){t=t.trim();if(!t||busy)return;
- if(Date.now()<awaitUntil){awaitUntil=0;ask(t);return}
+ if(Date.now()<awaitUntil){awaitUntil=0;clearTimeout(idleTimer);ask(t);return}
  var nt=norm(t),i=-1,w='',ws=CFG.wake.split(/[,;|]/);for(var k=0;k<ws.length;k++){var x=norm(ws[k].trim());if(x&&nt.indexOf(x)>=0){w=x;i=nt.indexOf(x);break}}
  if(i<0)return;duck();
  var rest=t.slice(i+w.length).replace(/^[\s,.!?]+/,'');
  if(rest.length>2)ask(rest);
  else{peek(25000);status('Đang nghe bạn nói…','listen');
-  say('Dạ?',function(){awaitUntil=Date.now()+8000;setTimeout(function(){if(Date.now()>=awaitUntil&&!busy)idle()},8200)})}}
+  say('Dạ?',function(){awaitUntil=Date.now()+8000;resetIdleAfter(8200)})}}
 function ask(q){
  if(musicCmd(q))return;
  if(!CFG.key){showReply(q,'Chưa có khóa API. Mở Cài đặt để nhập.');return say('Bạn chưa nhập khóa API Gemini trong phần cài đặt.')}
@@ -299,7 +299,7 @@ function pushT(id,nm,b){TR.push({id:id,name:nm,url:URL.createObjectURL(b)});mTit
 function addTrack(f){var nm=f.name.replace(/\.[^.]+$/,'');
  if(mdb){var r=mdb.transaction('t','readwrite').objectStore('t').add({name:nm,blob:f});r.onsuccess=function(){pushT(r.result,nm,f)};r.onerror=function(){pushT(0,nm,f)}}else pushT(0,nm,f)}
 $('mf').onchange=function(){for(var i=0;i<this.files.length;i++)addTrack(this.files[i]);this.value=''};
-$('b_mclr').onclick=function(){if(!confirm('Xóa toàn bộ danh sách nhạc?'))return;au.pause();au.removeAttribute('src');TR=[];cur=-1;
+$('b_mclr').onclick=function(){if(!confirm('Xóa toàn bộ danh sách nhạc?'))return;au.pause();au.removeAttribute('src');TR.forEach(function(t){URL.revokeObjectURL(t.url)});TR=[];cur=-1;
  if(mdb)mdb.transaction('t','readwrite').objectStore('t').clear();mTitle();setPP();$('pf').style.width='0'};
 try{var rq=indexedDB.open('dhai-music',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('t',{keyPath:'id',autoIncrement:true})};
  rq.onsuccess=function(){mdb=rq.result;var g=mdb.transaction('t').objectStore('t').getAll();
@@ -334,14 +334,14 @@ function sendTyp(){var v=$('ti').value.trim();if(!v)return;$('ti').value='';clos
 $('kb').onclick=openTyp;$('tx').onclick=closeTyp;$('ts').onclick=sendTyp;
 $('ti').onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)sendTyp()};
 function talk(){fs();lock();
- if(speaking){speechSynthesis.cancel();return}
+ if(speaking){speaking=false;speechSynthesis.cancel();idle();startRec();return}
  duck();awaitUntil=Date.now()+10000;want=true;startRec();status('Đang nghe bạn nói…','listen');
- setTimeout(function(){if(Date.now()>=awaitUntil&&!busy)idle()},10200)}
+ resetIdleAfter(10200)}
 $('talk').onclick=talk;
 $('gear').onclick=function(){$('f_key').value=CFG.key;$('f_model').value=CFG.model;$('f_wake').value=CFG.wake;$('f_lat').value=CFG.lat;$('f_lon').value=CFG.lon;$('set').className='on'};
 $('b_close').onclick=function(){$('set').className=''};
-$('b_save').onclick=function(){CFG.key=$('f_key').value.trim();CFG.model=$('f_model').value.trim()||'gemini-3.8-flash';CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
- CFG.lat=parseFloat($('f_lat').value)||CFG.lat;CFG.lon=parseFloat($('f_lon').value)||CFG.lon;save();weather();idle();$('set').className=''};
+$('b_save').onclick=function(){CFG.key=$('f_key').value.trim();CFG.model=$('f_model').value.trim()||'gemini-2.5-flash';CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
+ var lat=parseFloat($('f_lat').value),lon=parseFloat($('f_lon').value);if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;save();weather();idle();$('set').className=''};
 $('b_loc').onclick=function(){navigator.geolocation.getCurrentPosition(function(p){$('f_lat').value=p.coords.latitude.toFixed(4);$('f_lon').value=p.coords.longitude.toFixed(4)},function(){alert('Không lấy được vị trí')})};
 $('b_say').onclick=function(){say('Xin chào, tôi là trợ lý của bạn.')};
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
