@@ -28,7 +28,7 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 .fd b{color:#c9d1d9;font-weight:400}
 #reply{font-size:3.3vmin;color:#c9d1d9;line-height:1.3}
 #reply i{color:#6b7580;font-style:normal}
-#flip{font-size:16vw;font-weight:700;font-family:"Helvetica Neue",Arial,Roboto,sans-serif}
+#flip{font-size:16vw;font-weight:700;font-family:"Helvetica Neue",Arial,Roboto,sans-serif;align-self:center}
 #digs{display:flex;align-items:center;justify-content:center}
 .d{position:relative;display:inline-block;width:.6em;height:.8em;margin:0 .02em;perspective:.9em}
 .gp{display:inline-block;width:.22em}
@@ -49,7 +49,6 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #dpt{font-size:.6em;font-weight:600;color:#8d98a3;margin-left:.3em}
 #secs{display:flex}
 #secs .g{color:#aeb6bf}
-#flip{align-self:center}
 #mus{width:84%;align-self:center;flex:none;gap:.4vmin}
 #mt{text-align:center;font-size:3.3vmin;color:#c9d1d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mt.e{color:#6b7580}
@@ -66,29 +65,32 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #ma{position:absolute;right:0;width:7vmin;height:7vmin}
 #ma svg{width:3.6vmin;height:3.6vmin}
 #rt{grid-column:1/-1;justify-self:center;width:84%;flex-direction:row;align-items:center;justify-content:flex-start;gap:2.6vmin}
-.tb{flex:none;width:12vmin;height:12vmin;padding:0;border-radius:50%;border:1px solid #2a343c;background:#0e1318;color:#e9edf1;display:flex;align-items:center;justify-content:center;transition:transform .1s,background .2s}
-.tb svg{width:6vmin;height:6vmin;fill:currentColor;display:block}
+.tb{position:relative;flex:none;width:12.5vmin;height:12.5vmin;padding:0;border-radius:50%;border:1.5px solid #2a343c;background:#0e1318;color:#e9edf1;display:flex;align-items:center;justify-content:center;transition:transform .12s,background .2s,border-color .2s,box-shadow .2s}
+.tb svg{width:6.2vmin;height:6.2vmin;fill:currentColor;display:block}
 .tb:active{transform:scale(.92)}
-.tb.listen{background:#6fd0a0;border-color:#6fd0a0;color:#04120b;animation:pl 1.2s infinite}
-.tb.think{background:#d6b26a;border-color:#d6b26a;color:#050709}
+.tb.live{background:#10a37f;border-color:#10a37f;color:#031711;box-shadow:0 0 2.2vmin rgba(16,163,127,.45)}
+.tb.listen{background:#10a37f;border-color:#34d399;color:#031711;animation:pl 1.2s infinite}
+.tb.think{background:#d6b26a;border-color:#d6b26a;color:#050709;animation:pulseThink 1.4s infinite}
 .tb.err{border-color:#e07a6e;color:#e07a6e}
-@keyframes pl{0%{box-shadow:0 0 0 0 rgba(111,208,160,.55)}100%{box-shadow:0 0 0 1.4vmin rgba(111,208,160,0)}}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(16,163,127,.6)}100%{box-shadow:0 0 0 1.8vmin rgba(16,163,127,0)}}
+@keyframes pulseThink{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 #rt #reply{flex:1;min-width:0}
 #typ{position:fixed;left:0;right:0;top:0;display:none;gap:2vmin;padding:2.5vmin 4vmin;background:#05080a;border-bottom:1px solid #1d252c;z-index:6}
 #typ.on{display:flex}
 #typ input{flex:1;min-width:0;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:1.6vmin 2vmin;font-size:4vmin;font-family:inherit}
 #bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:3vw;padding:2.2vmin 5vmin;font-size:min(3.4vw,3vh);color:#5d6872;transition:opacity .6s}
 #st{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#st.listen{color:#6fd0a0}#st.think{color:#d6b26a}#st.err{color:#e07a6e}
-.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.5vmin;font-size:inherit;font-family:inherit}
+#st.listen,#st.live{color:#34d399}#st.think{color:#d6b26a}#st.err{color:#e07a6e}
+.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.5vmin;font-size:inherit;font-family:inherit;transition:background .15s,border-color .15s,color .15s}
 .btn:active{background:#141a1f}
+.btn.on{border-color:#10a37f;color:#34d399;background:rgba(16,163,127,.12)}
 body.night #app,body.night #bar{opacity:0;pointer-events:none}
 @media (orientation:portrait){#flip{font-size:26vw}#app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#clock{padding-top:1vmin}}
 #set{position:fixed;inset:0;background:#05080a;display:none;overflow:auto;padding:5vmin;z-index:5}
 #set.on{display:block}
 #set h2{font-weight:300;font-size:5vmin;margin-bottom:3vmin}
 #set label{display:block;color:#8d98a3;font-size:3vmin;margin:2.4vmin 0 .8vmin}
-#set input{width:100%;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:2vmin;font-size:3.6vmin;font-family:inherit}
+#set input,#set select{width:100%;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:2vmin;font-size:3.6vmin;font-family:inherit}
 #set .row{display:flex;gap:2vmin;margin-top:3.5vmin;flex-wrap:wrap}
 #set .btn{font-size:3.2vmin}
 #set p{color:#5d6872;font-size:2.7vmin;margin-top:2vmin;line-height:1.4}
@@ -108,12 +110,17 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
   <div class="tile"><div class="lb">Âm lịch</div><div id="ln"></div><div id="ly"></div></div>
   <div class="tile"><div id="wrow"><span id="wic">–</span><span id="wt">--°</span></div><div id="wd">Đang tải thời tiết…</div></div>
   <div class="tile" id="fc"></div>
-  <div class="tile wide" id="rt"><button class="tb" id="talk" aria-label="Bấm để nói"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><div id="reply"><i>Bấm micro hoặc nói câu đánh thức để mở ChatGPT trò chuyện.</i></div></div>
+  <div class="tile wide" id="rt">
+   <button class="tb" id="talk" aria-label="Nói chuyện trực tiếp với trợ lý ChatGPT" title="Nói chuyện trực tiếp với trợ lý">
+    <svg id="talk_ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v4a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5.07A7.002 7.002 0 0 1 18.93 11H17a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-4a9 9 0 0 0-9-9zm-2 16.5h4v1.5h-4z"/></svg>
+   </button>
+   <div id="reply"><i>Chạm nút tai nghe để nói chuyện trực tiếp với ChatGPT, hoặc bấm <b>Bật mic</b> bên dưới để giao tiếp rảnh tay.</i></div>
+  </div>
  </div>
 </div>
 <div id="bar">
- <button class="btn" id="mic">Mic</button>
- <div id="st">Chạm nút Mic để bắt đầu</div>
+ <button class="btn" id="mic">Bật mic</button>
+ <div id="st">Chạm Bật mic (rảnh tay) hoặc nút trợ lý (nói trực tiếp)</div>
  <button class="btn" id="kb">Gõ</button>
  <button class="btn" id="gear">Cài đặt</button>
 </div>
@@ -122,25 +129,34 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 
 <div id="set">
  <h2>Cài đặt</h2>
- <label>Câu đánh thức mở ChatGPT (nhập nhiều câu, cách nhau dấu phẩy)</label><input id="f_wake">
+ <label>Nền tảng trợ lý AI</label>
+ <select id="f_prov">
+  <option value="openai">ChatGPT (OpenAI)</option>
+  <option value="gemini">Gemini (Google)</option>
+ </select>
+ <label>Khóa API (sk-... cho ChatGPT hoặc AIza... cho Gemini)</label><input id="f_key" type="password" autocomplete="off" placeholder="sk-... hoặc AIza...">
+ <label>Mô hình AI</label><input id="f_model" placeholder="gpt-4o-mini hoặc gemini-2.5-flash">
+ <label>Câu đánh thức rảnh tay (nhập nhiều câu, cách nhau dấu phẩy)</label><input id="f_wake">
  <label>Vĩ độ</label><input id="f_lat" inputmode="decimal">
  <label>Kinh độ</label><input id="f_lon" inputmode="decimal">
  <div class="row">
   <button class="btn" id="b_save">Lưu</button>
   <button class="btn" id="b_loc">Lấy vị trí</button>
+  <button class="btn" id="b_say">Thử giọng đọc</button>
   <button class="btn" id="b_mic">Kiểm tra micro</button>
   <button class="btn" id="b_mclr">Xóa danh sách nhạc</button>
   <button class="btn" id="b_close">Đóng</button>
  </div>
  <p id="diag"></p>
- <p>Chế độ ChatGPT: Chạm nút micro hoặc gọi từ đánh thức sẽ nhường micro và mở thẳng ứng dụng ChatGPT trên điện thoại (các lệnh nhạc như “chuyển bài”, “tạm dừng nhạc” vẫn xử lý trực tiếp tại đồng hồ).</p>
- <p>Màn hình tự tắt (đen hoàn toàn) từ 0h đến 4h sáng. Chạm vào màn hình để xem lại 15 giây.</p>
+ <p>• <b>Nút trợ lý (tai nghe/sóng âm):</b> Bật đàm thoại trực tiếp 2 chiều liên tục như ChatGPT Voice (tự động nghe câu tiếp theo sau khi trả lời).<br>• <b>Nút Bật mic:</b> Kích hoạt micro chạy nền để giao tiếp rảnh tay bằng câu đánh thức.<br>• Màn hình tự tắt từ 0h đến 4h sáng (chạm để xem lại 15 giây).</p>
 </div>
 
 <script>
 var $=function(i){return document.getElementById(i)};
-var CFG={wake:'dậy đi, trợ lý ơi',lat:21.0285,lon:105.8542};
+var CFG={provider:'openai',key:'',model:'gpt-4o-mini',wake:'trợ lý ơi',lat:21.0285,lon:105.8542};
 try{var sv=JSON.parse(localStorage.getItem('dhai')||'{}');for(var k in sv)CFG[k]=sv[k]}catch(e){}
+if(CFG.model==='gemini-3.8-flash'){CFG.provider='gemini';CFG.model='gemini-2.5-flash'}
+if(CFG.key&&/^AIza/.test(CFG.key)&&!sv.provider){CFG.provider='gemini';if(/^gpt-/.test(CFG.model))CFG.model='gemini-2.5-flash'}
 function save(){try{localStorage.setItem('dhai',JSON.stringify(CFG))}catch(e){}}
 
 /* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
@@ -183,7 +199,7 @@ var CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','D�
 function lunarText(d){var L=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear());
  return 'Âm lịch '+L[0]+'/'+L[1]+(L[3]?' nhuận':'')+', năm '+CAN[(L[2]+6)%10]+' '+CHI[(L[2]+8)%12]}
 
-/* ---------- Đồng hồ + ẩn màn hình 0–5h ---------- */
+/* ---------- Đồng hồ + ẩn màn hình 0–4h ---------- */
 var DOW=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
 var lastDay='',peekUntil=0,lunarNow='';
 function p2(n){return n<10?'0'+n:''+n}
@@ -227,103 +243,105 @@ function weather(){
   $('fc').innerHTML=h}).catch(function(){$('wd').textContent='Không tải được thời tiết (kiểm tra mạng)'})}
 weather();setInterval(weather,20*60000);
 
-/* ---------- Giọng nói + Mở ChatGPT ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false,awaitUntil=0,idleTimer=null,wakeLockTs=0,waitRecReady=false,pausedForApp=false;
-var IS_ANDROID=/Android/i.test(navigator.userAgent);
+/* ---------- Giọng nói + ChatGPT / Gemini ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false,speaking=false,awaitUntil=0,liveChat=false,busy=false,hist=[],idleTimer=null;
+var IC_BOT='<path d="M12 3a9 9 0 0 0-9 9v4a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5.07A7.002 7.002 0 0 1 18.93 11H17a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-4a9 9 0 0 0-9-9zm-2 16.5h4v1.5h-4z"/>';
+var IC_WAVE='<path d="M4 10h2v4H4zm4-3h2v10H8zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/>';
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
-function resetIdleAfter(ms){clearTimeout(idleTimer);idleTimer=setTimeout(function(){if(Date.now()>=awaitUntil)idle()},ms)}
-function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
-function fuzzyVn(s){return norm(s).replace(/\b(gi|v|r)/g,'d').replace(/\bch/g,'tr')}
-function matchWake(raw){
- var nt=norm(raw),ft=fuzzyVn(raw),ws=CFG.wake.split(/[,;|]/);
- for(var k=0;k<ws.length;k++){
-  var w0=ws[k].trim();if(!w0)continue;
-  var nw=norm(w0),fw=fuzzyVn(w0);
-  if(nw&&nt.indexOf(nw)>=0)return{w:nw,idx:nt.indexOf(nw),normText:nt};
-  if(fw&&ft.indexOf(fw)>=0)return{w:fw,idx:ft.indexOf(fw),normText:ft};
- }
- return null;
+function resetIdleAfter(ms){clearTimeout(idleTimer);idleTimer=setTimeout(function(){if(!liveChat&&Date.now()>=awaitUntil&&!busy&&!speaking)idle()},ms)}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function updateMicBtn(){var b=$('mic');b.textContent=want?'Tắt mic':'Bật mic';b.classList.toggle('on',want)}
+function status(t,c){
+ var e=$('st');e.textContent=t;e.className=c||'';
+ var tb=$('talk');
+ tb.className='tb'+(c?' '+c:(liveChat?' live':''));
+ $('talk_ic').innerHTML=(liveChat||c==='listen'||c==='think')?IC_WAVE:IC_BOT;
 }
-function status(t,c){var e=$('st');e.textContent=t;e.className=c||'';$('talk').className='tb'+(c?' '+c:'')}
-function idle(){waitRecReady=false;unduck();if(!SR)return status('Chạm micro để mở ChatGPT');
- status(want?'Đang chờ: “'+CFG.wake+'”':'Mic đang tắt');$('mic').textContent=want?'Tắt mic':'Bật mic'}
-function showReply(q,a){$('reply').innerHTML='<i>Bạn:</i> '+esc(q)+(a?'<br><i>ChatGPT:</i> '+esc(a):'');peek(25000)}
-
-function openChatGPT(q){
- awaitUntil=0;clearTimeout(idleTimer);
- // Nhả micro trình duyệt để ứng dụng ChatGPT chiếm quyền thu âm ngay lập tức
- if(running&&rec){pausedForApp=true;try{rec.stop()}catch(e){}}
- status('Đang mở ChatGPT…','think');
- showReply(q||'Mở chế độ trò chuyện giọng nói','Đang chuyển sang ứng dụng ChatGPT…');
- var url;
- if(q){
-  url='https://chatgpt.com/?q='+encodeURIComponent(q);
- }else if(IS_ANDROID){
-  url='intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end';
- }else{
-  url='https://chatgpt.com/';
- }
- setTimeout(function(){
-  location.href=url;
-  setTimeout(function(){if(!document.hidden){pausedForApp=false;idle();startRec()}},2500);
- },120);
-}
-
-function armListeningWindow(){
- waitRecReady=false;
- awaitUntil=Date.now()+8000;
- peek(25000);
- status('Nói câu hỏi hoặc “mở ChatGPT”…','listen');
- resetIdleAfter(8200);
-}
-function startRec(){if(!SR||!want||running||pausedForApp)return;
- rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=true;
- rec.onstart=function(){running=true;if(waitRecReady)armListeningWindow()};
- rec.onresult=function(e){
-  for(var i=e.resultIndex;i<e.results.length;i++){
-   var res=e.results[i],txt=res[0].transcript;
-   if(res.isFinal)heard(txt,true);
-   else heard(txt,false);
-  }
- };
- rec.onerror=function(e){var m={'not-allowed':'Micro bị chặn. Vào Cài đặt > Kiểm tra micro','service-not-allowed':'Nhận giọng nói bị chặn. Vào Cài đặt > Kiểm tra micro','audio-capture':'Không tìm thấy micro','network':'Nhận giọng nói cần kết nối Internet'};
- if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){want=false;waitRecReady=false;status(m[e.error],'err');$('mic').textContent='Bật mic'}else if(e.error==='network')status(m.network,'err')};
- rec.onend=function(){running=false;if(want&&!pausedForApp)setTimeout(startRec,600)};
- try{rec.start()}catch(e){running=false}}
-setInterval(function(){if(want&&!running&&!pausedForApp)startRec()},3000);
-
-function heard(t,isFinal){
- t=t.trim();if(!t||pausedForApp)return;
- if(Date.now()<awaitUntil){
-  if(!isFinal){status('Đang nghe: '+t,'listen');return}
-  awaitUntil=0;clearTimeout(idleTimer);ask(t);return;
- }
- var m=matchWake(t);
- if(!m)return;
- if(!isFinal){
-  if(Date.now()-wakeLockTs>2500){
-   wakeLockTs=Date.now();
-   duck();
-   peek(25000);
-   status('Đã nghe từ đánh thức…','listen');
-  }
+function idle(){
+ updateMicBtn();
+ if(!SR)return status('Trình duyệt không hỗ trợ nhận giọng nói','err');
+ if(liveChat&&want){
+  peek(30000);
+  status('Đang nói chuyện trực tiếp… (mời bạn nói)','listen');
+  startRec();
   return;
  }
- wakeLockTs=Date.now();
- duck();
- var afterNorm=m.normText.slice(m.idx+m.w.length).trim();
- if(afterNorm.length>2){
-  var rawWords=t.split(/\s+/),wakeWords=m.w.split(/\s+/).length;
-  var qRest=rawWords.length>wakeWords?rawWords.slice(wakeWords).join(' '):t;
-  ask(qRest);
- }else{
-  openChatGPT('');
- }
+ unduck();
+ status(want?'Rảnh tay đang bật · Chờ: “'+CFG.wake+'”':'Mic đang tắt (chạm Bật mic để dùng rảnh tay)');
 }
-
+function stopLiveChat(keepHandsFree){
+ liveChat=false;awaitUntil=0;clearTimeout(idleTimer);
+ if(speaking){speaking=false;speechSynthesis.cancel()}
+ if(!keepHandsFree){want=false;try{if(rec)rec.stop()}catch(e){}}
+ idle();
+}
+function showReply(q,a){$('reply').innerHTML='<i>Bạn:</i> '+esc(q)+(a?'<br><i>Trợ lý:</i> '+esc(a):'');peek(25000)}
+function voice(){var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++)if(/^vi/i.test(v[i].lang))return v[i];return null}
+function say(t,cb){try{if(rec)rec.stop()}catch(e){}
+ speechSynthesis.cancel();speaking=true;var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';var v=voice();if(v)u.voice=v;
+ var done=function(){if(!speaking)return;speaking=false;if(cb)cb();startRec()};
+ u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+function startRec(){if(!SR||!want||speaking||running)return;
+ rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
+ rec.onstart=function(){running=true};
+ rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard(e.results[i][0].transcript)};
+ rec.onerror=function(e){var m={'not-allowed':'Micro bị chặn. Vào Cài đặt > Kiểm tra micro','service-not-allowed':'Nhận giọng nói bị chặn. Vào Cài đặt > Kiểm tra micro','audio-capture':'Không tìm thấy micro','network':'Nhận giọng nói cần kết nối Internet'};
+ if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){want=false;liveChat=false;status(m[e.error],'err');updateMicBtn()}else if(e.error==='network')status(m.network,'err')};
+ rec.onend=function(){running=false;if(want&&!speaking)setTimeout(startRec,350)};
+ try{rec.start()}catch(e){running=false}}
+function heard(t){t=t.trim();if(!t||busy)return;
+ var nt=norm(t);
+ if(liveChat){
+  if(/^(tam biet|dung noi chuyen|ket thuc tro chuyen|tat tro ly|ngung noi chuyen)$/.test(nt)){
+   showReply(t,'Tạm biệt bạn nhé!');
+   say('Tạm biệt bạn nhé!',function(){stopLiveChat(true)});
+   return;
+  }
+  ask(t);
+  return;
+ }
+ if(Date.now()<awaitUntil){awaitUntil=0;clearTimeout(idleTimer);ask(t);return}
+ var i=-1,w='',ws=CFG.wake.split(/[,;|]/);for(var k=0;k<ws.length;k++){var x=norm(ws[k].trim());if(x&&nt.indexOf(x)>=0){w=x;i=nt.indexOf(x);break}}
+ if(i<0)return;duck();
+ var rest=t.slice(i+w.length).replace(/^[\s,.!?]+/,'');
+ if(rest.length>2)ask(rest);
+ else{peek(25000);status('Đang nghe bạn nói…','listen');
+  say('Dạ, tôi nghe?',function(){awaitUntil=Date.now()+9000;resetIdleAfter(9200)})}}
 function ask(q){
  if(musicCmd(q))return;
- openChatGPT(q);
+ var provName=CFG.provider==='gemini'?'Gemini':'ChatGPT';
+ if(!CFG.key){showReply(q,'Chưa có khóa API '+provName+'. Mở Cài đặt để nhập.');return say('Bạn chưa nhập khóa API '+provName+' trong phần cài đặt.',idle)}
+ busy=true;status(provName+' đang suy nghĩ…','think');showReply(q,'…');
+ hist.push({role:'user',text:q});while(hist.length>10)hist.splice(0,2);
+ var now=new Date();
+ var sys='Bạn là trợ lý giọng nói ChatGPT thông minh đặt trên bàn. Trả lời bằng tiếng Việt tự nhiên, thân thiện, ngắn gọn (tối đa 3 câu), không dùng markdown, ký hiệu đặc biệt hay emoji vì câu trả lời được đọc thành tiếng. Bây giờ là '+now.toLocaleString('vi-VN')+', '+lunarNow+'. Thời tiết hiện tại: '+(wtxt||'không rõ')+'.';
+ var reqPromise;
+ if(CFG.provider==='gemini'){
+  var gContents=hist.map(function(m){return{role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}});
+  reqPromise=fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(CFG.model)+':generateContent?key='+encodeURIComponent(CFG.key),{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:gContents,generationConfig:{maxOutputTokens:1000}})
+  }).then(function(r){return r.json()}).then(function(j){
+   if(j.error)throw new Error(j.error.message);
+   return j.candidates[0].content.parts.map(function(p){return p.text||''}).join('');
+  });
+ }else{
+  var oMsgs=[{role:'system',content:sys}].concat(hist.map(function(m){return{role:m.role==='assistant'?'assistant':'user',content:m.text}}));
+  reqPromise=fetch('https://api.openai.com/v1/chat/completions',{
+   method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+CFG.key},
+   body:JSON.stringify({model:CFG.model||'gpt-4o-mini',messages:oMsgs,max_tokens:400})
+  }).then(function(r){return r.json()}).then(function(j){
+   if(j.error)throw new Error(j.error.message);
+   return j.choices[0].message.content||'';
+  });
+ }
+ reqPromise.then(function(raw){
+  var a=raw.replace(/[*#_`]/g,'').trim();
+  hist.push({role:'assistant',text:a});showReply(q,a);busy=false;status(provName+' đang trả lời…','think');say(a,idle);
+ }).catch(function(e){
+  hist.pop();busy=false;
+  showReply(q,'Lỗi: '+e.message);status('Lỗi kết nối '+provName,'err');say('Xin lỗi, tôi không kết nối được.',idle);
+ });
 }
 
 /* ---------- Phát nhạc ---------- */
@@ -367,10 +385,48 @@ setPP();mTitle();
 /* ---------- Điều khiển ---------- */
 var wl=null;function lock(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.onrelease=function(){wl=null}}).catch(function(){})}catch(e){}}
 function fs(){try{var el=document.documentElement;if(!(document.fullscreenElement||document.webkitFullscreenElement)){var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(e){}}
-document.addEventListener('visibilitychange',function(){if(!document.hidden){lock();if(pausedForApp){pausedForApp=false;idle();startRec()}}});
-$('mic').onclick=function(){fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();
- if(want){want=false;try{rec.stop()}catch(e){}idle();return}
- want=true;startRec();idle()};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)lock()});
+
+// Nút Bật mic / Tắt mic: kích hoạt/tắt chế độ giao tiếp rảnh tay (wake word)
+$('mic').onclick=function(){
+ fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();
+ if(want){
+  liveChat=false;awaitUntil=0;clearTimeout(idleTimer);
+  if(speaking){speaking=false;speechSynthesis.cancel()}
+  want=false;try{if(rec)rec.stop()}catch(e){}
+  idle();
+  return;
+ }
+ liveChat=false;
+ want=true;
+ startRec();
+ idle();
+};
+
+// Nút trợ lý (#talk): bật/tắt chế độ nói chuyện trực tiếp liên tục như ChatGPT Voice
+function talk(){
+ fs();lock();
+ if(speaking){
+  // Chạm khi AI đang đọc -> ngắt lời để nói câu tiếp theo ngay lập tức
+  speaking=false;speechSynthesis.cancel();
+  if(!liveChat){liveChat=true;want=true}
+  idle();
+  return;
+ }
+ if(liveChat){
+  // Đang đàm thoại trực tiếp -> bấm lại để kết thúc cuộc trò chuyện
+  stopLiveChat(false);
+  return;
+ }
+ // Kích hoạt đàm thoại trực tiếp 2 chiều liên tục
+ duck();
+ liveChat=true;
+ want=true;
+ peek(30000);
+ idle();
+}
+$('talk').onclick=talk;
+
 $('b_mic').onclick=function(){var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file (content/file) nên Chrome chặn micro. Cần mở qua https:// hoặc http://localhost.')};
  var pr=navigator.permissions?navigator.permissions.query({name:'microphone'}):Promise.reject();
  pr.then(function(r){o.push('Quyền micro: '+r.state)}).catch(function(){o.push('Quyền micro: không rõ')}).then(function(){
@@ -381,15 +437,40 @@ function closeTyp(){$('typ').className='';$('ti').blur()}
 function sendTyp(){var v=$('ti').value.trim();if(!v)return;$('ti').value='';closeTyp();peek(25000);ask(v)}
 $('kb').onclick=openTyp;$('tx').onclick=closeTyp;$('ts').onclick=sendTyp;
 $('ti').onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)sendTyp()};
-function talk(){fs();lock();duck();openChatGPT('')}
-$('talk').onclick=talk;
-$('gear').onclick=function(){$('f_wake').value=CFG.wake;$('f_lat').value=CFG.lat;$('f_lon').value=CFG.lon;$('set').className='on'};
+
+$('gear').onclick=function(){
+ $('f_prov').value=CFG.provider||'openai';
+ $('f_key').value=CFG.key;
+ $('f_model').value=CFG.model;
+ $('f_wake').value=CFG.wake;
+ $('f_lat').value=CFG.lat;
+ $('f_lon').value=CFG.lon;
+ $('set').className='on';
+};
+$('f_prov').onchange=function(){
+ var p=this.value,m=$('f_model').value.trim();
+ if(p==='openai'&&(!m||/^gemini/.test(m)))$('f_model').value='gpt-4o-mini';
+ if(p==='gemini'&&(!m||/^gpt-/.test(m)))$('f_model').value='gemini-2.5-flash';
+};
 $('b_close').onclick=function(){$('set').className=''};
-$('b_save').onclick=function(){CFG.wake=$('f_wake').value.trim()||'dậy đi, trợ lý ơi';
- var lat=parseFloat($('f_lat').value),lon=parseFloat($('f_lon').value);if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;save();weather();idle();$('set').className=''};
+$('b_save').onclick=function(){
+ var prov=$('f_prov').value;
+ var key=$('f_key').value.trim();
+ if(/^sk-/.test(key))prov='openai';
+ else if(/^AIza/.test(key))prov='gemini';
+ CFG.provider=prov;
+ CFG.key=key;
+ CFG.model=$('f_model').value.trim()||(prov==='gemini'?'gemini-2.5-flash':'gpt-4o-mini');
+ CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
+ var lat=parseFloat($('f_lat').value),lon=parseFloat($('f_lon').value);
+ if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;
+ save();weather();idle();$('set').className='';
+};
 $('b_loc').onclick=function(){navigator.geolocation.getCurrentPosition(function(p){$('f_lat').value=p.coords.latitude.toFixed(4);$('f_lon').value=p.coords.longitude.toFixed(4)},function(){alert('Không lấy được vị trí')})};
+$('b_say').onclick=function(){say('Xin chào, tôi là trợ lý ChatGPT của bạn.')};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
 idle();
-if(SR){var hint=function(){if(WEB)status('Chạm nút Bật mic hoặc nút micro để bắt đầu');else status('Trang mở từ file nên micro bị chặn. Xem Cài đặt > Kiểm tra micro','err')};try{navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted'){want=true;startRec();idle()}else hint()}).catch(hint)}catch(e){hint()}}
+if(SR){var hint=function(){if(WEB)status('Chạm Bật mic (rảnh tay) hoặc nút trợ lý (nói trực tiếp)');else status('Trang mở từ file nên micro bị chặn. Xem Cài đặt > Kiểm tra micro','err')};try{navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted'){want=true;startRec();idle()}else hint()}).catch(hint)}catch(e){hint()}}
 lock();
 </script>
 </body>
