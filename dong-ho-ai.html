@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Đồng hồ AI — Live Voice</title>
+<title>Đồng hồ AI — Live Voice & OLED Protect</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
-#app{position:fixed;inset:0;padding:3vmin 3vmin 11vmin;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:2.6vmin;transition:transform 8s linear,opacity .6s}
+#app{position:fixed;inset:0;padding:3vmin 3vmin 11vmin;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:2.6vmin;transition:transform 4s ease-in-out,opacity 1.2s ease,filter 1.2s ease}
 #clock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6vmin;min-height:0;min-width:0}
-#tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:2.6vmin;min-height:0;min-width:0}
-.tile{background:#090d11;border:1px solid #1d252c;border-radius:16px;padding:1.8vmin 2.4vmin;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;overflow:hidden}
+#tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:2.6vmin;min-height:0;min-width:0;transition:opacity 1s ease}
+.tile{background:#090d11;border:1px solid #1d252c;border-radius:16px;padding:1.8vmin 2.4vmin;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;overflow:hidden;transition:background 1s ease,border-color 1s ease}
 .wide{grid-column:1/-1}
 #dw{font-size:3.6vmin;color:#c9d1d9}
 #dn{font-size:13vmin;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
@@ -32,7 +32,7 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 .gp{display:inline-block;width:.22em}
 .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#000}
 .u,.fu{top:0}.l,.fl{bottom:0}
-.g{display:block;height:.8em;line-height:.8em;text-align:center;color:#f2f2f4}
+.g{display:block;height:.8em;line-height:.8em;text-align:center;color:#f2f2f4;transition:color 1.2s ease}
 .l .g,.fl .g{margin-top:-.4em}
 .fu,.fl{display:none;z-index:2}
 .fu{transform-origin:50% 100%}
@@ -47,7 +47,7 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #dpt{font-size:.6em;font-weight:600;color:#8d98a3;margin-left:.3em}
 #secs{display:flex}
 #secs .g{color:#aeb6bf}
-#mus{width:84%;align-self:center;flex:none;gap:.4vmin}
+#mus{width:84%;align-self:center;flex:none;gap:.4vmin;transition:opacity 1s ease}
 #mt{text-align:center;font-size:3.3vmin;color:#c9d1d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mt.e{color:#6b7580}
 #pbw{display:flex;align-items:center;gap:1.8vmin;font-size:2.4vmin;color:#6b7580;font-variant-numeric:tabular-nums}
@@ -87,7 +87,7 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #reply{font-size:3.1vmin;color:#c9d1d9;line-height:1.32;max-height:12vmin;overflow-y:auto}
 #reply i{color:#6b7580;font-style:normal}
 
-/* Chế độ phóng to quả cầu thoại toàn màn hình (tùy chọn khi chạm nút Mở rộng) */
+/* Chế độ phóng to quả cầu thoại */
 #orb-modal{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#071322 0%,#000 72%);display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:6vmin;z-index:4}
 #orb-modal.on{display:flex}
 #orb-big-wrap{position:relative;width:38vmin;height:38vmin;display:flex;align-items:center;justify-content:center;margin:auto}
@@ -104,19 +104,35 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #typ{position:fixed;left:0;right:0;top:0;display:none;gap:2vmin;padding:2.5vmin 4vmin;background:#05080a;border-bottom:1px solid #1d252c;z-index:6}
 #typ.on{display:flex}
 #typ input{flex:1;min-width:0;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:1.6vmin 2vmin;font-size:4vmin;font-family:inherit}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2.5vw;padding:2.2vmin 4.5vmin;font-size:min(3.3vw,3vh);color:#5d6872;transition:opacity .6s}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2.5vw;padding:2.2vmin 4.5vmin;font-size:min(3.3vw,3vh);color:#5d6872;transition:opacity 1.2s ease}
 #st{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #st.listen{color:#38bdf8}#st.speak{color:#34d399}#st.think{color:#d6b26a}#st.err{color:#e07a6e}
 .btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.2vmin;font-size:inherit;font-family:inherit;transition:background .15s,border-color .15s,color .15s}
 .btn:active{background:#141a1f}
 .btn.on{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.12)}
+
+/* ---------- 3 Giai đoạn bảo vệ OLED & hạ nhiệt ---------- */
+/* Giai đoạn 2 (dim): Giảm sáng 22%, ẩn khung viền tĩnh, chuyển số sang hổ phách trầm */
+body.dim #app{filter:brightness(.24)}
+body.dim .tile{background:transparent;border-color:transparent}
+body.dim .g{color:#a8894c}
+body.dim #mus,body.dim #tiles{opacity:.35}
+body.dim #bar{opacity:.18}
+
+/* Giai đoạn 3 (night / sleep): Tắt đen hoàn toàn 100% điểm ảnh OLED */
 body.night #app,body.night #bar{opacity:0;pointer-events:none}
+
 @media (orientation:portrait){#flip{font-size:26vw}#app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#clock{padding-top:1vmin}}
 #set{position:fixed;inset:0;background:#05080a;display:none;overflow:auto;padding:5vmin;z-index:5}
 #set.on{display:block}
 #set h2{font-weight:300;font-size:5vmin;margin-bottom:3vmin}
-#set label{display:block;color:#8d98a3;font-size:3vmin;margin:2.4vmin 0 .8vmin}
-#set input,#set select{width:100%;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:2vmin;font-size:3.6vmin;font-family:inherit}
+#set h3{font-weight:400;font-size:3.5vmin;color:#d6b26a;margin:3.5vmin 0 1vmin;border-top:1px solid #1d252c;padding-top:2.4vmin}
+#set label{display:block;color:#8d98a3;font-size:2.9vmin;margin:2vmin 0 .7vmin}
+#set input,#set select{width:100%;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:1.8vmin;font-size:3.5vmin;font-family:inherit}
+#set input[type="range"]{padding:1vmin 0;accent-color:#38bdf8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2vmin}
+.chk{display:flex;align-items:center;gap:1.8vmin;margin:2.2vmin 0;color:#c9d1d9;font-size:3.2vmin;cursor:pointer}
+.chk input{width:3.8vmin;height:3.8vmin;accent-color:#10a37f;flex:none}
 #set .row{display:flex;gap:2vmin;margin-top:3.5vmin;flex-wrap:wrap}
 #set .btn{font-size:3.2vmin}
 #set p{color:#5d6872;font-size:2.7vmin;margin-top:2vmin;line-height:1.45}
@@ -146,7 +162,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
      <span id="rt-badge">Gemini Live Voice</span>
      <button class="btn" id="expand_orb" style="padding:.4vmin 1.8vmin;font-size:2.3vmin">Phóng to</button>
     </div>
-    <div id="reply"><i>Chạm vào <b>quả cầu xanh</b> để bắt đầu hội thoại giọng nói thật trực tiếp (có thể ngắt lời bất cứ lúc nào).</i></div>
+    <div id="reply"><i>Chạm vào <b>quả cầu xanh</b> để hội thoại giọng nói thật trực tiếp. Màn hình tự làm mờ & tắt đen khi yên tĩnh để chống nóng.</i></div>
    </div>
   </div>
  </div>
@@ -176,7 +192,9 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 <div id="typ"><input id="ti" type="text" placeholder="Gửi tin nhắn vào phiên hội thoại Live…" autocomplete="off"><button class="btn" id="ts">Gửi</button><button class="btn" id="tx">Đóng</button></div>
 
 <div id="set">
- <h2>Cài đặt Gemini Live Voice</h2>
+ <h2>Cài đặt Đồng hồ AI</h2>
+
+ <h3>1. Trợ lý giọng nói Gemini Live</h3>
  <label>Khóa API Gemini (lấy miễn phí tại aistudio.google.com)</label>
  <input id="f_key" type="password" autocomplete="off" placeholder="AIza...">
  <label>Mô hình Gemini Live (âm thanh thời gian thực)</label>
@@ -198,17 +216,63 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
  </select>
  <label>Câu đánh thức rảnh tay (cách nhau dấu phẩy)</label>
  <input id="f_wake">
- <label>Vĩ độ</label><input id="f_lat" inputmode="decimal">
- <label>Kinh độ</label><input id="f_lon" inputmode="decimal">
+
+ <h3>2. Bảo vệ màn hình OLED & Cảm biến âm thanh</h3>
+ <div class="grid2">
+  <div>
+   <label>Tự giảm sáng sau (giây yên tĩnh)</label>
+   <input id="f_dim" type="number" min="10" max="3600" placeholder="45">
+  </div>
+  <div>
+   <label>Tắt đen hoàn toàn sau (giây yên tĩnh, 0 = không tắt)</label>
+   <input id="f_sleep" type="number" min="0" max="7200" placeholder="180">
+  </div>
+ </div>
+ <label class="chk"><input type="checkbox" id="f_swake"> Tự bật sáng màn hình khi có tiếng động / giọng nói</label>
+ <label>Độ nhạy cảm biến âm thanh bật màn hình: <b id="sens_val" style="color:#38bdf8">5</b>/10 <span style="color:#5d6872">(cao = dễ sáng khi có tiếng nhỏ)</span></label>
+ <input id="f_sens" type="range" min="1" max="10" step="1">
+ <div class="grid2">
+  <div>
+   <label>Giờ bắt đầu ngủ đêm (tắt màn hình)</label>
+   <input id="f_nstart" type="number" min="0" max="23" placeholder="0">
+  </div>
+  <div>
+   <label>Giờ kết thúc ngủ đêm (sáng)</label>
+   <input id="f_nend" type="number" min="0" max="23" placeholder="5">
+  </div>
+ </div>
+
+ <h3>3. Nhạc chuông báo giờ chẵn</h3>
+ <label class="chk"><input type="checkbox" id="f_chime"> Bật nhạc chuông báo giờ chẵn (tiếng chuông đồng hồ)</label>
+ <div class="grid2">
+  <div>
+   <label>Từ giờ (sáng)</label>
+   <input id="f_cstart" type="number" min="0" max="23" placeholder="6">
+  </div>
+  <div>
+   <label>Đến giờ (tối — 21 = 9h tối)</label>
+   <input id="f_cend" type="number" min="0" max="23" placeholder="21">
+  </div>
+ </div>
+ <div class="row" style="margin-top:2vmin">
+  <button class="btn" id="b_chime_test">Nghe thử chuông báo giờ</button>
+ </div>
+
+ <h3>4. Vị trí thời tiết</h3>
+ <div class="grid2">
+  <div><label>Vĩ độ</label><input id="f_lat" inputmode="decimal"></div>
+  <div><label>Kinh độ</label><input id="f_lon" inputmode="decimal"></div>
+ </div>
+
  <div class="row">
-  <button class="btn" id="b_save">Lưu</button>
+  <button class="btn" id="b_save" style="border-color:#10a37f;color:#34d399">Lưu cài đặt</button>
   <button class="btn" id="b_loc">Lấy vị trí</button>
   <button class="btn" id="b_mic">Kiểm tra micro</button>
   <button class="btn" id="b_mclr">Xóa danh sách nhạc</button>
   <button class="btn" id="b_close">Đóng</button>
  </div>
  <p id="diag"></p>
- <p>• <b>Hội thoại giọng nói thật (WebSocket Live API):</b> Âm thanh từ micro được truyền trực tiếp lên Gemini và phát ngược giọng nói tự nhiên ngay lập tức — không phụ thuộc giọng đọc TTS của điện thoại.<br>• <b>Ngắt lời tự nhiên:</b> Khi trợ lý đang nói, bạn chỉ cần cất tiếng nói xen vào hoặc chạm quả cầu để ngắt lời ngay.<br>• <b>Nút Bật mic:</b> Nghe nền câu đánh thức (<i>“trợ lý ơi”</i>); khi nghe thấy từ khóa sẽ tự động mở quả cầu thoại Live Voice.<br>• Màn hình tự tắt từ 0h đến 4h sáng (chạm để xem lại 15 giây).</p>
+ <p>• <b>Cơ chế chống nóng 3 giai đoạn:</b> Khi yên tĩnh, màn hình giảm độ sáng sau 45 giây và tắt đen 100% điểm ảnh OLED sau 3 phút. Khi bạn chạm tay, vỗ tay hoặc lên tiếng, màn hình lập tức sáng rõ trở lại.<br>• <b>Chuông báo giờ chẵn:</b> Tự động ngân tiếng chuông thanh thoát vào đúng phút 00 từ 6h sáng đến 9h tối (21h), tự tắt vào ban đêm để không làm phiền giấc ngủ.</p>
 </div>
 
 <script>
@@ -225,14 +289,31 @@ var CFG={
  voice:'Aoede',
  wake:'trợ lý ơi',
  lat:21.0285,
- lon:105.8542
+ lon:105.8542,
+ dimSec:45,
+ sleepSec:180,
+ soundWake:true,
+ soundSens:5,
+ nightStart:0,
+ nightEnd:5,
+ chimeOn:true,
+ chimeStart:6,
+ chimeEnd:21
 };
 try{var sv=JSON.parse(localStorage.getItem('dhai')||'{}');for(var k in sv)CFG[k]=sv[k]}catch(e){}
-// Chuyển đổi tự động nếu người dùng đang lưu model văn bản cũ
 if(!CFG.model||/^(gpt-|gemini-2\.5-flash$|gemini-3)/.test(CFG.model)){
  CFG.model='gemini-2.5-flash-native-audio-preview-09-2025';
 }
 if(!CFG.voice)CFG.voice='Aoede';
+if(typeof CFG.dimSec!=='number')CFG.dimSec=45;
+if(typeof CFG.sleepSec!=='number')CFG.sleepSec=180;
+if(typeof CFG.soundWake!=='boolean')CFG.soundWake=true;
+if(typeof CFG.soundSens!=='number')CFG.soundSens=5;
+if(typeof CFG.nightStart!=='number')CFG.nightStart=0;
+if(typeof CFG.nightEnd!=='number')CFG.nightEnd=5;
+if(typeof CFG.chimeOn!=='boolean')CFG.chimeOn=true;
+if(typeof CFG.chimeStart!=='number')CFG.chimeStart=6;
+if(typeof CFG.chimeEnd!=='number')CFG.chimeEnd=21;
 function save(){try{localStorage.setItem('dhai',JSON.stringify(CFG))}catch(e){}}
 
 /* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
@@ -275,11 +356,71 @@ var CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','D�
 function lunarText(d){var L=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear());
  return 'Âm lịch '+L[0]+'/'+L[1]+(L[3]?' nhuận':'')+', năm '+CAN[(L[2]+6)%10]+' '+CHI[(L[2]+8)%12]}
 
-/* ---------- Đồng hồ + ẩn màn hình 0–4h ---------- */
+/* ---------- Nhạc chuông báo giờ chẵn (Web Audio API) ---------- */
+var audioCtx=null,lastChimeKey='',ignoreSoundUntil=0;
+function ensureAudioCtx(){
+ var AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return null;
+ if(!audioCtx)audioCtx=new AC();
+ if(audioCtx.state==='suspended')audioCtx.resume().catch(function(){});
+ return audioCtx;
+}
+function playHourlyChime(){
+ var ctx=ensureAudioCtx();
+ if(!ctx)return;
+ // Chặn cảm biến âm thanh tự bật màn hình trong 4.5s khi chuông đang ngân
+ ignoreSoundUntil=Date.now()+4500;
+ var now=ctx.currentTime;
+ // Giai điệu chuông Westminster 4 nốt thanh thoát (E4 - C4 - D4 - G3) + tiếng ngân đồng hồ
+ var notes=[
+  {f:659.25,t:0.00,d:1.3,v:0.20},
+  {f:523.25,t:0.42,d:1.3,v:0.20},
+  {f:587.33,t:0.84,d:1.3,v:0.20},
+  {f:392.00,t:1.26,d:2.2,v:0.26}
+ ];
+ notes.forEach(function(n){
+  // Âm cơ bản
+  var osc1=ctx.createOscillator();
+  var g1=ctx.createGain();
+  osc1.type='sine';
+  osc1.frequency.setValueAtTime(n.f,now+n.t);
+  g1.gain.setValueAtTime(0.0001,now+n.t);
+  g1.gain.exponentialRampToValueAtTime(n.v,now+n.t+0.025);
+  g1.gain.exponentialRampToValueAtTime(0.0001,now+n.t+n.d);
+  osc1.connect(g1);g1.connect(ctx.destination);
+  osc1.start(now+n.t);osc1.stop(now+n.t+n.d+0.05);
+
+  // Họa âm chuông đồng (bội tần 2x tạo độ ngân vang tự nhiên)
+  var osc2=ctx.createOscillator();
+  var g2=ctx.createGain();
+  osc2.type='triangle';
+  osc2.frequency.setValueAtTime(n.f*2,now+n.t);
+  g2.gain.setValueAtTime(0.0001,now+n.t);
+  g2.gain.exponentialRampToValueAtTime(n.v*0.28,now+n.t+0.015);
+  g2.gain.exponentialRampToValueAtTime(0.0001,now+n.t+n.d*0.65);
+  osc2.connect(g2);g2.connect(ctx.destination);
+  osc2.start(now+n.t);osc2.stop(now+n.t+n.d*0.7);
+ });
+}
+function checkHourlyChime(d){
+ if(!CFG.chimeOn)return;
+ var h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+ if(m!==0||s>1)return;
+ var inRange=CFG.chimeStart<=CFG.chimeEnd?(h>=CFG.chimeStart&&h<=CFG.chimeEnd):(h>=CFG.chimeStart||h<=CFG.chimeEnd);
+ if(!inRange)return;
+ var key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()+'-'+h;
+ if(key===lastChimeKey)return;
+ lastChimeKey=key;
+ // Không phát chuông đè khi đang trò chuyện giọng nói trực tiếp
+ if(typeof liveActive!=='undefined'&&liveActive)return;
+ playHourlyChime();
+}
+
+/* ---------- Đồng hồ + Quản lý 3 giai đoạn sáng/mờ/tắt & Pixel Shift ---------- */
 var DOW=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
-var lastDay='',peekUntil=0,lunarNow='';
+var lastDay='',lastActivity=Date.now(),peekUntil=0,lunarNow='',screenStage='bright';
 function p2(n){return n<10?'0'+n:''+n}
-var NIGHT_END=4,WEB=/^https?:$/.test(location.protocol);
+var WEB=/^https?:$/.test(location.protocol);
 var DIG=[],VAL=['','','','','',''];
 (function(){var els=document.querySelectorAll('.d');for(var i=0;i<els.length;i++){var e=els[i],q='';
  ['u','l','fu','fl'].forEach(function(c){q+='<span class="h '+c+'"><span class="g"></span></span>'});
@@ -289,18 +430,80 @@ function setDig(i,v){var e=DIG[i],old=VAL[i];if(old===v)return;VAL[i]=v;
  if(old===''){gset(e,'u',v);gset(e,'l',v);return}
  gset(e,'u',v);gset(e,'fu',old);gset(e,'fl',v);e.classList.remove('go');void e.offsetWidth;e.classList.add('go');
  setTimeout(function(){gset(e,'l',v);e.classList.remove('go')},460)}
-function tick(){var d=new Date(),h=d.getHours(),hs=p2(h),ms=p2(d.getMinutes()),ss=p2(d.getSeconds());
- setDig(0,hs.charAt(0));setDig(1,hs.charAt(1));setDig(2,ms.charAt(0));setDig(3,ms.charAt(1));setDig(4,ss.charAt(0));setDig(5,ss.charAt(1));
- $('wkd').textContent=DOW[d.getDay()];$('dpt').textContent=h<5?'đêm':h<11?'sáng':h<13?'trưa':h<18?'chiều':'tối';
+
+function isNightHour(h){
+ if(CFG.nightStart===CFG.nightEnd)return false;
+ return CFG.nightStart<CFG.nightEnd?(h>=CFG.nightStart&&h<CFG.nightEnd):(h>=CFG.nightStart||h<CFG.nightEnd);
+}
+
+function wakeScreen(ms){
+ var now=Date.now();
+ lastActivity=now;
+ if(ms)peekUntil=Math.max(peekUntil,now+ms);
+ applyScreenStage(new Date().getHours());
+}
+
+function applyScreenStage(h){
+ var now=Date.now();
+ var activeBusy=(typeof liveActive!=='undefined'&&liveActive)||$('set').classList.contains('on')||$('typ').classList.contains('on');
+ var nextStage='bright';
+
+ if(!activeBusy){
+  var idleSec=(now-lastActivity)/1000;
+  var nightSleep=isNightHour(h)&&now>peekUntil;
+  if(nightSleep||(CFG.sleepSec>0&&idleSec>=CFG.sleepSec)){
+   nextStage='sleep';
+  }else if(CFG.dimSec>0&&idleSec>=CFG.dimSec){
+   nextStage='dim';
+  }
+ }
+
+ if(nextStage!==screenStage){
+  screenStage=nextStage;
+  document.body.classList.toggle('dim',nextStage==='dim');
+  document.body.classList.toggle('night',nextStage==='sleep');
+  // Dịch chuyển vị trí mạnh hơn khi chuyển sang mờ/tắt để chống lưu ảnh OLED
+  if(nextStage!=='bright'){
+   $('app').style.transform='translate('+(Math.random()*28-14).toFixed(1)+'px,'+(Math.random()*24-12).toFixed(1)+'px)';
+  }else{
+   $('app').style.transform='translate(0px,0px)';
+  }
+ }
+}
+
+function tick(){
+ var d=new Date(),h=d.getHours(),hs=p2(h),ms=p2(d.getMinutes()),ss=p2(d.getSeconds());
+ // Chỉ cập nhật số khi màn hình không tắt đen hoàn toàn (tiết kiệm CPU/pin)
+ if(screenStage!=='sleep'){
+  setDig(0,hs.charAt(0));setDig(1,hs.charAt(1));setDig(2,ms.charAt(0));setDig(3,ms.charAt(1));setDig(4,ss.charAt(0));setDig(5,ss.charAt(1));
+  $('wkd').textContent=DOW[d.getDay()];$('dpt').textContent=h<5?'đêm':h<11?'sáng':h<13?'trưa':h<18?'chiều':'tối';
+ }
  var dk=d.getDate()+'/'+d.getMonth();
  if(dk!==lastDay){lastDay=dk;lunarNow=lunarText(d);var L=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear());
   $('dw').textContent=DOW[d.getDay()];$('dn').textContent=d.getDate();$('dm').textContent='Tháng '+(d.getMonth()+1)+', '+d.getFullYear();
   $('ln').textContent=L[0]+'/'+L[1]+(L[3]?' nhuận':'');$('ly').textContent='Năm '+CAN[(L[2]+6)%10]+' '+CHI[(L[2]+8)%12]}
- document.body.classList.toggle('night',h<NIGHT_END&&Date.now()>peekUntil&&!liveActive);if(d.getSeconds()%30===0)lock()}
-function peek(ms){peekUntil=Math.max(peekUntil,Date.now()+ms);tick()}
+ checkHourlyChime(d);
+ applyScreenStage(h);
+ if(d.getSeconds()%30===0)lock();
+}
 setInterval(tick,1000);tick();
-setInterval(function(){$('app').style.transform='translate('+(Math.random()*12-6)+'px,'+(Math.random()*12-6)+'px)'},60000);
-document.body.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#set,#typ,#kb,#orb-modal'))return;fs();lock();if(document.body.classList.contains('night')){peek(15000)}});
+
+// Dịch chuyển nhẹ chống lưu ảnh mỗi phút khi đang sáng hoặc mờ
+setInterval(function(){
+ if(screenStage==='bright')$('app').style.transform='translate('+(Math.random()*12-6).toFixed(1)+'px,'+(Math.random()*12-6).toFixed(1)+'px)';
+ else if(screenStage==='dim')$('app').style.transform='translate('+(Math.random()*28-14).toFixed(1)+'px,'+(Math.random()*24-12).toFixed(1)+'px)';
+},60000);
+
+// Chạm vào bất kỳ đâu trên màn hình -> bật sáng lại ngay
+document.body.addEventListener('pointerdown',function(e){
+ ensureAudioCtx();
+ var wasDark=(screenStage!=='bright');
+ wakeScreen(20000);
+ var t=e.target;
+ if(t.closest&&t.closest('#set,#typ,#kb,#orb-modal'))return;
+ fs();lock();
+ if(wasDark){e.stopPropagation()}
+},true);
 
 /* ---------- Thời tiết (Open-Meteo) ---------- */
 function wc(c){if(c===0)return['☀️','Trời quang'];if(c<=2)return['⛅','Ít mây'];if(c===3)return['☁️','Nhiều mây'];
@@ -319,9 +522,49 @@ function weather(){
   $('fc').innerHTML=h}).catch(function(){$('wd').textContent='Không tải được thời tiết (kiểm tra mạng)'})}
 weather();setInterval(weather,20*60000);
 
+/* ---------- Cảm biến âm thanh bật sáng màn hình (Sound Wake) ---------- */
+var meterStream=null,meterTimer=null,meterAnalyser=null,meterSource=null;
+function stopSoundMeter(){
+ if(meterTimer){clearInterval(meterTimer);meterTimer=null}
+ if(meterSource){try{meterSource.disconnect()}catch(e){}meterSource=null}
+ meterAnalyser=null;
+ if(meterStream){meterStream.getTracks().forEach(function(t){t.stop()});meterStream=null}
+}
+function startSoundMeter(){
+ if(!CFG.soundWake||!want||liveActive||meterTimer)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+ var ctx=ensureAudioCtx();
+ if(!ctx)return;
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}}).then(function(st){
+  if(!CFG.soundWake||!want||liveActive){st.getTracks().forEach(function(t){t.stop()});return}
+  meterStream=st;
+  meterSource=ctx.createMediaStreamSource(st);
+  meterAnalyser=ctx.createAnalyser();
+  meterAnalyser.fftSize=256;
+  meterSource.connect(meterAnalyser);
+  var buf=new Uint8Array(meterAnalyser.fftSize);
+  meterTimer=setInterval(function(){
+   if(!meterAnalyser||liveActive)return;
+   // Bỏ qua nếu nhạc đang phát hoặc chuông báo giờ vừa ngân
+   if(!au.paused||Date.now()<ignoreSoundUntil)return;
+   // Không bật màn hình do tiếng động nhỏ trong giờ ngủ đêm
+   if(isNightHour(new Date().getHours())&&Date.now()>peekUntil)return;
+   meterAnalyser.getByteTimeDomainData(buf);
+   var sum=0;
+   for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;sum+=v*v}
+   var rms=Math.sqrt(sum/buf.length);
+   // Quy đổi độ nhạy 1..10 sang ngưỡng RMS (10 = rất nhạy 0.015, 1 = chỉ tiếng lớn/vỗ tay 0.16)
+   var thresh=0.18-(CFG.soundSens*0.016);
+   if(rms>thresh){
+    wakeScreen(0);
+   }
+  },250);
+ }).catch(function(){});
+}
+
 /* ---------- GEMINI LIVE API (Hội thoại âm thanh thời gian thực) ---------- */
 var liveWS=null,liveActive=false,liveReady=false,aiSpeaking=false;
-var audioCtx=null,micStream=null,micProcessor=null,micSource=null;
+var micStream=null,micProcessor=null,micSource=null;
 var nextPlayTime=0,activeSources=[],outAnalyser=null,vizRAF=null;
 var transcriptUser='',transcriptAI='',manualClose=false;
 
@@ -353,10 +596,9 @@ function renderTranscript(){
   $('reply').scrollTop=$('reply').scrollHeight;
   if($('orb-modal').classList.contains('on'))$('orb-cap').textContent=transcriptAI||transcriptUser;
  }
- peek(30000);
+ wakeScreen(30000);
 }
 
-// Chuyển đổi Float32 -> Int16 PCM 16kHz -> Base64
 function floatTo16BitBase64(float32Arr,inRate){
  var outRate=16000;
  var ratio=inRate/outRate;
@@ -381,10 +623,9 @@ function floatTo16BitBase64(float32Arr,inRate){
  return btoa(bin);
 }
 
-// Giải mã Base64 Int16 PCM -> AudioBuffer và phát nối tiếp không ngắt quãng
 function playPCMBase64(b64,sampleRate){
- if(!audioCtx)return;
- if(audioCtx.state==='suspended')audioCtx.resume().catch(function(){});
+ var ctx=ensureAudioCtx();
+ if(!ctx)return;
  var bin=atob(b64);
  var len=bin.length;
  var bytes=new Uint8Array(len);
@@ -392,15 +633,15 @@ function playPCMBase64(b64,sampleRate){
  var view=new DataView(bytes.buffer);
  var samples=Math.floor(len/2);
  if(!samples)return;
- var audioBuf=audioCtx.createBuffer(1,samples,sampleRate||24000);
+ var audioBuf=ctx.createBuffer(1,samples,sampleRate||24000);
  var ch=audioBuf.getChannelData(0);
  for(var s=0;s<samples;s++){
   ch[s]=view.getInt16(s*2,true)/32768.0;
  }
- var src=audioCtx.createBufferSource();
+ var src=ctx.createBufferSource();
  src.buffer=audioBuf;
- src.connect(outAnalyser||audioCtx.destination);
- var now=audioCtx.currentTime;
+ src.connect(outAnalyser||ctx.destination);
+ var now=ctx.currentTime;
  if(nextPlayTime<now)nextPlayTime=now+0.02;
  src.start(nextPlayTime);
  nextPlayTime+=audioBuf.duration;
@@ -456,8 +697,11 @@ function stopLiveSession(msg,isErr){
  if(liveWS){try{liveWS.close()}catch(e){}liveWS=null}
  $('orb-modal').classList.remove('on');
  unduck();
+ wakeScreen(10000);
  setOrbState(isErr?'err':'',msg||(want?'Rảnh tay đang bật · Chờ: “'+CFG.wake+'”':'Chạm quả cầu thoại để nói chuyện trực tiếp'));
- if(want)setTimeout(startWakeRec,400);
+ if(want){
+  setTimeout(function(){startWakeRec();startSoundMeter()},450);
+ }
 }
 
 function handleLiveMessage(rawText){
@@ -525,14 +769,15 @@ function sendLiveText(text){
 var pendingInitialText='';
 function startLiveSession(initialText){
  if(liveActive)return;
+ wakeScreen(30000);
  var key=(CFG.key||'').trim();
  if(!key){
   $('reply').innerHTML='<i>Chưa có khóa API Gemini:</i> Mở <b>Cài đặt</b> ở góc dưới để dán khóa API (AIza...) rồi chạm quả cầu thoại.';
   setOrbState('err','Chưa nhập khóa API Gemini trong Cài đặt');
   return;
  }
- // Tạm dừng nhận diện từ đánh thức để nhường micro cho WebSocket âm thanh thời gian thực
  stopWakeRec();
+ stopSoundMeter();
  duck();
  manualClose=false;
  liveActive=true;
@@ -540,17 +785,14 @@ function startLiveSession(initialText){
  transcriptUser='';
  transcriptAI='';
  pendingInitialText=initialText||'';
- peek(30000);
  setOrbState('connecting','Đang kết nối quả cầu thoại Live…');
  $('reply').innerHTML='<i>Trợ lý:</i> Đang mở kênh âm thanh trực tiếp…';
 
- var AC=window.AudioContext||window.webkitAudioContext;
- if(!audioCtx)audioCtx=new AC();
- if(audioCtx.state==='suspended')audioCtx.resume().catch(function(){});
+ var ctx=ensureAudioCtx();
  if(!outAnalyser){
-  outAnalyser=audioCtx.createAnalyser();
+  outAnalyser=ctx.createAnalyser();
   outAnalyser.fftSize=128;
-  outAnalyser.connect(audioCtx.destination);
+  outAnalyser.connect(ctx.destination);
  }
 
  navigator.mediaDevices.getUserMedia({
@@ -582,21 +824,19 @@ function startLiveSession(initialText){
     }
    }));
 
-   // Thu âm micro và gửi luồng PCM 16kHz liên tục
-   micSource=audioCtx.createMediaStreamSource(micStream);
-   micProcessor=audioCtx.createScriptProcessor(4096,1,1);
-   var muteGain=audioCtx.createGain();
+   micSource=ctx.createMediaStreamSource(micStream);
+   micProcessor=ctx.createScriptProcessor(4096,1,1);
+   var muteGain=ctx.createGain();
    muteGain.gain.value=0;
    micProcessor.onaudioprocess=function(e){
     if(!liveActive||!liveReady||!liveWS||liveWS.readyState!==1)return;
     var input=e.inputBuffer.getChannelData(0);
-    // Tính biên độ âm thanh giọng nói của người dùng để làm hiệu ứng quả cầu
     var sum=0;
     for(var i=0;i<input.length;i+=4)sum+=input[i]*input[i];
     var rms=Math.sqrt(sum/(input.length/4));
     if(!aiSpeaking)setOrbLevel(1+Math.min(0.65,rms*4.5));
 
-    var b64=floatTo16BitBase64(input,audioCtx.sampleRate);
+    var b64=floatTo16BitBase64(input,ctx.sampleRate);
     liveWS.send(JSON.stringify({
      realtimeInput:{
       mediaChunks:[{mimeType:'audio/pcm;rate=16000',data:b64}]
@@ -605,7 +845,7 @@ function startLiveSession(initialText){
    };
    micSource.connect(micProcessor);
    micProcessor.connect(muteGain);
-   muteGain.connect(audioCtx.destination);
+   muteGain.connect(ctx.destination);
    startVisualizer();
   };
 
@@ -637,7 +877,7 @@ function startLiveSession(initialText){
  });
 }
 
-/* ---------- Rảnh tay (Wake Word) ---------- */
+/* ---------- Rảnh tay (Wake Word + Sound Wake) ---------- */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false;
 function updateMicBtn(){var b=$('mic');b.textContent=want?'Tắt mic':'Bật mic';b.classList.toggle('on',want)}
 function stopWakeRec(){running=false;if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}}
@@ -645,6 +885,12 @@ function startWakeRec(){
  if(!SR||!want||liveActive||running)return;
  rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
  rec.onstart=function(){running=true;if(!liveActive)setOrbState('','Rảnh tay đang bật · Chờ: “'+CFG.wake+'”')};
+ // Dự phòng đánh thức màn hình khi trình duyệt phát hiện giọng nói
+ rec.onspeechstart=function(){
+  if(CFG.soundWake&&au.paused&&Date.now()>=ignoreSoundUntil){
+   if(!(isNightHour(new Date().getHours())&&Date.now()>peekUntil))wakeScreen(0);
+  }
+ };
  rec.onresult=function(e){
   for(var i=e.resultIndex;i<e.results.length;i++){
    if(e.results[i].isFinal)heardWake(e.results[i][0].transcript);
@@ -652,7 +898,7 @@ function startWakeRec(){
  };
  rec.onerror=function(e){
   if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){
-   want=false;updateMicBtn();setOrbState('err','Micro bị chặn. Vào Cài đặt > Kiểm tra micro');
+   want=false;stopSoundMeter();updateMicBtn();setOrbState('err','Micro bị chặn. Vào Cài đặt > Kiểm tra micro');
   }
  };
  rec.onend=function(){running=false;if(want&&!liveActive)setTimeout(startWakeRec,400)};
@@ -664,9 +910,9 @@ function heardWake(t){
  var nt=norm(t),idx=-1,w='',ws=CFG.wake.split(/[,;|]/);
  for(var k=0;k<ws.length;k++){var x=norm(ws[k].trim());if(x&&nt.indexOf(x)>=0){w=x;idx=nt.indexOf(x);break}}
  if(idx<0)return;
+ wakeScreen(20000);
  var rest=t.slice(idx+w.length).replace(/^[\s,.!?]+/,'').trim();
  if(rest&&musicCmd(rest))return;
- // Nghe thấy từ đánh thức -> bật ngay quả cầu thoại Live Voice!
  startLiveSession(rest);
 }
 
@@ -711,11 +957,10 @@ setPP();mTitle();
 /* ---------- Điều khiển & Sự kiện ---------- */
 var wl=null;function lock(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.onrelease=function(){wl=null}}).catch(function(){})}catch(e){}}
 function fs(){try{var el=document.documentElement;if(!(document.fullscreenElement||document.webkitFullscreenElement)){var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(e){}}
-document.addEventListener('visibilitychange',function(){if(!document.hidden)lock()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){lock();wakeScreen(10000)}});
 
-// Chạm quả cầu thoại: bật hoặc tắt hội thoại giọng nói thật
 $('talk').onclick=function(){
- fs();lock();
+ fs();lock();ensureAudioCtx();
  if(liveActive){
   stopLiveSession('Đã kết thúc hội thoại giọng nói',false);
  }else{
@@ -723,9 +968,8 @@ $('talk').onclick=function(){
  }
 };
 
-// Phóng to / thu nhỏ quả cầu thoại
 $('expand_orb').onclick=function(e){
- e.stopPropagation();
+ e.stopPropagation();ensureAudioCtx();
  $('orb-modal').classList.add('on');
  if(!liveActive)startLiveSession('');
 };
@@ -736,28 +980,30 @@ $('orb-big-wrap').onclick=function(){
  else if(!liveActive)startLiveSession('');
 };
 
-// Nút Bật mic / Tắt mic (rảnh tay gọi câu đánh thức)
 $('mic').onclick=function(){
- fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();
+ fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();ensureAudioCtx();
  if(want){
   want=false;
   stopWakeRec();
+  stopSoundMeter();
   updateMicBtn();
-  if(!liveActive)setOrbState('','Mic rảnh tay đã tắt');
+  if(!liveActive)setOrbState('','Mic rảnh tay & cảm biến âm thanh đã tắt');
   return;
  }
- if(!SR){setOrbState('err','Trình duyệt không hỗ trợ nhận diện từ đánh thức');return}
  want=true;
  updateMicBtn();
- if(!liveActive)startWakeRec();
+ if(!liveActive){
+  startWakeRec();
+  startSoundMeter();
+  if(!SR)setOrbState('','Đã bật cảm biến âm thanh bật màn hình');
+ }
 };
 
-// Nút Gõ chữ
-function openTyp(){$('typ').className='on';$('ti').focus()}
+function openTyp(){$('typ').className='on';$('ti').focus();wakeScreen(30000)}
 function closeTyp(){$('typ').className='';$('ti').blur()}
 function sendTyp(){
  var v=$('ti').value.trim();if(!v)return;
- $('ti').value='';closeTyp();peek(25000);
+ $('ti').value='';closeTyp();wakeScreen(25000);
  if(musicCmd(v))return;
  if(liveActive&&liveReady){
   sendLiveText(v);
@@ -768,7 +1014,6 @@ function sendTyp(){
 $('kb').onclick=openTyp;$('tx').onclick=closeTyp;$('ts').onclick=sendTyp;
 $('ti').onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)sendTyp()};
 
-// Kiểm tra micro trong Cài đặt
 $('b_mic').onclick=function(){
  var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file (content/file) nên Chrome có thể chặn micro. Nên mở qua https:// hoặc http://localhost.')};
  var pr=navigator.permissions?navigator.permissions.query({name:'microphone'}):Promise.reject();
@@ -778,7 +1023,13 @@ $('b_mic').onclick=function(){
  })
 };
 
-// Bảng Cài đặt
+$('b_chime_test').onclick=function(){
+ ensureAudioCtx();
+ playHourlyChime();
+};
+
+$('f_sens').oninput=function(){$('sens_val').textContent=this.value};
+
 $('gear').onclick=function(){
  $('f_key').value=CFG.key||'';
  var sel=$('f_model_sel');
@@ -792,9 +1043,20 @@ $('gear').onclick=function(){
  $('f_model').value=CFG.model;
  $('f_voice').value=CFG.voice||'Aoede';
  $('f_wake').value=CFG.wake;
+ $('f_dim').value=CFG.dimSec;
+ $('f_sleep').value=CFG.sleepSec;
+ $('f_swake').checked=!!CFG.soundWake;
+ $('f_sens').value=CFG.soundSens;
+ $('sens_val').textContent=CFG.soundSens;
+ $('f_nstart').value=CFG.nightStart;
+ $('f_nend').value=CFG.nightEnd;
+ $('f_chime').checked=!!CFG.chimeOn;
+ $('f_cstart').value=CFG.chimeStart;
+ $('f_cend').value=CFG.chimeEnd;
  $('f_lat').value=CFG.lat;
  $('f_lon').value=CFG.lon;
  $('set').className='on';
+ applyScreenStage(new Date().getHours());
 };
 $('f_model_sel').onchange=function(){
  if(this.value==='custom'){
@@ -805,16 +1067,33 @@ $('f_model_sel').onchange=function(){
   $('f_model').value=this.value;
  }
 };
-$('b_close').onclick=function(){$('set').className=''};
+$('b_close').onclick=function(){$('set').className='';wakeScreen(10000)};
 $('b_save').onclick=function(){
  CFG.key=$('f_key').value.trim();
  var selVal=$('f_model_sel').value;
  CFG.model=selVal==='custom'?($('f_model').value.trim()||'gemini-2.5-flash-native-audio-preview-09-2025'):selVal;
  CFG.voice=$('f_voice').value||'Aoede';
  CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
+
+ var dSec=parseInt($('f_dim').value,10);if(!isNaN(dSec)&&dSec>=0)CFG.dimSec=dSec;
+ var sSec=parseInt($('f_sleep').value,10);if(!isNaN(sSec)&&sSec>=0)CFG.sleepSec=sSec;
+ CFG.soundWake=$('f_swake').checked;
+ var sens=parseInt($('f_sens').value,10);if(!isNaN(sens))CFG.soundSens=sens;
+ var ns=parseInt($('f_nstart').value,10);if(!isNaN(ns)&&ns>=0&&ns<=23)CFG.nightStart=ns;
+ var ne=parseInt($('f_nend').value,10);if(!isNaN(ne)&&ne>=0&&ne<=23)CFG.nightEnd=ne;
+
+ CFG.chimeOn=$('f_chime').checked;
+ var cs=parseInt($('f_cstart').value,10);if(!isNaN(cs)&&cs>=0&&cs<=23)CFG.chimeStart=cs;
+ var ce=parseInt($('f_cend').value,10);if(!isNaN(ce)&&ce>=0&&ce<=23)CFG.chimeEnd=ce;
+
  var lat=parseFloat($('f_lat').value),lon=parseFloat($('f_lon').value);
  if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;
- save();weather();$('set').className='';
+
+ save();weather();$('set').className='';wakeScreen(10000);
+ if(want&&!liveActive){
+  stopSoundMeter();
+  if(CFG.soundWake)startSoundMeter();
+ }
  if(liveActive){
   stopLiveSession('Đang khởi động lại với cấu hình mới…',false);
   setTimeout(function(){startLiveSession('')},300);
@@ -826,7 +1105,7 @@ updateMicBtn();
 if(SR){
  try{
   navigator.permissions.query({name:'microphone'}).then(function(r){
-   if(r.state==='granted'){want=true;updateMicBtn();startWakeRec()}
+   if(r.state==='granted'){want=true;updateMicBtn();startWakeRec();startSoundMeter()}
   }).catch(function(){});
  }catch(e){}
 }
