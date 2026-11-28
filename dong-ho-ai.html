@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Đồng hồ AI</title>
+<title>Đồng hồ AI — Live Voice</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,8 +26,6 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 #fc{justify-content:space-around}
 .fd{display:flex;justify-content:space-between;font-size:3vmin;color:#8d98a3}
 .fd b{color:#c9d1d9;font-weight:400}
-#reply{font-size:3.3vmin;color:#c9d1d9;line-height:1.3}
-#reply i{color:#6b7580;font-style:normal}
 #flip{font-size:16vw;font-weight:700;font-family:"Helvetica Neue",Arial,Roboto,sans-serif;align-self:center}
 #digs{display:flex;align-items:center;justify-content:center}
 .d{position:relative;display:inline-block;width:.6em;height:.8em;margin:0 .02em;perspective:.9em}
@@ -64,26 +62,54 @@ html,body{height:100%;background:#000;color:#e9edf1;font-family:"Helvetica Neue"
 .ib.pp svg{width:5.6vmin;height:5.6vmin}
 #ma{position:absolute;right:0;width:7vmin;height:7vmin}
 #ma svg{width:3.6vmin;height:3.6vmin}
-#rt{grid-column:1/-1;justify-self:center;width:84%;flex-direction:row;align-items:center;justify-content:flex-start;gap:2.6vmin}
-.tb{position:relative;flex:none;width:12.5vmin;height:12.5vmin;padding:0;border-radius:50%;border:1.5px solid #2a343c;background:#0e1318;color:#e9edf1;display:flex;align-items:center;justify-content:center;transition:transform .12s,background .2s,border-color .2s,box-shadow .2s}
-.tb svg{width:6.2vmin;height:6.2vmin;fill:currentColor;display:block}
-.tb:active{transform:scale(.92)}
-.tb.live{background:#10a37f;border-color:#10a37f;color:#031711;box-shadow:0 0 2.2vmin rgba(16,163,127,.45)}
-.tb.listen{background:#10a37f;border-color:#34d399;color:#031711;animation:pl 1.2s infinite}
-.tb.think{background:#d6b26a;border-color:#d6b26a;color:#050709;animation:pulseThink 1.4s infinite}
-.tb.err{border-color:#e07a6e;color:#e07a6e}
-@keyframes pl{0%{box-shadow:0 0 0 0 rgba(16,163,127,.65)}100%{box-shadow:0 0 0 1.8vmin rgba(16,163,127,0)}}
-@keyframes pulseThink{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-#rt #reply{flex:1;min-width:0}
+
+/* ---------- Quả cầu thoại (Voice Orb) ---------- */
+#rt{grid-column:1/-1;justify-self:center;width:88%;flex-direction:row;align-items:center;justify-content:flex-start;gap:2.6vmin;position:relative;border-color:#1f2c38}
+#rt.active{border-color:#265b8a;background:radial-gradient(circle at 14% 50%,rgba(45,140,255,.14),#090d11 65%)}
+.orb-btn{position:relative;flex:none;width:13.5vmin;height:13.5vmin;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;outline:none}
+.orb-btn:active{transform:scale(.93)}
+.orb-halo{position:absolute;inset:-1.2vmin;border-radius:50%;background:radial-gradient(circle,rgba(56,163,255,.35) 0%,rgba(16,185,129,.12) 55%,transparent 72%);opacity:.45;transform:scale(var(--lvl,1));transition:transform .08s linear,opacity .3s;pointer-events:none}
+.orb-core{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 2.4vmin rgba(59,130,246,.45),inset 0 0 1.8vmin rgba(255,255,255,.55);background:radial-gradient(circle at 32% 28%,#e0f2fe 0%,#60a5fa 32%,#2563eb 68%,#0f172a 100%);transform:scale(calc(0.94 + (var(--lvl,1) - 1)*0.32));transition:transform .08s linear,filter .3s}
+.orb-core::before{content:"";position:absolute;inset:-25%;background:conic-gradient(from 0deg,rgba(255,255,255,.55),rgba(56,189,248,.1),rgba(16,185,129,.45),rgba(147,197,253,.2),rgba(255,255,255,.55));animation:orbSpin 7s linear infinite;mix-blend-mode:overlay}
+.orb-core::after{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.15) 38%,transparent 65%);pointer-events:none}
+.orb-btn.connecting .orb-core{filter:hue-rotate(35deg) brightness(1.05);animation:orbPulse 1.1s ease-in-out infinite}
+.orb-btn.listen .orb-halo{opacity:.9;background:radial-gradient(circle,rgba(56,189,248,.55) 0%,rgba(52,211,153,.22) 58%,transparent 75%)}
+.orb-btn.listen .orb-core{box-shadow:0 0 3.2vmin rgba(56,189,248,.75),inset 0 0 2vmin rgba(255,255,255,.7)}
+.orb-btn.speak .orb-core{background:radial-gradient(circle at 35% 30%,#ecfdf5 0%,#34d399 30%,#0284c7 70%,#082f49 100%);box-shadow:0 0 3.6vmin rgba(52,211,153,.8),inset 0 0 2.2vmin rgba(255,255,255,.75)}
+.orb-btn.err .orb-core{background:radial-gradient(circle at 35% 30%,#fee2e2 0%,#f87171 40%,#991b1b 85%);box-shadow:0 0 2vmin rgba(248,113,113,.5)}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbPulse{0%,100%{transform:scale(.95)}50%{transform:scale(1.06)}}
+
+#rt-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5vmin}
+#rt-head{display:flex;align-items:center;justify-content:space-between;gap:1vmin}
+#rt-badge{font-size:2.3vmin;letter-spacing:.03em;color:#60a5fa;font-weight:600;text-transform:uppercase}
+#rt.active #rt-badge{color:#34d399}
+#reply{font-size:3.1vmin;color:#c9d1d9;line-height:1.32;max-height:12vmin;overflow-y:auto}
+#reply i{color:#6b7580;font-style:normal}
+
+/* Chế độ phóng to quả cầu thoại toàn màn hình (tùy chọn khi chạm nút Mở rộng) */
+#orb-modal{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#071322 0%,#000 72%);display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:6vmin;z-index:4}
+#orb-modal.on{display:flex}
+#orb-big-wrap{position:relative;width:38vmin;height:38vmin;display:flex;align-items:center;justify-content:center;margin:auto}
+#orb-big-halo{position:absolute;inset:-5vmin;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.42) 0%,rgba(16,185,129,.15) 55%,transparent 75%);transform:scale(var(--lvl,1));transition:transform .08s linear}
+#orb-big{width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 26%,#f0f9ff 0%,#7dd3fc 28%,#2563eb 66%,#09152b 100%);box-shadow:0 0 7vmin rgba(56,189,248,.55),inset 0 0 4vmin rgba(255,255,255,.65);transform:scale(calc(0.95 + (var(--lvl,1) - 1)*0.36));transition:transform .08s linear}
+#orb-big::before{content:"";position:absolute;inset:-25%;background:conic-gradient(from 0deg,rgba(255,255,255,.6),rgba(56,189,248,.1),rgba(52,211,153,.5),rgba(147,197,253,.15),rgba(255,255,255,.6));animation:orbSpin 6s linear infinite;mix-blend-mode:overlay}
+#orb-big::after{content:"";position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 35% 24%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.18) 36%,transparent 65%)}
+#orb-modal.speak #orb-big{background:radial-gradient(circle at 34% 28%,#ecfdf5 0%,#6ee7b7 30%,#0284c7 68%,#082f49 100%);box-shadow:0 0 8vmin rgba(52,211,153,.7),inset 0 0 4.5vmin rgba(255,255,255,.75)}
+#orb-cap{max-width:82vw;text-align:center;font-size:3.6vmin;color:#cbd5e1;line-height:1.4;min-height:5vmin}
+#orb-ctrls{display:flex;gap:3vmin}
+.obtn{padding:1.6vmin 4.4vmin;border-radius:50px;border:1px solid #2a394a;background:#0c131d;color:#e2e8f0;font-size:3.2vmin;font-family:inherit}
+.obtn.end{border-color:#7f1d1d;background:#2a0e12;color:#fca5a5}
+
 #typ{position:fixed;left:0;right:0;top:0;display:none;gap:2vmin;padding:2.5vmin 4vmin;background:#05080a;border-bottom:1px solid #1d252c;z-index:6}
 #typ.on{display:flex}
 #typ input{flex:1;min-width:0;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:1.6vmin 2vmin;font-size:4vmin;font-family:inherit}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:3vw;padding:2.2vmin 5vmin;font-size:min(3.4vw,3vh);color:#5d6872;transition:opacity .6s}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2.5vw;padding:2.2vmin 4.5vmin;font-size:min(3.3vw,3vh);color:#5d6872;transition:opacity .6s}
 #st{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#st.listen,#st.live{color:#34d399}#st.think{color:#d6b26a}#st.err{color:#e07a6e}
-.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.5vmin;font-size:inherit;font-family:inherit;transition:background .15s,border-color .15s,color .15s}
+#st.listen{color:#38bdf8}#st.speak{color:#34d399}#st.think{color:#d6b26a}#st.err{color:#e07a6e}
+.btn{background:none;border:1px solid #232b33;color:#aab4be;border-radius:50px;padding:1vmin 3.2vmin;font-size:inherit;font-family:inherit;transition:background .15s,border-color .15s,color .15s}
 .btn:active{background:#141a1f}
-.btn.on{border-color:#10a37f;color:#34d399;background:rgba(16,163,127,.12)}
+.btn.on{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.12)}
 body.night #app,body.night #bar{opacity:0;pointer-events:none}
 @media (orientation:portrait){#flip{font-size:26vw}#app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#clock{padding-top:1vmin}}
 #set{position:fixed;inset:0;background:#05080a;display:none;overflow:auto;padding:5vmin;z-index:5}
@@ -93,9 +119,7 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
 #set input,#set select{width:100%;background:#0c1115;border:1px solid #232b33;color:#e9edf1;border-radius:8px;padding:2vmin;font-size:3.6vmin;font-family:inherit}
 #set .row{display:flex;gap:2vmin;margin-top:3.5vmin;flex-wrap:wrap}
 #set .btn{font-size:3.2vmin}
-#set p{color:#5d6872;font-size:2.7vmin;margin-top:2vmin;line-height:1.4}
-.keybox{display:none}
-#set.show-key .keybox{display:block}
+#set p{color:#5d6872;font-size:2.7vmin;margin-top:2vmin;line-height:1.45}
 </style>
 </head>
 <body>
@@ -113,55 +137,102 @@ body.night #app,body.night #bar{opacity:0;pointer-events:none}
   <div class="tile"><div id="wrow"><span id="wic">–</span><span id="wt">--°</span></div><div id="wd">Đang tải thời tiết…</div></div>
   <div class="tile" id="fc"></div>
   <div class="tile wide" id="rt">
-   <button class="tb" id="talk" aria-label="Bắt đầu trò chuyện bằng giọng nói" title="Trò chuyện trực tiếp bằng giọng nói">
-    <svg id="talk_ic" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+   <button class="orb-btn" id="talk" aria-label="Chạm quả cầu thoại để nói chuyện trực tiếp" title="Chạm quả cầu thoại">
+    <span class="orb-halo" id="orb_halo"></span>
+    <span class="orb-core" id="orb_core"></span>
    </button>
-   <div id="reply"><i>Chạm nút <b>Micro</b> để trò chuyện bằng giọng nói ngay tại đây, hoặc bấm <b>Bật mic</b> để giao tiếp rảnh tay.</i></div>
+   <div id="rt-body">
+    <div id="rt-head">
+     <span id="rt-badge">Gemini Live Voice</span>
+     <button class="btn" id="expand_orb" style="padding:.4vmin 1.8vmin;font-size:2.3vmin">Phóng to</button>
+    </div>
+    <div id="reply"><i>Chạm vào <b>quả cầu xanh</b> để bắt đầu hội thoại giọng nói thật trực tiếp (có thể ngắt lời bất cứ lúc nào).</i></div>
+   </div>
   </div>
  </div>
 </div>
+
+<!-- Màn hình quả cầu thoại phóng to -->
+<div id="orb-modal">
+ <div style="color:#64748b;font-size:2.8vmin;letter-spacing:.08em;text-transform:uppercase">Gemini Live · Hội thoại trực tiếp</div>
+ <div id="orb-big-wrap">
+  <div id="orb-big-halo"></div>
+  <div id="orb-big"></div>
+ </div>
+ <div id="orb-cap">Đang lắng nghe bạn nói…</div>
+ <div id="orb-ctrls">
+  <button class="obtn" id="orb_min">Thu nhỏ về đồng hồ</button>
+  <button class="obtn end" id="orb_end">Kết thúc</button>
+ </div>
+</div>
+
 <div id="bar">
  <button class="btn" id="mic">Bật mic</button>
- <div id="st">Chạm nút Micro để trò chuyện hoặc Bật mic để rảnh tay</div>
+ <div id="st">Chạm quả cầu thoại để nói chuyện hoặc Bật mic để rảnh tay</div>
  <button class="btn" id="kb">Gõ</button>
  <button class="btn" id="gear">Cài đặt</button>
 </div>
 
-<div id="typ"><input id="ti" type="text" placeholder="Gõ câu hỏi hoặc lệnh cho trợ lý…" autocomplete="off"><button class="btn" id="ts">Gửi</button><button class="btn" id="tx">Đóng</button></div>
+<div id="typ"><input id="ti" type="text" placeholder="Gửi tin nhắn vào phiên hội thoại Live…" autocomplete="off"><button class="btn" id="ts">Gửi</button><button class="btn" id="tx">Đóng</button></div>
 
 <div id="set">
- <h2>Cài đặt</h2>
- <label>Nguồn AI trả lời giọng nói</label>
- <select id="f_prov">
-  <option value="free">Miễn phí tích hợp sẵn (Không cần khóa API)</option>
-  <option value="gemini">Gemini API (Dùng khóa cá nhân miễn phí)</option>
-  <option value="openai">OpenAI / ChatGPT API (Dùng khóa sk-...)</option>
+ <h2>Cài đặt Gemini Live Voice</h2>
+ <label>Khóa API Gemini (lấy miễn phí tại aistudio.google.com)</label>
+ <input id="f_key" type="password" autocomplete="off" placeholder="AIza...">
+ <label>Mô hình Gemini Live (âm thanh thời gian thực)</label>
+ <select id="f_model_sel">
+  <option value="gemini-2.5-flash-native-audio-preview-09-2025">gemini-2.5-flash-native-audio-preview-09-2025 (Khuyên dùng)</option>
+  <option value="gemini-2.5-flash-native-audio-latest">gemini-2.5-flash-native-audio-latest</option>
+  <option value="gemini-live-2.5-flash-preview">gemini-live-2.5-flash-preview</option>
+  <option value="gemini-2.0-flash-live-001">gemini-2.0-flash-live-001</option>
+  <option value="custom">Tự nhập tên mô hình khác…</option>
  </select>
- <div class="keybox">
-  <label>Khóa API (AIza... cho Gemini hoặc sk-... cho OpenAI)</label><input id="f_key" type="password" autocomplete="off">
-  <label>Mô hình AI</label><input id="f_model" placeholder="gemini-2.5-flash hoặc gpt-4o-mini">
- </div>
- <label>Câu đánh thức rảnh tay (nhập nhiều câu, cách nhau dấu phẩy)</label><input id="f_wake">
+ <input id="f_model" style="margin-top:1.2vmin" placeholder="Tên mô hình Live API">
+ <label>Giọng nói trợ lý (Gemini Voice)</label>
+ <select id="f_voice">
+  <option value="Aoede">Aoede (Nữ — ấm áp, tự nhiên)</option>
+  <option value="Kore">Kore (Nữ — nhẹ nhàng, rõ ràng)</option>
+  <option value="Puck">Puck (Nam — trẻ trung, năng động)</option>
+  <option value="Charon">Charon (Nam — trầm ấm, điềm đạm)</option>
+  <option value="Fenrir">Fenrir (Nam — mạnh mẽ, dứt khoát)</option>
+ </select>
+ <label>Câu đánh thức rảnh tay (cách nhau dấu phẩy)</label>
+ <input id="f_wake">
  <label>Vĩ độ</label><input id="f_lat" inputmode="decimal">
  <label>Kinh độ</label><input id="f_lon" inputmode="decimal">
  <div class="row">
   <button class="btn" id="b_save">Lưu</button>
   <button class="btn" id="b_loc">Lấy vị trí</button>
-  <button class="btn" id="b_say">Thử giọng đọc</button>
   <button class="btn" id="b_mic">Kiểm tra micro</button>
   <button class="btn" id="b_mclr">Xóa danh sách nhạc</button>
   <button class="btn" id="b_close">Đóng</button>
  </div>
  <p id="diag"></p>
- <p>• <b>Chạm nút Micro:</b> Bắt đầu ngay cuộc trò chuyện bằng giọng nói trực tiếp trên màn hình đồng hồ (tự động nghe câu tiếp theo sau khi trả lời, không chuyển sang app khác). Chạm lần nữa hoặc nói <i>“tạm biệt”</i> để kết thúc.<br>• <b>Nút Bật mic:</b> Bật chế độ rảnh tay chạy nền, chỉ cần gọi câu đánh thức (mặc định: <i>“trợ lý ơi”</i>) để ra lệnh.<br>• Màn hình tự tắt từ 0h đến 4h sáng (chạm để xem lại 15 giây).</p>
+ <p>• <b>Hội thoại giọng nói thật (WebSocket Live API):</b> Âm thanh từ micro được truyền trực tiếp lên Gemini và phát ngược giọng nói tự nhiên ngay lập tức — không phụ thuộc giọng đọc TTS của điện thoại.<br>• <b>Ngắt lời tự nhiên:</b> Khi trợ lý đang nói, bạn chỉ cần cất tiếng nói xen vào hoặc chạm quả cầu để ngắt lời ngay.<br>• <b>Nút Bật mic:</b> Nghe nền câu đánh thức (<i>“trợ lý ơi”</i>); khi nghe thấy từ khóa sẽ tự động mở quả cầu thoại Live Voice.<br>• Màn hình tự tắt từ 0h đến 4h sáng (chạm để xem lại 15 giây).</p>
 </div>
 
 <script>
 var $=function(i){return document.getElementById(i)};
-var CFG={provider:'free',key:'',model:'gemini-2.5-flash',wake:'trợ lý ơi',lat:21.0285,lon:105.8542};
+var LIVE_MODELS=[
+ 'gemini-2.5-flash-native-audio-preview-09-2025',
+ 'gemini-2.5-flash-native-audio-latest',
+ 'gemini-live-2.5-flash-preview',
+ 'gemini-2.0-flash-live-001'
+];
+var CFG={
+ key:'',
+ model:'gemini-2.5-flash-native-audio-preview-09-2025',
+ voice:'Aoede',
+ wake:'trợ lý ơi',
+ lat:21.0285,
+ lon:105.8542
+};
 try{var sv=JSON.parse(localStorage.getItem('dhai')||'{}');for(var k in sv)CFG[k]=sv[k]}catch(e){}
-if(CFG.model==='gemini-3.8-flash')CFG.model='gemini-2.5-flash';
-if(!CFG.provider||CFG.provider==='app')CFG.provider=CFG.key?(/^sk-/.test(CFG.key)?'openai':'gemini'):'free';
+// Chuyển đổi tự động nếu người dùng đang lưu model văn bản cũ
+if(!CFG.model||/^(gpt-|gemini-2\.5-flash$|gemini-3)/.test(CFG.model)){
+ CFG.model='gemini-2.5-flash-native-audio-preview-09-2025';
+}
+if(!CFG.voice)CFG.voice='Aoede';
 function save(){try{localStorage.setItem('dhai',JSON.stringify(CFG))}catch(e){}}
 
 /* ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
@@ -225,11 +296,11 @@ function tick(){var d=new Date(),h=d.getHours(),hs=p2(h),ms=p2(d.getMinutes()),s
  if(dk!==lastDay){lastDay=dk;lunarNow=lunarText(d);var L=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear());
   $('dw').textContent=DOW[d.getDay()];$('dn').textContent=d.getDate();$('dm').textContent='Tháng '+(d.getMonth()+1)+', '+d.getFullYear();
   $('ln').textContent=L[0]+'/'+L[1]+(L[3]?' nhuận':'');$('ly').textContent='Năm '+CAN[(L[2]+6)%10]+' '+CHI[(L[2]+8)%12]}
- document.body.classList.toggle('night',h<NIGHT_END&&Date.now()>peekUntil);if(d.getSeconds()%30===0)lock()}
+ document.body.classList.toggle('night',h<NIGHT_END&&Date.now()>peekUntil&&!liveActive);if(d.getSeconds()%30===0)lock()}
 function peek(ms){peekUntil=Math.max(peekUntil,Date.now()+ms);tick()}
 setInterval(tick,1000);tick();
 setInterval(function(){$('app').style.transform='translate('+(Math.random()*12-6)+'px,'+(Math.random()*12-6)+'px)'},60000);
-document.body.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#set,#typ,#kb'))return;fs();lock();if(document.body.classList.contains('night')){peek(15000)}});
+document.body.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#set,#typ,#kb,#orb-modal'))return;fs();lock();if(document.body.classList.contains('night')){peek(15000)}});
 
 /* ---------- Thời tiết (Open-Meteo) ---------- */
 function wc(c){if(c===0)return['☀️','Trời quang'];if(c<=2)return['⛅','Ít mây'];if(c===3)return['☁️','Nhiều mây'];
@@ -248,141 +319,355 @@ function weather(){
   $('fc').innerHTML=h}).catch(function(){$('wd').textContent='Không tải được thời tiết (kiểm tra mạng)'})}
 weather();setInterval(weather,20*60000);
 
-/* ---------- Trò chuyện giọng nói trực tiếp ngay trên đồng hồ ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false,speaking=false,awaitUntil=0,liveChat=false,busy=false,hist=[],idleTimer=null;
-var IC_MIC='<path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>';
-var IC_WAVE='<path d="M4 10h2v4H4zm4-3h2v10H8zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/>';
+/* ---------- GEMINI LIVE API (Hội thoại âm thanh thời gian thực) ---------- */
+var liveWS=null,liveActive=false,liveReady=false,aiSpeaking=false;
+var audioCtx=null,micStream=null,micProcessor=null,micSource=null;
+var nextPlayTime=0,activeSources=[],outAnalyser=null,vizRAF=null;
+var transcriptUser='',transcriptAI='',manualClose=false;
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
-function resetIdleAfter(ms){clearTimeout(idleTimer);idleTimer=setTimeout(function(){if(!liveChat&&Date.now()>=awaitUntil&&!busy&&!speaking)idle()},ms)}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
-function updateMicBtn(){var b=$('mic');b.textContent=want?'Tắt mic':'Bật mic';b.classList.toggle('on',want)}
-function status(t,c){
- var e=$('st');e.textContent=t;e.className=c||'';
- var tb=$('talk');
- tb.className='tb'+(c?' '+c:(liveChat?' live':''));
- $('talk_ic').innerHTML=(liveChat||c==='listen'||c==='think')?IC_WAVE:IC_MIC;
-}
-function idle(){
- updateMicBtn();
- if(!SR)return status('Trình duyệt không hỗ trợ nhận giọng nói','err');
- if(liveChat&&want){
-  peek(30000);
-  status('Đang trò chuyện trực tiếp… (mời bạn nói)','listen');
-  startRec();
-  return;
- }
- unduck();
- status(want?'Rảnh tay đang bật · Chờ: “'+CFG.wake+'”':'Mic đang tắt (chạm Bật mic để rảnh tay)');
-}
-function stopLiveChat(keepHandsFree){
- liveChat=false;awaitUntil=0;clearTimeout(idleTimer);
- if(speaking){speaking=false;speechSynthesis.cancel()}
- if(!keepHandsFree){want=false;try{if(rec)rec.stop()}catch(e){}}
- idle();
-}
-function showReply(q,a){$('reply').innerHTML='<i>Bạn:</i> '+esc(q)+(a?'<br><i>Trợ lý:</i> '+esc(a):'');peek(25000)}
-function voice(){var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++)if(/^vi/i.test(v[i].lang))return v[i];return null}
-function say(t,cb){try{if(rec)rec.stop()}catch(e){}
- speechSynthesis.cancel();speaking=true;var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';var v=voice();if(v)u.voice=v;
- var done=function(){if(!speaking)return;speaking=false;if(cb)cb();startRec()};
- u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
-function startRec(){if(!SR||!want||speaking||running)return;
- rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
- rec.onstart=function(){running=true};
- rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard(e.results[i][0].transcript)};
- rec.onerror=function(e){var m={'not-allowed':'Micro bị chặn. Vào Cài đặt > Kiểm tra micro','service-not-allowed':'Nhận giọng nói bị chặn. Vào Cài đặt > Kiểm tra micro','audio-capture':'Không tìm thấy micro','network':'Nhận giọng nói cần kết nối Internet'};
- if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){want=false;liveChat=false;status(m[e.error],'err');updateMicBtn()}else if(e.error==='network')status(m.network,'err')};
- rec.onend=function(){running=false;if(want&&!speaking)setTimeout(startRec,350)};
- try{rec.start()}catch(e){running=false}}
 
-// Trả lời nhanh ngoại tuyến cho các câu hỏi về giờ, ngày, âm lịch, thời tiết
-function quickLocalCmd(q){
- var n=norm(q);
- if(/(may gio|gio bao nhieu|hien tai may gio)/.test(n)){
-  var d=new Date(),ans='Bây giờ là '+d.getHours()+' giờ '+p2(d.getMinutes())+' phút.';
-  showReply(q,ans);say(ans,idle);return true;
- }
- if(/(am lich|ngay am|hom nay mung may)/.test(n)){
-  showReply(q,lunarNow);say(lunarNow,idle);return true;
- }
- if(/(hom nay ngay|thu may|ngay bao nhieu)/.test(n)){
-  var d=new Date(),ans='Hôm nay là '+DOW[d.getDay()]+', ngày '+d.getDate()+' tháng '+(d.getMonth()+1)+' năm '+d.getFullYear()+'.';
-  showReply(q,ans);say(ans,idle);return true;
- }
- if(/thoi tiet/.test(n)&&wtxt){
-  var ans='Thời tiết hiện tại là '+wtxt+'.';
-  showReply(q,ans);say(ans,idle);return true;
- }
- return false;
+function setOrbState(state,text){
+ var tb=$('talk'),st=$('st'),rt=$('rt'),mod=$('orb-modal'),cap=$('orb-cap'),badge=$('rt-badge');
+ tb.className='orb-btn'+(state?' '+state:'');
+ st.textContent=text;
+ st.className=state||'';
+ rt.classList.toggle('active',liveActive);
+ mod.classList.toggle('speak',state==='speak');
+ if(cap)cap.textContent=text;
+ if(badge)badge.textContent=liveActive?(state==='speak'?'Trợ lý đang nói…':'Đang hội thoại trực tiếp'):'Gemini Live Voice';
 }
 
-function heard(t){t=t.trim();if(!t||busy)return;
- var nt=norm(t);
- if(liveChat){
-  if(/^(tam biet|dung noi chuyen|ket thuc tro chuyen|tat tro ly|ngung noi chuyen|thoat)$/.test(nt)){
-   showReply(t,'Tạm biệt bạn nhé!');
-   say('Tạm biệt bạn nhé!',function(){stopLiveChat(false)});
-   return;
+function setOrbLevel(lvl){
+ var clamped=Math.max(1,Math.min(1.65,lvl));
+ document.documentElement.style.setProperty('--lvl',clamped.toFixed(3));
+}
+
+function renderTranscript(){
+ var html='';
+ if(transcriptUser)html+='<i>Bạn:</i> '+esc(transcriptUser);
+ if(transcriptAI)html+=(html?'<br>':'')+'<i>Trợ lý:</i> '+esc(transcriptAI);
+ if(html){
+  $('reply').innerHTML=html;
+  $('reply').scrollTop=$('reply').scrollHeight;
+  if($('orb-modal').classList.contains('on'))$('orb-cap').textContent=transcriptAI||transcriptUser;
+ }
+ peek(30000);
+}
+
+// Chuyển đổi Float32 -> Int16 PCM 16kHz -> Base64
+function floatTo16BitBase64(float32Arr,inRate){
+ var outRate=16000;
+ var ratio=inRate/outRate;
+ var newLen=Math.floor(float32Arr.length/ratio);
+ var buf=new ArrayBuffer(newLen*2);
+ var view=new DataView(buf);
+ for(var i=0;i<newLen;i++){
+  var pos=i*ratio;
+  var idx=Math.floor(pos);
+  var frac=pos-idx;
+  var s0=float32Arr[idx]||0;
+  var s1=float32Arr[idx+1]||s0;
+  var sample=s0+(s1-s0)*frac;
+  sample=Math.max(-1,Math.min(1,sample));
+  view.setInt16(i*2,sample<0?sample*0x8000:sample*0x7FFF,true);
+ }
+ var bytes=new Uint8Array(buf);
+ var bin='';
+ for(var j=0;j<bytes.byteLength;j+=8192){
+  bin+=String.fromCharCode.apply(null,bytes.subarray(j,j+8192));
+ }
+ return btoa(bin);
+}
+
+// Giải mã Base64 Int16 PCM -> AudioBuffer và phát nối tiếp không ngắt quãng
+function playPCMBase64(b64,sampleRate){
+ if(!audioCtx)return;
+ if(audioCtx.state==='suspended')audioCtx.resume().catch(function(){});
+ var bin=atob(b64);
+ var len=bin.length;
+ var bytes=new Uint8Array(len);
+ for(var i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);
+ var view=new DataView(bytes.buffer);
+ var samples=Math.floor(len/2);
+ if(!samples)return;
+ var audioBuf=audioCtx.createBuffer(1,samples,sampleRate||24000);
+ var ch=audioBuf.getChannelData(0);
+ for(var s=0;s<samples;s++){
+  ch[s]=view.getInt16(s*2,true)/32768.0;
+ }
+ var src=audioCtx.createBufferSource();
+ src.buffer=audioBuf;
+ src.connect(outAnalyser||audioCtx.destination);
+ var now=audioCtx.currentTime;
+ if(nextPlayTime<now)nextPlayTime=now+0.02;
+ src.start(nextPlayTime);
+ nextPlayTime+=audioBuf.duration;
+ activeSources.push(src);
+ aiSpeaking=true;
+ setOrbState('speak','Trợ lý đang trả lời… (nói xen vào để ngắt lời)');
+ src.onended=function(){
+  var idx=activeSources.indexOf(src);
+  if(idx>=0)activeSources.splice(idx,1);
+  if(activeSources.length===0&&liveActive){
+   aiSpeaking=false;
+   setOrbState('listen','Đang lắng nghe bạn nói…');
   }
-  ask(t);
+ };
+}
+
+function stopAudioPlayback(){
+ for(var i=0;i<activeSources.length;i++){
+  try{activeSources[i].stop()}catch(e){}
+ }
+ activeSources=[];
+ nextPlayTime=0;
+ aiSpeaking=false;
+}
+
+function startVisualizer(){
+ if(vizRAF)cancelAnimationFrame(vizRAF);
+ var data=outAnalyser?new Uint8Array(outAnalyser.frequencyBinCount):null;
+ function loop(){
+  if(!liveActive){setOrbLevel(1);return}
+  if(aiSpeaking&&outAnalyser&&data){
+   outAnalyser.getByteFrequencyData(data);
+   var sum=0;
+   for(var i=0;i<24;i++)sum+=data[i];
+   var avg=sum/(24*255);
+   setOrbLevel(1+avg*1.4);
+  }
+  vizRAF=requestAnimationFrame(loop);
+ }
+ loop();
+}
+
+function stopLiveSession(msg,isErr){
+ manualClose=true;
+ liveActive=false;
+ liveReady=false;
+ stopAudioPlayback();
+ if(vizRAF){cancelAnimationFrame(vizRAF);vizRAF=null}
+ setOrbLevel(1);
+ if(micProcessor){try{micProcessor.disconnect()}catch(e){}micProcessor=null}
+ if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
+ if(micStream){micStream.getTracks().forEach(function(t){t.stop()});micStream=null}
+ if(liveWS){try{liveWS.close()}catch(e){}liveWS=null}
+ $('orb-modal').classList.remove('on');
+ unduck();
+ setOrbState(isErr?'err':'',msg||(want?'Rảnh tay đang bật · Chờ: “'+CFG.wake+'”':'Chạm quả cầu thoại để nói chuyện trực tiếp'));
+ if(want)setTimeout(startWakeRec,400);
+}
+
+function handleLiveMessage(rawText){
+ var msg;
+ try{msg=JSON.parse(rawText)}catch(e){return}
+ if(msg.error){
+  $('reply').innerHTML='<i>Lỗi API:</i> '+esc(msg.error.message||'Không kết nối được');
+  stopLiveSession('Lỗi kết nối Gemini Live',true);
   return;
  }
- if(Date.now()<awaitUntil){awaitUntil=0;clearTimeout(idleTimer);ask(t);return}
- var i=-1,w='',ws=CFG.wake.split(/[,;|]/);for(var k=0;k<ws.length;k++){var x=norm(ws[k].trim());if(x&&nt.indexOf(x)>=0){w=x;i=nt.indexOf(x);break}}
- if(i<0)return;duck();
- var rest=t.slice(i+w.length).replace(/^[\s,.!?]+/,'');
- if(rest.length>2)ask(rest);
- else{peek(25000);status('Đang nghe bạn nói…','listen');
-  say('Dạ, tôi nghe?',function(){awaitUntil=Date.now()+9000;resetIdleAfter(9200)})}}
+ if(msg.setupComplete){
+  liveReady=true;
+  setOrbState('listen','Đang lắng nghe bạn nói…');
+  if(pendingInitialText){
+   var q=pendingInitialText;pendingInitialText='';
+   sendLiveText(q);
+  }
+  return;
+ }
+ var sc=msg.serverContent;
+ if(!sc)return;
+ if(sc.interrupted){
+  stopAudioPlayback();
+  if(liveActive)setOrbState('listen','Đang lắng nghe bạn nói…');
+  return;
+ }
+ if(sc.inputTranscription&&sc.inputTranscription.text){
+  transcriptUser+=sc.inputTranscription.text;
+  renderTranscript();
+ }
+ if(sc.outputTranscription&&sc.outputTranscription.text){
+  transcriptAI+=sc.outputTranscription.text;
+  renderTranscript();
+ }
+ if(sc.modelTurn&&sc.modelTurn.parts){
+  for(var i=0;i<sc.modelTurn.parts.length;i++){
+   var p=sc.modelTurn.parts[i];
+   if(p.inlineData&&p.inlineData.mimeType&&p.inlineData.mimeType.indexOf('audio/pcm')===0){
+    var mRate=/rate=(\d+)/.exec(p.inlineData.mimeType);
+    var rate=mRate?parseInt(mRate[1],10):24000;
+    playPCMBase64(p.inlineData.data,rate);
+   }
+  }
+ }
+ if(sc.turnComplete){
+  transcriptUser='';
+  transcriptAI='';
+  if(!aiSpeaking&&liveActive)setOrbState('listen','Đang lắng nghe bạn nói…');
+ }
+}
 
-function ask(q){
- if(musicCmd(q))return;
- if(quickLocalCmd(q))return;
- busy=true;status('Đang suy nghĩ…','think');showReply(q,'…');
- hist.push({role:'user',text:q});while(hist.length>10)hist.splice(0,2);
- var now=new Date();
- var sys='Bạn là trợ lý giọng nói thông minh đặt trên bàn. Trả lời bằng tiếng Việt tự nhiên, thân thiện, ngắn gọn (tối đa 3 câu), không dùng markdown, ký hiệu đặc biệt hay emoji vì câu trả lời được đọc thành tiếng. Bây giờ là '+now.toLocaleString('vi-VN')+', '+lunarNow+'. Thời tiết hiện tại: '+(wtxt||'không rõ')+'.';
- var reqPromise;
+function sendLiveText(text){
+ if(!liveWS||liveWS.readyState!==1)return;
+ transcriptUser=text;
+ transcriptAI='';
+ renderTranscript();
+ liveWS.send(JSON.stringify({
+  clientContent:{
+   turns:[{role:'user',parts:[{text:text}]}],
+   turnComplete:true
+  }
+ }));
+}
 
- if(CFG.provider==='gemini'&&CFG.key){
-  var gContents=hist.map(function(m){return{role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}});
-  reqPromise=fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(CFG.model||'gemini-2.5-flash')+':generateContent?key='+encodeURIComponent(CFG.key),{
-   method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:gContents,generationConfig:{maxOutputTokens:1000}})
-  }).then(function(r){return r.json()}).then(function(j){
-   if(j.error)throw new Error(j.error.message);
-   return j.candidates[0].content.parts.map(function(p){return p.text||''}).join('');
-  });
- }else if(CFG.provider==='openai'&&CFG.key){
-  var oMsgs=[{role:'system',content:sys}].concat(hist.map(function(m){return{role:m.role==='assistant'?'assistant':'user',content:m.text}}));
-  reqPromise=fetch('https://api.openai.com/v1/chat/completions',{
-   method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+CFG.key},
-   body:JSON.stringify({model:CFG.model||'gpt-4o-mini',messages:oMsgs,max_tokens:400})
-  }).then(function(r){return r.json()}).then(function(j){
-   if(j.error)throw new Error(j.error.message);
-   return j.choices[0].message.content||'';
-  });
- }else{
-  // Nguồn AI miễn phí tích hợp sẵn (không cần khóa API)
-  var fMsgs=[{role:'system',content:sys}].concat(hist.map(function(m){return{role:m.role==='assistant'?'assistant':'user',content:m.text}}));
-  reqPromise=fetch('https://text.pollinations.ai/openai',{
-   method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({model:'openai',messages:fMsgs})
-  }).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){
-   if(j&&j.choices&&j.choices[0]&&j.choices[0].message)return j.choices[0].message.content||'';
-   throw new Error('Không nhận được phản hồi');
-  });
+var pendingInitialText='';
+function startLiveSession(initialText){
+ if(liveActive)return;
+ var key=(CFG.key||'').trim();
+ if(!key){
+  $('reply').innerHTML='<i>Chưa có khóa API Gemini:</i> Mở <b>Cài đặt</b> ở góc dưới để dán khóa API (AIza...) rồi chạm quả cầu thoại.';
+  setOrbState('err','Chưa nhập khóa API Gemini trong Cài đặt');
+  return;
+ }
+ // Tạm dừng nhận diện từ đánh thức để nhường micro cho WebSocket âm thanh thời gian thực
+ stopWakeRec();
+ duck();
+ manualClose=false;
+ liveActive=true;
+ liveReady=false;
+ transcriptUser='';
+ transcriptAI='';
+ pendingInitialText=initialText||'';
+ peek(30000);
+ setOrbState('connecting','Đang kết nối quả cầu thoại Live…');
+ $('reply').innerHTML='<i>Trợ lý:</i> Đang mở kênh âm thanh trực tiếp…';
+
+ var AC=window.AudioContext||window.webkitAudioContext;
+ if(!audioCtx)audioCtx=new AC();
+ if(audioCtx.state==='suspended')audioCtx.resume().catch(function(){});
+ if(!outAnalyser){
+  outAnalyser=audioCtx.createAnalyser();
+  outAnalyser.fftSize=128;
+  outAnalyser.connect(audioCtx.destination);
  }
 
- reqPromise.then(function(raw){
-  var a=raw.replace(/[*#_`]/g,'').trim();
-  hist.push({role:'assistant',text:a});showReply(q,a);busy=false;status('Đang trả lời…','think');say(a,idle);
- }).catch(function(e){
-  hist.pop();busy=false;
-  var msg=CFG.key?('Lỗi kết nối: '+e.message):'Dịch vụ miễn phí đang bận. Bạn có thể nhập khóa API Gemini miễn phí trong Cài đặt.';
-  showReply(q,msg);status('Lỗi kết nối trợ lý','err');say('Xin lỗi, hiện tôi chưa kết nối được.',idle);
+ navigator.mediaDevices.getUserMedia({
+  audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}
+ }).then(function(stream){
+  if(!liveActive){stream.getTracks().forEach(function(t){t.stop()});return}
+  micStream=stream;
+  var wsUrl='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key);
+  liveWS=new WebSocket(wsUrl);
+
+  liveWS.onopen=function(){
+   var now=new Date();
+   var modelPath=CFG.model.indexOf('models/')===0?CFG.model:('models/'+CFG.model);
+   var sys='Bạn là trợ lý giọng nói thông minh đặt trên bàn. Hãy trò chuyện bằng tiếng Việt tự nhiên, gần gũi, ngắn gọn và súc tích như đang đàm thoại trực tiếp. Thời gian hiện tại là '+now.toLocaleString('vi-VN')+', '+lunarNow+'. Thời tiết hiện tại: '+(wtxt||'không rõ')+'.';
+   liveWS.send(JSON.stringify({
+    setup:{
+     model:modelPath,
+     generationConfig:{
+      responseModalities:['AUDIO'],
+      speechConfig:{
+       voiceConfig:{
+        prebuiltVoiceConfig:{voiceName:CFG.voice||'Aoede'}
+       }
+      }
+     },
+     systemInstruction:{parts:[{text:sys}]},
+     inputAudioTranscription:{},
+     outputAudioTranscription:{}
+    }
+   }));
+
+   // Thu âm micro và gửi luồng PCM 16kHz liên tục
+   micSource=audioCtx.createMediaStreamSource(micStream);
+   micProcessor=audioCtx.createScriptProcessor(4096,1,1);
+   var muteGain=audioCtx.createGain();
+   muteGain.gain.value=0;
+   micProcessor.onaudioprocess=function(e){
+    if(!liveActive||!liveReady||!liveWS||liveWS.readyState!==1)return;
+    var input=e.inputBuffer.getChannelData(0);
+    // Tính biên độ âm thanh giọng nói của người dùng để làm hiệu ứng quả cầu
+    var sum=0;
+    for(var i=0;i<input.length;i+=4)sum+=input[i]*input[i];
+    var rms=Math.sqrt(sum/(input.length/4));
+    if(!aiSpeaking)setOrbLevel(1+Math.min(0.65,rms*4.5));
+
+    var b64=floatTo16BitBase64(input,audioCtx.sampleRate);
+    liveWS.send(JSON.stringify({
+     realtimeInput:{
+      mediaChunks:[{mimeType:'audio/pcm;rate=16000',data:b64}]
+     }
+    }));
+   };
+   micSource.connect(micProcessor);
+   micProcessor.connect(muteGain);
+   muteGain.connect(audioCtx.destination);
+   startVisualizer();
+  };
+
+  liveWS.onmessage=function(ev){
+   if(ev.data instanceof Blob){
+    ev.data.text().then(handleLiveMessage);
+   }else{
+    handleLiveMessage(ev.data);
+   }
+  };
+
+  liveWS.onerror=function(){
+   if(!manualClose)stopLiveSession('Lỗi kết nối WebSocket Gemini Live',true);
+  };
+
+  liveWS.onclose=function(ev){
+   if(manualClose)return;
+   var reason=ev.reason?(' ('+ev.reason+')'):'';
+   if(ev.code===1008||ev.code===1007){
+    $('reply').innerHTML='<i>Không kết nối được:</i> Kiểm tra lại Khóa API hoặc chọn mô hình khác trong <b>Cài đặt</b>'+esc(reason);
+    stopLiveSession('Lỗi xác thực hoặc tên mô hình Live',true);
+   }else{
+    stopLiveSession('Đã kết thúc phiên hội thoại'+reason,false);
+   }
+  };
+ }).catch(function(err){
+  $('reply').innerHTML='<i>Không mở được micro:</i> '+esc(err.message||err.name)+'. Hãy cấp quyền micro hoặc dùng Cài đặt > Kiểm tra micro.';
+  stopLiveSession('Micro bị chặn hoặc không khả dụng',true);
  });
+}
+
+/* ---------- Rảnh tay (Wake Word) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,want=false,running=false;
+function updateMicBtn(){var b=$('mic');b.textContent=want?'Tắt mic':'Bật mic';b.classList.toggle('on',want)}
+function stopWakeRec(){running=false;if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}}
+function startWakeRec(){
+ if(!SR||!want||liveActive||running)return;
+ rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
+ rec.onstart=function(){running=true;if(!liveActive)setOrbState('','Rảnh tay đang bật · Chờ: “'+CFG.wake+'”')};
+ rec.onresult=function(e){
+  for(var i=e.resultIndex;i<e.results.length;i++){
+   if(e.results[i].isFinal)heardWake(e.results[i][0].transcript);
+  }
+ };
+ rec.onerror=function(e){
+  if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){
+   want=false;updateMicBtn();setOrbState('err','Micro bị chặn. Vào Cài đặt > Kiểm tra micro');
+  }
+ };
+ rec.onend=function(){running=false;if(want&&!liveActive)setTimeout(startWakeRec,400)};
+ try{rec.start()}catch(e){running=false}
+}
+
+function heardWake(t){
+ t=t.trim();if(!t||liveActive)return;
+ var nt=norm(t),idx=-1,w='',ws=CFG.wake.split(/[,;|]/);
+ for(var k=0;k<ws.length;k++){var x=norm(ws[k].trim());if(x&&nt.indexOf(x)>=0){w=x;idx=nt.indexOf(x);break}}
+ if(idx<0)return;
+ var rest=t.slice(idx+w.length).replace(/^[\s,.!?]+/,'').trim();
+ if(rest&&musicCmd(rest))return;
+ // Nghe thấy từ đánh thức -> bật ngay quả cầu thoại Live Voice!
+ startLiveSession(rest);
 }
 
 /* ---------- Phát nhạc ---------- */
@@ -417,107 +702,134 @@ function musicCmd(q){var n=norm(q),a=null;
  else if(/tam dung|dung nhac|tat nhac|ngung nhac|dung lai/.test(n))a='s';
  else if(/(phat|bat|mo) (nhac|bai)|tiep tuc phat|nghe nhac/.test(n))a='g';
  if(!a)return false;
- awaitUntil=0;resumeMusic=false;
- if(!TR.length){showReply(q,'Chưa có bài hát nào. Bấm dấu + trên ô nhạc để thêm.');idle();return true}
+ resumeMusic=false;
+ if(!TR.length){$('reply').innerHTML='<i>Nhạc:</i> Chưa có bài hát nào. Bấm dấu + trên ô nhạc để thêm.';return true}
  if(a==='s')au.pause();else if(a==='g'){if(cur<0)load(0,true);else au.play().catch(function(){})}else step(a==='n'?1:-1);
- showReply(q,a==='s'?'Đã tạm dừng nhạc.':'♪ '+(cur>=0?TR[cur].name:''));idle();return true}
+ $('reply').innerHTML='<i>Nhạc:</i> '+(a==='s'?'Đã tạm dừng nhạc.':'♪ '+(cur>=0?TR[cur].name:''));return true}
 setPP();mTitle();
 
-/* ---------- Điều khiển ---------- */
+/* ---------- Điều khiển & Sự kiện ---------- */
 var wl=null;function lock(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.onrelease=function(){wl=null}}).catch(function(){})}catch(e){}}
 function fs(){try{var el=document.documentElement;if(!(document.fullscreenElement||document.webkitFullscreenElement)){var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)lock()});
 
-// Nút Bật mic / Tắt mic: kích hoạt giao tiếp rảnh tay (wake word)
+// Chạm quả cầu thoại: bật hoặc tắt hội thoại giọng nói thật
+$('talk').onclick=function(){
+ fs();lock();
+ if(liveActive){
+  stopLiveSession('Đã kết thúc hội thoại giọng nói',false);
+ }else{
+  startLiveSession('');
+ }
+};
+
+// Phóng to / thu nhỏ quả cầu thoại
+$('expand_orb').onclick=function(e){
+ e.stopPropagation();
+ $('orb-modal').classList.add('on');
+ if(!liveActive)startLiveSession('');
+};
+$('orb_min').onclick=function(){$('orb-modal').classList.remove('on')};
+$('orb_end').onclick=function(){stopLiveSession('Đã kết thúc hội thoại giọng nói',false)};
+$('orb-big-wrap').onclick=function(){
+ if(aiSpeaking)stopAudioPlayback();
+ else if(!liveActive)startLiveSession('');
+};
+
+// Nút Bật mic / Tắt mic (rảnh tay gọi câu đánh thức)
 $('mic').onclick=function(){
  fs();try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}lock();
  if(want){
-  liveChat=false;awaitUntil=0;clearTimeout(idleTimer);
-  if(speaking){speaking=false;speechSynthesis.cancel()}
-  want=false;try{if(rec)rec.stop()}catch(e){}
-  idle();
+  want=false;
+  stopWakeRec();
+  updateMicBtn();
+  if(!liveActive)setOrbState('','Mic rảnh tay đã tắt');
   return;
  }
- liveChat=false;
+ if(!SR){setOrbState('err','Trình duyệt không hỗ trợ nhận diện từ đánh thức');return}
  want=true;
- startRec();
- idle();
+ updateMicBtn();
+ if(!liveActive)startWakeRec();
 };
 
-// Nút Micro (#talk): kích hoạt ngay cuộc trò chuyện giọng nói 2 chiều trực tiếp trên màn hình
-function talk(){
- fs();lock();
- if(!SR){status('Trình duyệt không hỗ trợ nhận giọng nói','err');return}
- if(speaking){
-  // Chạm khi trợ lý đang nói -> ngắt lời để nói câu tiếp theo ngay lập tức
-  speaking=false;speechSynthesis.cancel();
-  if(!liveChat){liveChat=true;want=true}
-  idle();
-  return;
- }
- if(liveChat){
-  // Đang trò chuyện trực tiếp -> chạm lại để kết thúc cuộc trò chuyện
-  stopLiveChat(false);
-  return;
- }
- // Bắt đầu cuộc trò chuyện trực tiếp bằng giọng nói
- duck();
- liveChat=true;
- want=true;
- peek(30000);
- $('reply').innerHTML='<i>Trợ lý:</i> Tôi đang nghe đây, mời bạn nói…';
- idle();
-}
-$('talk').onclick=talk;
-
-$('b_mic').onclick=function(){var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file (content/file) nên Chrome chặn micro. Cần mở qua https:// hoặc http://localhost.')};
- var pr=navigator.permissions?navigator.permissions.query({name:'microphone'}):Promise.reject();
- pr.then(function(r){o.push('Quyền micro: '+r.state)}).catch(function(){o.push('Quyền micro: không rõ')}).then(function(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){o.push('getUserMedia: không có');out();return}
-  return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});o.push('Thử micro: OK')}).catch(function(e){o.push('Thử micro: lỗi '+e.name)}).then(out)})};
+// Nút Gõ chữ
 function openTyp(){$('typ').className='on';$('ti').focus()}
 function closeTyp(){$('typ').className='';$('ti').blur()}
-function sendTyp(){var v=$('ti').value.trim();if(!v)return;$('ti').value='';closeTyp();peek(25000);ask(v)}
+function sendTyp(){
+ var v=$('ti').value.trim();if(!v)return;
+ $('ti').value='';closeTyp();peek(25000);
+ if(musicCmd(v))return;
+ if(liveActive&&liveReady){
+  sendLiveText(v);
+ }else{
+  startLiveSession(v);
+ }
+}
 $('kb').onclick=openTyp;$('tx').onclick=closeTyp;$('ts').onclick=sendTyp;
 $('ti').onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13)sendTyp()};
 
-function syncSetUI(){
- $('set').classList.toggle('show-key',$('f_prov').value!=='free');
-}
-$('f_prov').onchange=function(){
- syncSetUI();
- var p=this.value,m=$('f_model').value.trim();
- if(p==='gemini'&&(!m||/^gpt-/.test(m)))$('f_model').value='gemini-2.5-flash';
- if(p==='openai'&&(!m||/^gemini/.test(m)))$('f_model').value='gpt-4o-mini';
+// Kiểm tra micro trong Cài đặt
+$('b_mic').onclick=function(){
+ var o=['Địa chỉ: '+location.protocol+'//'+(location.host||'(file)'),'Bảo mật: '+(window.isSecureContext?'có':'không')],out=function(){$('diag').textContent=o.join(' · ')+(WEB?'':'. Trang đang mở từ file (content/file) nên Chrome có thể chặn micro. Nên mở qua https:// hoặc http://localhost.')};
+ var pr=navigator.permissions?navigator.permissions.query({name:'microphone'}):Promise.reject();
+ pr.then(function(r){o.push('Quyền micro: '+r.state)}).catch(function(){o.push('Quyền micro: không rõ')}).then(function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){o.push('getUserMedia: không có');out();return}
+  return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});o.push('Thử micro: OK')}).catch(function(e){o.push('Thử micro: lỗi '+e.name)}).then(out)
+ })
 };
+
+// Bảng Cài đặt
 $('gear').onclick=function(){
- $('f_prov').value=CFG.provider||'free';
- $('f_key').value=CFG.key;
+ $('f_key').value=CFG.key||'';
+ var sel=$('f_model_sel');
+ if(LIVE_MODELS.indexOf(CFG.model)>=0){
+  sel.value=CFG.model;
+  $('f_model').style.display='none';
+ }else{
+  sel.value='custom';
+  $('f_model').style.display='block';
+ }
  $('f_model').value=CFG.model;
+ $('f_voice').value=CFG.voice||'Aoede';
  $('f_wake').value=CFG.wake;
  $('f_lat').value=CFG.lat;
  $('f_lon').value=CFG.lon;
- syncSetUI();
  $('set').className='on';
+};
+$('f_model_sel').onchange=function(){
+ if(this.value==='custom'){
+  $('f_model').style.display='block';
+  $('f_model').focus();
+ }else{
+  $('f_model').style.display='none';
+  $('f_model').value=this.value;
+ }
 };
 $('b_close').onclick=function(){$('set').className=''};
 $('b_save').onclick=function(){
- var prov=$('f_prov').value||'free';
- var key=$('f_key').value.trim();
- if(prov!=='free'&&!key)prov='free';
- CFG.provider=prov;
- CFG.key=key;
- CFG.model=$('f_model').value.trim()||(prov==='openai'?'gpt-4o-mini':'gemini-2.5-flash');
+ CFG.key=$('f_key').value.trim();
+ var selVal=$('f_model_sel').value;
+ CFG.model=selVal==='custom'?($('f_model').value.trim()||'gemini-2.5-flash-native-audio-preview-09-2025'):selVal;
+ CFG.voice=$('f_voice').value||'Aoede';
  CFG.wake=$('f_wake').value.trim()||'trợ lý ơi';
  var lat=parseFloat($('f_lat').value),lon=parseFloat($('f_lon').value);
  if(!isNaN(lat))CFG.lat=lat;if(!isNaN(lon))CFG.lon=lon;
- save();weather();idle();$('set').className='';
+ save();weather();$('set').className='';
+ if(liveActive){
+  stopLiveSession('Đang khởi động lại với cấu hình mới…',false);
+  setTimeout(function(){startLiveSession('')},300);
+ }
 };
 $('b_loc').onclick=function(){navigator.geolocation.getCurrentPosition(function(p){$('f_lat').value=p.coords.latitude.toFixed(4);$('f_lon').value=p.coords.longitude.toFixed(4)},function(){alert('Không lấy được vị trí')})};
-$('b_say').onclick=function(){say('Xin chào, tôi là trợ lý giọng nói trên đồng hồ của bạn.')};
-if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
-idle();
-if(SR){var hint=function(){if(WEB)status('Chạm nút Micro để trò chuyện hoặc Bật mic để rảnh tay');else status('Trang mở từ file nên micro bị chặn. Xem Cài đặt > Kiểm tra micro','err')};try{navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted'){want=true;startRec();idle()}else hint()}).catch(hint)}catch(e){hint()}}
+
+updateMicBtn();
+if(SR){
+ try{
+  navigator.permissions.query({name:'microphone'}).then(function(r){
+   if(r.state==='granted'){want=true;updateMicBtn();startWakeRec()}
+  }).catch(function(){});
+ }catch(e){}
+}
 lock();
 </script>
 </body>
